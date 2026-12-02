@@ -1,0 +1,2324 @@
+{
+  "all_active_labelled": "All eligible events between labelled endpoints before the common-cohort restriction.",
+  "coverage_exclusion": {
+    "status": "No observed omission-account list supplied."
+  },
+  "denominator": "Authored action-clock events with A/B labels on both endpoints, excluding self-actions.",
+  "event_comparison": {
+    "all_active_labelled": {
+      "quote": {
+        "change_pp": 13.333333333333336,
+        "components_pp": {
+          "entry_exit": 3.3333333333333326,
+          "how_active_users_behave": 10.0,
+          "persistent_sender_event_weights": 0.0,
+          "who_is_active": 3.3333333333333326
+        },
+        "dyadic_ci95_pp": [
+          7.481901860371168,
+          19.184764806295505
+        ],
+        "full_minus_persistent_pp": [
+          -1.1111111111111127,
+          2.2222222222222197
+        ],
+        "persistent_post": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 768,
+          "events": 1920
+        },
+        "persistent_pre": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.3,
+          "crossing": 576,
+          "events": 1920
+        },
+        "persistent_senders": 48,
+        "post": {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.4222222222222222,
+          "crossing": 912,
+          "events": 2160
+        },
+        "pre": {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.28888888888888886,
+          "crossing": 624,
+          "events": 2160
+        }
+      },
+      "reply": {
+        "change_pp": 22.22222222222222,
+        "components_pp": {
+          "entry_exit": 2.2222222222222254,
+          "how_active_users_behave": 20.0,
+          "persistent_sender_event_weights": 0.0,
+          "who_is_active": 2.2222222222222254
+        },
+        "dyadic_ci95_pp": [
+          16.947720989183683,
+          27.496723455260756
+        ],
+        "full_minus_persistent_pp": [
+          -2.2222222222222254,
+          0.0
+        ],
+        "persistent_post": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.6,
+          "crossing": 1152,
+          "events": 1920
+        },
+        "persistent_pre": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 768,
+          "events": 1920
+        },
+        "persistent_senders": 48,
+        "post": {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.6,
+          "crossing": 1296,
+          "events": 2160
+        },
+        "pre": {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.37777777777777777,
+          "crossing": 816,
+          "events": 2160
+        }
+      }
+    },
+    "fixed_panel": {
+      "quote": {
+        "change_pp": 10.000000000000004,
+        "components_pp": {
+          "entry_exit": 0.0,
+          "how_active_users_behave": 10.0,
+          "persistent_sender_event_weights": 0.0,
+          "who_is_active": 0.0
+        },
+        "dyadic_ci95_pp": [
+          3.6976537967576677,
+          16.30234620324234
+        ],
+        "full_minus_persistent_pp": [
+          0.0,
+          0.0
+        ],
+        "persistent_post": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 768,
+          "events": 1920
+        },
+        "persistent_pre": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.3,
+          "crossing": 576,
+          "events": 1920
+        },
+        "persistent_senders": 48,
+        "post": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 768,
+          "events": 1920
+        },
+        "pre": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.3,
+          "crossing": 576,
+          "events": 1920
+        }
+      },
+      "reply": {
+        "change_pp": 19.999999999999996,
+        "components_pp": {
+          "entry_exit": 0.0,
+          "how_active_users_behave": 20.0,
+          "persistent_sender_event_weights": 0.0,
+          "who_is_active": 0.0
+        },
+        "dyadic_ci95_pp": [
+          14.285792531698474,
+          25.71420746830152
+        ],
+        "full_minus_persistent_pp": [
+          0.0,
+          0.0
+        ],
+        "persistent_post": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.6,
+          "crossing": 1152,
+          "events": 1920
+        },
+        "persistent_pre": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 768,
+          "events": 1920
+        },
+        "persistent_senders": 48,
+        "post": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.6,
+          "crossing": 1152,
+          "events": 1920
+        },
+        "pre": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 768,
+          "events": 1920
+        }
+      }
+    }
+  },
+  "event_contrast": {
+    "all_active_labelled": {
+      "quote": {
+        "change_pp": 13.333333333333336,
+        "components_pp": {
+          "entry_exit": 3.3333333333333326,
+          "how_active_users_behave": 9.999999999999998,
+          "persistent_sender_event_weights": 0.0,
+          "who_is_active": 3.3333333333333326
+        },
+        "dyadic_ci95_pp": [
+          10.773415930821944,
+          15.893250735844727
+        ],
+        "full_minus_persistent_pp": [
+          -1.1111111111111127,
+          2.2222222222222197
+        ],
+        "persistent_post": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 2304,
+          "events": 5760
+        },
+        "persistent_pre": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.3,
+          "crossing": 1728,
+          "events": 5760
+        },
+        "persistent_senders": 48,
+        "post": {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.4222222222222222,
+          "crossing": 2736,
+          "events": 6480
+        },
+        "pre": {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.28888888888888886,
+          "crossing": 1872,
+          "events": 6480
+        }
+      },
+      "reply": {
+        "change_pp": 22.22222222222222,
+        "components_pp": {
+          "entry_exit": 2.2222222222222254,
+          "how_active_users_behave": 20.00000000000001,
+          "persistent_sender_event_weights": 0.0,
+          "who_is_active": 2.2222222222222254
+        },
+        "dyadic_ci95_pp": [
+          19.962838869238745,
+          24.4816055752057
+        ],
+        "full_minus_persistent_pp": [
+          -2.2222222222222254,
+          0.0
+        ],
+        "persistent_post": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.6,
+          "crossing": 3456,
+          "events": 5760
+        },
+        "persistent_pre": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 2304,
+          "events": 5760
+        },
+        "persistent_senders": 48,
+        "post": {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.6,
+          "crossing": 3888,
+          "events": 6480
+        },
+        "pre": {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.37777777777777777,
+          "crossing": 2448,
+          "events": 6480
+        }
+      }
+    },
+    "fixed_panel": {
+      "quote": {
+        "change_pp": 10.000000000000004,
+        "components_pp": {
+          "entry_exit": 0.0,
+          "how_active_users_behave": 9.999999999999998,
+          "persistent_sender_event_weights": 0.0,
+          "who_is_active": 0.0
+        },
+        "dyadic_ci95_pp": [
+          7.9515200930359855,
+          12.04847990696402
+        ],
+        "full_minus_persistent_pp": [
+          0.0,
+          0.0
+        ],
+        "persistent_post": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 2304,
+          "events": 5760
+        },
+        "persistent_pre": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.3,
+          "crossing": 1728,
+          "events": 5760
+        },
+        "persistent_senders": 48,
+        "post": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 2304,
+          "events": 5760
+        },
+        "pre": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.3,
+          "crossing": 1728,
+          "events": 5760
+        }
+      },
+      "reply": {
+        "change_pp": 19.999999999999996,
+        "components_pp": {
+          "entry_exit": 0.0,
+          "how_active_users_behave": 20.00000000000001,
+          "persistent_sender_event_weights": 0.0,
+          "who_is_active": 0.0
+        },
+        "dyadic_ci95_pp": [
+          17.8689143190672,
+          22.13108568093279
+        ],
+        "full_minus_persistent_pp": [
+          0.0,
+          0.0
+        ],
+        "persistent_post": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.6,
+          "crossing": 3456,
+          "events": 5760
+        },
+        "persistent_pre": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 2304,
+          "events": 5760
+        },
+        "persistent_senders": 48,
+        "post": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.6,
+          "crossing": 3456,
+          "events": 5760
+        },
+        "pre": {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 2304,
+          "events": 5760
+        }
+      }
+    }
+  },
+  "fixed_panel": "One intersection of eligible participants across all RQ1 layers, before binning.",
+  "fixed_panel_accounts": 48,
+  "generation": {
+    "config_files": {
+      "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f"
+    },
+    "config_sha256": "e72ce9c22f4cb1eacf1ca1e700b74b2e28299033c6361ccecb7b1314bd63dc0b",
+    "generating_command": "python -m wtad supporting --s1 --synthetic",
+    "git": null,
+    "pass1_reuse_key": null,
+    "pass2_manifest_sha256": null,
+    "utc_time": null
+  },
+  "inference": "Marginal dyadic sandwich intervals with t reference on observed endpoint count minus one degrees of freedom. Dyads may repeat inside or across the periods of a comparison. Empty bins and negative variance estimates give undefined intervals.",
+  "interpretation": "Descriptive comparisons around calendar dates. No causal claim.",
+  "placebos": {
+    "2023-08-12": {
+      "all_active_labelled": {
+        "quote": {
+          "change_pp": 0.0,
+          "components_pp": {
+            "entry_exit": 0.0,
+            "how_active_users_behave": 8.673617379884035e-17,
+            "persistent_sender_event_weights": 0.0,
+            "who_is_active": 0.0
+          },
+          "dyadic_ci95_pp": [
+            -5.024379305777046,
+            5.024379305777046
+          ],
+          "full_minus_persistent_pp": [
+            0.0,
+            0.0
+          ],
+          "persistent_post": {
+            "active_recipients": 48,
+            "active_senders": 54,
+            "cross_share": 0.28888888888888886,
+            "crossing": 624,
+            "events": 2160
+          },
+          "persistent_pre": {
+            "active_recipients": 48,
+            "active_senders": 54,
+            "cross_share": 0.28888888888888886,
+            "crossing": 624,
+            "events": 2160
+          },
+          "persistent_senders": 54,
+          "post": {
+            "active_recipients": 48,
+            "active_senders": 54,
+            "cross_share": 0.28888888888888886,
+            "crossing": 624,
+            "events": 2160
+          },
+          "pre": {
+            "active_recipients": 48,
+            "active_senders": 54,
+            "cross_share": 0.28888888888888886,
+            "crossing": 624,
+            "events": 2160
+          }
+        },
+        "reply": {
+          "change_pp": 0.0,
+          "components_pp": {
+            "entry_exit": 0.0,
+            "how_active_users_behave": 1.734723475976807e-16,
+            "persistent_sender_event_weights": 0.0,
+            "who_is_active": 0.0
+          },
+          "dyadic_ci95_pp": [
+            -5.41395838126362,
+            5.41395838126362
+          ],
+          "full_minus_persistent_pp": [
+            0.0,
+            0.0
+          ],
+          "persistent_post": {
+            "active_recipients": 48,
+            "active_senders": 54,
+            "cross_share": 0.37777777777777777,
+            "crossing": 816,
+            "events": 2160
+          },
+          "persistent_pre": {
+            "active_recipients": 48,
+            "active_senders": 54,
+            "cross_share": 0.37777777777777777,
+            "crossing": 816,
+            "events": 2160
+          },
+          "persistent_senders": 54,
+          "post": {
+            "active_recipients": 48,
+            "active_senders": 54,
+            "cross_share": 0.37777777777777777,
+            "crossing": 816,
+            "events": 2160
+          },
+          "pre": {
+            "active_recipients": 48,
+            "active_senders": 54,
+            "cross_share": 0.37777777777777777,
+            "crossing": 816,
+            "events": 2160
+          }
+        }
+      },
+      "fixed_panel": {
+        "quote": {
+          "change_pp": 0.0,
+          "components_pp": {
+            "entry_exit": 0.0,
+            "how_active_users_behave": 0.0,
+            "persistent_sender_event_weights": 0.0,
+            "who_is_active": 0.0
+          },
+          "dyadic_ci95_pp": [
+            -5.668404262344728,
+            5.668404262344728
+          ],
+          "full_minus_persistent_pp": [
+            0.0,
+            0.0
+          ],
+          "persistent_post": {
+            "active_recipients": 48,
+            "active_senders": 48,
+            "cross_share": 0.3,
+            "crossing": 576,
+            "events": 1920
+          },
+          "persistent_pre": {
+            "active_recipients": 48,
+            "active_senders": 48,
+            "cross_share": 0.3,
+            "crossing": 576,
+            "events": 1920
+          },
+          "persistent_senders": 48,
+          "post": {
+            "active_recipients": 48,
+            "active_senders": 48,
+            "cross_share": 0.3,
+            "crossing": 576,
+            "events": 1920
+          },
+          "pre": {
+            "active_recipients": 48,
+            "active_senders": 48,
+            "cross_share": 0.3,
+            "crossing": 576,
+            "events": 1920
+          }
+        },
+        "reply": {
+          "change_pp": 0.0,
+          "components_pp": {
+            "entry_exit": 0.0,
+            "how_active_users_behave": 0.0,
+            "persistent_sender_event_weights": 0.0,
+            "who_is_active": 0.0
+          },
+          "dyadic_ci95_pp": [
+            -6.315834585717737,
+            6.315834585717737
+          ],
+          "full_minus_persistent_pp": [
+            0.0,
+            0.0
+          ],
+          "persistent_post": {
+            "active_recipients": 48,
+            "active_senders": 48,
+            "cross_share": 0.4,
+            "crossing": 768,
+            "events": 1920
+          },
+          "persistent_pre": {
+            "active_recipients": 48,
+            "active_senders": 48,
+            "cross_share": 0.4,
+            "crossing": 768,
+            "events": 1920
+          },
+          "persistent_senders": 48,
+          "post": {
+            "active_recipients": 48,
+            "active_senders": 48,
+            "cross_share": 0.4,
+            "crossing": 768,
+            "events": 1920
+          },
+          "pre": {
+            "active_recipients": 48,
+            "active_senders": 48,
+            "cross_share": 0.4,
+            "crossing": 768,
+            "events": 1920
+          }
+        }
+      }
+    },
+    "2023-09-09": {
+      "all_active_labelled": {
+        "quote": {
+          "change_pp": 0.0,
+          "components_pp": {
+            "entry_exit": 0.0,
+            "how_active_users_behave": -8.673617379884035e-17,
+            "persistent_sender_event_weights": 0.0,
+            "who_is_active": 0.0
+          },
+          "dyadic_ci95_pp": [
+            -5.217394507875496,
+            5.217394507875496
+          ],
+          "full_minus_persistent_pp": [
+            0.0,
+            0.0
+          ],
+          "persistent_post": {
+            "active_recipients": 48,
+            "active_senders": 54,
+            "cross_share": 0.28888888888888886,
+            "crossing": 624,
+            "events": 2160
+          },
+          "persistent_pre": {
+            "active_recipients": 48,
+            "active_senders": 54,
+            "cross_share": 0.28888888888888886,
+            "crossing": 624,
+            "events": 2160
+          },
+          "persistent_senders": 54,
+          "post": {
+            "active_recipients": 48,
+            "active_senders": 54,
+            "cross_share": 0.28888888888888886,
+            "crossing": 624,
+            "events": 2160
+          },
+          "pre": {
+            "active_recipients": 48,
+            "active_senders": 54,
+            "cross_share": 0.28888888888888886,
+            "crossing": 624,
+            "events": 2160
+          }
+        },
+        "reply": {
+          "change_pp": 0.0,
+          "components_pp": {
+            "entry_exit": 0.0,
+            "how_active_users_behave": -1.734723475976807e-16,
+            "persistent_sender_event_weights": 0.0,
+            "who_is_active": 0.0
+          },
+          "dyadic_ci95_pp": [
+            -4.924082648006092,
+            4.924082648006092
+          ],
+          "full_minus_persistent_pp": [
+            0.0,
+            0.0
+          ],
+          "persistent_post": {
+            "active_recipients": 48,
+            "active_senders": 54,
+            "cross_share": 0.37777777777777777,
+            "crossing": 816,
+            "events": 2160
+          },
+          "persistent_pre": {
+            "active_recipients": 48,
+            "active_senders": 54,
+            "cross_share": 0.37777777777777777,
+            "crossing": 816,
+            "events": 2160
+          },
+          "persistent_senders": 54,
+          "post": {
+            "active_recipients": 48,
+            "active_senders": 54,
+            "cross_share": 0.37777777777777777,
+            "crossing": 816,
+            "events": 2160
+          },
+          "pre": {
+            "active_recipients": 48,
+            "active_senders": 54,
+            "cross_share": 0.37777777777777777,
+            "crossing": 816,
+            "events": 2160
+          }
+        }
+      },
+      "fixed_panel": {
+        "quote": {
+          "change_pp": 0.0,
+          "components_pp": {
+            "entry_exit": 0.0,
+            "how_active_users_behave": 0.0,
+            "persistent_sender_event_weights": 0.0,
+            "who_is_active": 0.0
+          },
+          "dyadic_ci95_pp": [
+            -5.962403582153261,
+            5.962403582153261
+          ],
+          "full_minus_persistent_pp": [
+            0.0,
+            0.0
+          ],
+          "persistent_post": {
+            "active_recipients": 48,
+            "active_senders": 48,
+            "cross_share": 0.3,
+            "crossing": 576,
+            "events": 1920
+          },
+          "persistent_pre": {
+            "active_recipients": 48,
+            "active_senders": 48,
+            "cross_share": 0.3,
+            "crossing": 576,
+            "events": 1920
+          },
+          "persistent_senders": 48,
+          "post": {
+            "active_recipients": 48,
+            "active_senders": 48,
+            "cross_share": 0.3,
+            "crossing": 576,
+            "events": 1920
+          },
+          "pre": {
+            "active_recipients": 48,
+            "active_senders": 48,
+            "cross_share": 0.3,
+            "crossing": 576,
+            "events": 1920
+          }
+        },
+        "reply": {
+          "change_pp": 0.0,
+          "components_pp": {
+            "entry_exit": 0.0,
+            "how_active_users_behave": 0.0,
+            "persistent_sender_event_weights": 0.0,
+            "who_is_active": 0.0
+          },
+          "dyadic_ci95_pp": [
+            -5.576212080526928,
+            5.576212080526928
+          ],
+          "full_minus_persistent_pp": [
+            0.0,
+            0.0
+          ],
+          "persistent_post": {
+            "active_recipients": 48,
+            "active_senders": 48,
+            "cross_share": 0.4,
+            "crossing": 768,
+            "events": 1920
+          },
+          "persistent_pre": {
+            "active_recipients": 48,
+            "active_senders": 48,
+            "cross_share": 0.4,
+            "crossing": 768,
+            "events": 1920
+          },
+          "persistent_senders": 48,
+          "post": {
+            "active_recipients": 48,
+            "active_senders": 48,
+            "cross_share": 0.4,
+            "crossing": 768,
+            "events": 1920
+          },
+          "pre": {
+            "active_recipients": 48,
+            "active_senders": 48,
+            "cross_share": 0.4,
+            "crossing": 768,
+            "events": 1920
+          }
+        }
+      }
+    }
+  },
+  "planted_level_shift_pp": {
+    "quote": 10.0,
+    "reply": 20.0
+  },
+  "seed": 20261214,
+  "synthetic": true,
+  "weekly": {
+    "all_active_labelled": {
+      "quote": [
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.28888888888888886,
+          "crossing": 156,
+          "dyadic_ci95": [
+            0.2374920095390582,
+            0.34028576823871953
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-07-22",
+          "events": 540,
+          "start": "2023-07-15",
+          "week": -12
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.28888888888888886,
+          "crossing": 156,
+          "dyadic_ci95": [
+            0.24651434908680656,
+            0.33126342869097114
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-07-29",
+          "events": 540,
+          "start": "2023-07-22",
+          "week": -11
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.28888888888888886,
+          "crossing": 156,
+          "dyadic_ci95": [
+            0.2389042657741661,
+            0.33887351200361165
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-08-05",
+          "events": 540,
+          "start": "2023-07-29",
+          "week": -10
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.28888888888888886,
+          "crossing": 156,
+          "dyadic_ci95": [
+            0.2384623778794318,
+            0.3393153998983459
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-08-12",
+          "events": 540,
+          "start": "2023-08-05",
+          "week": -9
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.28888888888888886,
+          "crossing": 156,
+          "dyadic_ci95": [
+            0.24162497063648264,
+            0.3361528071412951
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-08-19",
+          "events": 540,
+          "start": "2023-08-12",
+          "week": -8
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.28888888888888886,
+          "crossing": 156,
+          "dyadic_ci95": [
+            0.2427555720065684,
+            0.33502220577120934
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-08-26",
+          "events": 540,
+          "start": "2023-08-19",
+          "week": -7
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.28888888888888886,
+          "crossing": 156,
+          "dyadic_ci95": [
+            0.2512850097880141,
+            0.3264927679897636
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-09-02",
+          "events": 540,
+          "start": "2023-08-26",
+          "week": -6
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.28888888888888886,
+          "crossing": 156,
+          "dyadic_ci95": [
+            0.23459866049905817,
+            0.3431791172787196
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-09-09",
+          "events": 540,
+          "start": "2023-09-02",
+          "week": -5
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.28888888888888886,
+          "crossing": 156,
+          "dyadic_ci95": [
+            0.23422899644778922,
+            0.3435487813299885
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-09-16",
+          "events": 540,
+          "start": "2023-09-09",
+          "week": -4
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.28888888888888886,
+          "crossing": 156,
+          "dyadic_ci95": [
+            0.23531427989778014,
+            0.3424634978799976
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-09-23",
+          "events": 540,
+          "start": "2023-09-16",
+          "week": -3
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.28888888888888886,
+          "crossing": 156,
+          "dyadic_ci95": [
+            0.23481504769009234,
+            0.34296273008768535
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-09-30",
+          "events": 540,
+          "start": "2023-09-23",
+          "week": -2
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.28888888888888886,
+          "crossing": 156,
+          "dyadic_ci95": [
+            0.24631855172642378,
+            0.3314592260513539
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-10-07",
+          "events": 540,
+          "start": "2023-09-30",
+          "week": -1
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.4222222222222222,
+          "crossing": 228,
+          "dyadic_ci95": [
+            0.36152295814885055,
+            0.4829214862955939
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-10-14",
+          "events": 540,
+          "start": "2023-10-07",
+          "week": 0
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.4222222222222222,
+          "crossing": 228,
+          "dyadic_ci95": [
+            0.37819933373688763,
+            0.4662451107075568
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-10-21",
+          "events": 540,
+          "start": "2023-10-14",
+          "week": 1
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.4222222222222222,
+          "crossing": 228,
+          "dyadic_ci95": [
+            0.3636334512300019,
+            0.48081099321444254
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-10-28",
+          "events": 540,
+          "start": "2023-10-21",
+          "week": 2
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.4222222222222222,
+          "crossing": 228,
+          "dyadic_ci95": [
+            0.36993385786410504,
+            0.4745105865803394
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-11-04",
+          "events": 540,
+          "start": "2023-10-28",
+          "week": 3
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.4222222222222222,
+          "crossing": 228,
+          "dyadic_ci95": [
+            0.36406571845671815,
+            0.4803787259877263
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-11-11",
+          "events": 540,
+          "start": "2023-11-04",
+          "week": 4
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.4222222222222222,
+          "crossing": 228,
+          "dyadic_ci95": [
+            0.3699786155854189,
+            0.47446582885902555
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-11-18",
+          "events": 540,
+          "start": "2023-11-11",
+          "week": 5
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.4222222222222222,
+          "crossing": 228,
+          "dyadic_ci95": [
+            0.36721634599182157,
+            0.4772280984526229
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-11-25",
+          "events": 540,
+          "start": "2023-11-18",
+          "week": 6
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.4222222222222222,
+          "crossing": 228,
+          "dyadic_ci95": [
+            0.36565363928422795,
+            0.4787908051602165
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-12-02",
+          "events": 540,
+          "start": "2023-11-25",
+          "week": 7
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.4222222222222222,
+          "crossing": 228,
+          "dyadic_ci95": [
+            0.3778035992530017,
+            0.4666408451914427
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-12-09",
+          "events": 540,
+          "start": "2023-12-02",
+          "week": 8
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.4222222222222222,
+          "crossing": 228,
+          "dyadic_ci95": [
+            0.3715545621368206,
+            0.47288988230762385
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-12-16",
+          "events": 540,
+          "start": "2023-12-09",
+          "week": 9
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.4222222222222222,
+          "crossing": 228,
+          "dyadic_ci95": [
+            0.363780075230733,
+            0.4806643692137114
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-12-23",
+          "events": 540,
+          "start": "2023-12-16",
+          "week": 10
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.4222222222222222,
+          "crossing": 228,
+          "dyadic_ci95": [
+            0.3692303406327606,
+            0.47521410381168383
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-12-30",
+          "events": 540,
+          "start": "2023-12-23",
+          "week": 11
+        }
+      ],
+      "reply": [
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.37777777777777777,
+          "crossing": 204,
+          "dyadic_ci95": [
+            0.3200312887382928,
+            0.43552426681726275
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-07-22",
+          "events": 540,
+          "start": "2023-07-15",
+          "week": -12
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.37777777777777777,
+          "crossing": 204,
+          "dyadic_ci95": [
+            0.31484465734795775,
+            0.4407108982075978
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-07-29",
+          "events": 540,
+          "start": "2023-07-22",
+          "week": -11
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.37777777777777777,
+          "crossing": 204,
+          "dyadic_ci95": [
+            0.31430418877577126,
+            0.44125136677978427
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-08-05",
+          "events": 540,
+          "start": "2023-07-29",
+          "week": -10
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.37777777777777777,
+          "crossing": 204,
+          "dyadic_ci95": [
+            0.32640805226795744,
+            0.4291475032875981
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-08-12",
+          "events": 540,
+          "start": "2023-08-05",
+          "week": -9
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.37777777777777777,
+          "crossing": 204,
+          "dyadic_ci95": [
+            0.3393151748707182,
+            0.4162403806848373
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-08-19",
+          "events": 540,
+          "start": "2023-08-12",
+          "week": -8
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.37777777777777777,
+          "crossing": 204,
+          "dyadic_ci95": [
+            0.32139159135389694,
+            0.4341639642016586
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-08-26",
+          "events": 540,
+          "start": "2023-08-19",
+          "week": -7
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.37777777777777777,
+          "crossing": 204,
+          "dyadic_ci95": [
+            0.3364785635472365,
+            0.41907699200831905
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-09-02",
+          "events": 540,
+          "start": "2023-08-26",
+          "week": -6
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.37777777777777777,
+          "crossing": 204,
+          "dyadic_ci95": [
+            0.32274263169213147,
+            0.43281292386342407
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-09-09",
+          "events": 540,
+          "start": "2023-09-02",
+          "week": -5
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.37777777777777777,
+          "crossing": 204,
+          "dyadic_ci95": [
+            0.32704508356109335,
+            0.4285104719944622
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-09-16",
+          "events": 540,
+          "start": "2023-09-09",
+          "week": -4
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.37777777777777777,
+          "crossing": 204,
+          "dyadic_ci95": [
+            0.32743889275187704,
+            0.4281166628036785
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-09-23",
+          "events": 540,
+          "start": "2023-09-16",
+          "week": -3
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.37777777777777777,
+          "crossing": 204,
+          "dyadic_ci95": [
+            0.3223671633037009,
+            0.4331883922518546
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-09-30",
+          "events": 540,
+          "start": "2023-09-23",
+          "week": -2
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.37777777777777777,
+          "crossing": 204,
+          "dyadic_ci95": [
+            0.3180067806778757,
+            0.43754877487767985
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-10-07",
+          "events": 540,
+          "start": "2023-09-30",
+          "week": -1
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.6,
+          "crossing": 324,
+          "dyadic_ci95": [
+            0.5563412835148389,
+            0.643658716485161
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-10-14",
+          "events": 540,
+          "start": "2023-10-07",
+          "week": 0
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.6,
+          "crossing": 324,
+          "dyadic_ci95": [
+            0.5492759265667231,
+            0.6507240734332769
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-10-21",
+          "events": 540,
+          "start": "2023-10-14",
+          "week": 1
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.6,
+          "crossing": 324,
+          "dyadic_ci95": [
+            0.554710395353997,
+            0.6452896046460029
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-10-28",
+          "events": 540,
+          "start": "2023-10-21",
+          "week": 2
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.6,
+          "crossing": 324,
+          "dyadic_ci95": [
+            0.5591489651182281,
+            0.6408510348817719
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-11-04",
+          "events": 540,
+          "start": "2023-10-28",
+          "week": 3
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.6,
+          "crossing": 324,
+          "dyadic_ci95": [
+            0.5583718192213168,
+            0.6416281807786831
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-11-11",
+          "events": 540,
+          "start": "2023-11-04",
+          "week": 4
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.6,
+          "crossing": 324,
+          "dyadic_ci95": [
+            0.5507836998897823,
+            0.6492163001102177
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-11-18",
+          "events": 540,
+          "start": "2023-11-11",
+          "week": 5
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.6,
+          "crossing": 324,
+          "dyadic_ci95": [
+            0.5534492191959332,
+            0.6465507808040668
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-11-25",
+          "events": 540,
+          "start": "2023-11-18",
+          "week": 6
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.6,
+          "crossing": 324,
+          "dyadic_ci95": [
+            0.56405436774658,
+            0.6359456322534199
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-12-02",
+          "events": 540,
+          "start": "2023-11-25",
+          "week": 7
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.6,
+          "crossing": 324,
+          "dyadic_ci95": [
+            0.5533045013935349,
+            0.646695498606465
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-12-09",
+          "events": 540,
+          "start": "2023-12-02",
+          "week": 8
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.6,
+          "crossing": 324,
+          "dyadic_ci95": [
+            0.5467663330776371,
+            0.6532336669223628
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-12-16",
+          "events": 540,
+          "start": "2023-12-09",
+          "week": 9
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.6,
+          "crossing": 324,
+          "dyadic_ci95": [
+            0.5471905124823762,
+            0.6528094875176238
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-12-23",
+          "events": 540,
+          "start": "2023-12-16",
+          "week": 10
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 54,
+          "cross_share": 0.6,
+          "crossing": 324,
+          "dyadic_ci95": [
+            0.5433185133141247,
+            0.6566814866858752
+          ],
+          "dyadic_nodes": 54,
+          "end_exclusive": "2023-12-30",
+          "events": 540,
+          "start": "2023-12-23",
+          "week": 11
+        }
+      ]
+    },
+    "fixed_panel": {
+      "quote": [
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.3,
+          "crossing": 144,
+          "dyadic_ci95": [
+            0.24593831033792024,
+            0.35406168966207974
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-07-22",
+          "events": 480,
+          "start": "2023-07-15",
+          "week": -12
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.3,
+          "crossing": 144,
+          "dyadic_ci95": [
+            0.24968152494088186,
+            0.3503184750591181
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-07-29",
+          "events": 480,
+          "start": "2023-07-22",
+          "week": -11
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.3,
+          "crossing": 144,
+          "dyadic_ci95": [
+            0.24171022193300043,
+            0.3582897780669996
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-08-05",
+          "events": 480,
+          "start": "2023-07-29",
+          "week": -10
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.3,
+          "crossing": 144,
+          "dyadic_ci95": [
+            0.24459127226017485,
+            0.3554087277398251
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-08-12",
+          "events": 480,
+          "start": "2023-08-05",
+          "week": -9
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.3,
+          "crossing": 144,
+          "dyadic_ci95": [
+            0.2457263548485598,
+            0.35427364515144016
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-08-19",
+          "events": 480,
+          "start": "2023-08-12",
+          "week": -8
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.3,
+          "crossing": 144,
+          "dyadic_ci95": [
+            0.24575611104502532,
+            0.35424388895497466
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-08-26",
+          "events": 480,
+          "start": "2023-08-19",
+          "week": -7
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.3,
+          "crossing": 144,
+          "dyadic_ci95": [
+            0.2569520400279133,
+            0.3430479599720867
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-09-02",
+          "events": 480,
+          "start": "2023-08-26",
+          "week": -6
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.3,
+          "crossing": 144,
+          "dyadic_ci95": [
+            0.23938973486762455,
+            0.36061026513237543
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-09-09",
+          "events": 480,
+          "start": "2023-09-02",
+          "week": -5
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.3,
+          "crossing": 144,
+          "dyadic_ci95": [
+            0.23625078188080167,
+            0.3637492181191983
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-09-16",
+          "events": 480,
+          "start": "2023-09-09",
+          "week": -4
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.3,
+          "crossing": 144,
+          "dyadic_ci95": [
+            0.24021221316387276,
+            0.3597877868361272
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-09-23",
+          "events": 480,
+          "start": "2023-09-16",
+          "week": -3
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.3,
+          "crossing": 144,
+          "dyadic_ci95": [
+            0.2414492101633967,
+            0.35855078983660327
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-09-30",
+          "events": 480,
+          "start": "2023-09-23",
+          "week": -2
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.3,
+          "crossing": 144,
+          "dyadic_ci95": [
+            0.2509890971438113,
+            0.3490109028561887
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-10-07",
+          "events": 480,
+          "start": "2023-09-30",
+          "week": -1
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.3397787135204582,
+            0.46022128647954186
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-10-14",
+          "events": 480,
+          "start": "2023-10-07",
+          "week": 0
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.35050467634363974,
+            0.4494953236563603
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-10-21",
+          "events": 480,
+          "start": "2023-10-14",
+          "week": 1
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.3399696653653703,
+            0.4600303346346297
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-10-28",
+          "events": 480,
+          "start": "2023-10-21",
+          "week": 2
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.3400294625060549,
+            0.4599705374939451
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-11-04",
+          "events": 480,
+          "start": "2023-10-28",
+          "week": 3
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.33813302013049656,
+            0.4618669798695035
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-11-11",
+          "events": 480,
+          "start": "2023-11-04",
+          "week": 4
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.3475894913417945,
+            0.45241050865820553
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-11-18",
+          "events": 480,
+          "start": "2023-11-11",
+          "week": 5
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.34176564511415614,
+            0.4582343548858439
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-11-25",
+          "events": 480,
+          "start": "2023-11-18",
+          "week": 6
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.33552050082631635,
+            0.4644794991736837
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-12-02",
+          "events": 480,
+          "start": "2023-11-25",
+          "week": 7
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.34514115961471964,
+            0.4548588403852804
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-12-09",
+          "events": 480,
+          "start": "2023-12-02",
+          "week": 8
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.3412259723307962,
+            0.45877402766920383
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-12-16",
+          "events": 480,
+          "start": "2023-12-09",
+          "week": 9
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.33974297741614834,
+            0.4602570225838517
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-12-23",
+          "events": 480,
+          "start": "2023-12-16",
+          "week": 10
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.34264718820578566,
+            0.4573528117942144
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-12-30",
+          "events": 480,
+          "start": "2023-12-23",
+          "week": 11
+        }
+      ],
+      "reply": [
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.3349443838886164,
+            0.46505561611138363
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-07-22",
+          "events": 480,
+          "start": "2023-07-15",
+          "week": -12
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.330786537795058,
+            0.46921346220494203
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-07-29",
+          "events": 480,
+          "start": "2023-07-22",
+          "week": -11
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.3321794316588355,
+            0.46782056834116453
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-08-05",
+          "events": 480,
+          "start": "2023-07-29",
+          "week": -10
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.34340285773727425,
+            0.4565971422627258
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-08-12",
+          "events": 480,
+          "start": "2023-08-05",
+          "week": -9
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.3581565655802623,
+            0.4418434344197377
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-08-19",
+          "events": 480,
+          "start": "2023-08-12",
+          "week": -8
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.34000553649772464,
+            0.4599944635022754
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-08-26",
+          "events": 480,
+          "start": "2023-08-19",
+          "week": -7
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.3556911522219986,
+            0.44430884777800145
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-09-02",
+          "events": 480,
+          "start": "2023-08-26",
+          "week": -6
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.3388680994540623,
+            0.4611319005459377
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-09-09",
+          "events": 480,
+          "start": "2023-09-02",
+          "week": -5
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.3462377865181245,
+            0.45376221348187556
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-09-16",
+          "events": 480,
+          "start": "2023-09-09",
+          "week": -4
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.3466531518975442,
+            0.45334684810245585
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-09-23",
+          "events": 480,
+          "start": "2023-09-16",
+          "week": -3
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.339422301137723,
+            0.46057769886227706
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-09-30",
+          "events": 480,
+          "start": "2023-09-23",
+          "week": -2
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.4,
+          "crossing": 192,
+          "dyadic_ci95": [
+            0.33631553764518984,
+            0.4636844623548102
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-10-07",
+          "events": 480,
+          "start": "2023-09-30",
+          "week": -1
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.6,
+          "crossing": 288,
+          "dyadic_ci95": [
+            0.5491037235065903,
+            0.6508962764934096
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-10-14",
+          "events": 480,
+          "start": "2023-10-07",
+          "week": 0
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.6,
+          "crossing": 288,
+          "dyadic_ci95": [
+            0.5435297857783298,
+            0.6564702142216702
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-10-21",
+          "events": 480,
+          "start": "2023-10-14",
+          "week": 1
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.6,
+          "crossing": 288,
+          "dyadic_ci95": [
+            0.5503021222873641,
+            0.6496978777126359
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-10-28",
+          "events": 480,
+          "start": "2023-10-21",
+          "week": 2
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.6,
+          "crossing": 288,
+          "dyadic_ci95": [
+            0.5521109970146628,
+            0.6478890029853371
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-11-04",
+          "events": 480,
+          "start": "2023-10-28",
+          "week": 3
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.6,
+          "crossing": 288,
+          "dyadic_ci95": [
+            0.5567234467916058,
+            0.6432765532083942
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-11-11",
+          "events": 480,
+          "start": "2023-11-04",
+          "week": 4
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.6,
+          "crossing": 288,
+          "dyadic_ci95": [
+            0.5434028577372743,
+            0.6565971422627257
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-11-18",
+          "events": 480,
+          "start": "2023-11-11",
+          "week": 5
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.6,
+          "crossing": 288,
+          "dyadic_ci95": [
+            0.5452852322627137,
+            0.6547147677372862
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-11-25",
+          "events": 480,
+          "start": "2023-11-18",
+          "week": 6
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.6,
+          "crossing": 288,
+          "dyadic_ci95": [
+            0.5531869511924101,
+            0.6468130488075898
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-12-02",
+          "events": 480,
+          "start": "2023-11-25",
+          "week": 7
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.6,
+          "crossing": 288,
+          "dyadic_ci95": [
+            0.5452459021262795,
+            0.6547540978737204
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-12-09",
+          "events": 480,
+          "start": "2023-12-02",
+          "week": 8
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.6,
+          "crossing": 288,
+          "dyadic_ci95": [
+            0.5412870489633897,
+            0.6587129510366102
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-12-16",
+          "events": 480,
+          "start": "2023-12-09",
+          "week": 9
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.6,
+          "crossing": 288,
+          "dyadic_ci95": [
+            0.5377053497881451,
+            0.6622946502118549
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-12-23",
+          "events": 480,
+          "start": "2023-12-16",
+          "week": 10
+        },
+        {
+          "active_recipients": 48,
+          "active_senders": 48,
+          "cross_share": 0.6,
+          "crossing": 288,
+          "dyadic_ci95": [
+            0.5329883688243766,
+            0.6670116311756233
+          ],
+          "dyadic_nodes": 48,
+          "end_exclusive": "2023-12-30",
+          "events": 480,
+          "start": "2023-12-23",
+          "week": 11
+        }
+      ]
+    }
+  },
+  "windows": {
+    "comparison_event": {
+      "boundary": "2023-10-07",
+      "end_exclusive": "2023-11-04",
+      "relative_weeks": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "start_inclusive": "2023-09-09"
+    },
+    "placebos": [
+      {
+        "boundary": "2023-08-12",
+        "end_exclusive": "2023-09-09",
+        "relative_weeks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3
+        ],
+        "start_inclusive": "2023-07-15"
+      },
+      {
+        "boundary": "2023-09-09",
+        "end_exclusive": "2023-10-07",
+        "relative_weeks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3
+        ],
+        "start_inclusive": "2023-08-12"
+      }
+    ],
+    "weekly_event": {
+      "boundary": "2023-10-07",
+      "end_exclusive": "2023-12-30",
+      "relative_weeks": [
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "start_inclusive": "2023-07-15"
+    }
+  }
+}

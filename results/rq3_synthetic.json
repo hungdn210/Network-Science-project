@@ -1,0 +1,2571 @@
+{
+  "betweenness_approximation": {
+    "edges": 929,
+    "maximum_absolute_error": 0.005178554255403768,
+    "mean_absolute_error": 0.0011382528862170392,
+    "nodes": 240,
+    "root_mean_squared_error": 0.0015680850345551893,
+    "sampled_sources": 128,
+    "seed": 20261212,
+    "spearman": 0.9676470077605513,
+    "top_12_precision": 0.75
+  },
+  "interpretation": "Bridge is a structural description only.",
+  "large_null": {
+    "accounts_per_replication": 2000,
+    "claim_direction": "targeted removal retains strictly fewer held-out links than the 2.5% matched quantile",
+    "claim_direction_false_positive_rate": {
+      "denominator": 800,
+      "numerator": 9,
+      "rate": 0.01125
+    },
+    "comparisons": [
+      {
+        "above": 4,
+        "below": 1,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 1,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 22,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "coverage": 0.9545454545454546,
+            "defined": 22,
+            "inside": 21
+          },
+          "without_coarsening": {
+            "above": 3,
+            "below": 1,
+            "claim_direction_false_positive_rate": {
+              "denominator": 78,
+              "numerator": 1,
+              "rate": 0.01282051282051282
+            },
+            "coverage": 0.9487179487179487,
+            "defined": 78,
+            "inside": 74
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 100,
+          "numerator": 1,
+          "rate": 0.01
+        },
+        "coarsened": 22,
+        "coverage": 0.95,
+        "defined": 100,
+        "inside": 95,
+        "opportunity_centered_sensitivity": {
+          "above": 1,
+          "below": 1,
+          "claim_direction_false_positive_rate": {
+            "denominator": 100,
+            "numerator": 1,
+            "rate": 0.01
+          },
+          "coverage": 0.98,
+          "defined": 100,
+          "inside": 98
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 100,
+            "mean": 0.00029385523941374885
+          },
+          "observed_retention_gap": {
+            "defined": 100,
+            "mean": 0.00025521519780892233
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 100,
+            "mean": -7.462803395912826
+          }
+        },
+        "removed_percent": 1,
+        "training_fold": 1
+      },
+      {
+        "above": 8,
+        "below": 2,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 4,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 32,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "coverage": 0.875,
+            "defined": 32,
+            "inside": 28
+          },
+          "without_coarsening": {
+            "above": 4,
+            "below": 2,
+            "claim_direction_false_positive_rate": {
+              "denominator": 68,
+              "numerator": 2,
+              "rate": 0.029411764705882353
+            },
+            "coverage": 0.9117647058823529,
+            "defined": 68,
+            "inside": 62
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 100,
+          "numerator": 2,
+          "rate": 0.02
+        },
+        "coarsened": 32,
+        "coverage": 0.9,
+        "defined": 100,
+        "inside": 90,
+        "opportunity_centered_sensitivity": {
+          "above": 2,
+          "below": 3,
+          "claim_direction_false_positive_rate": {
+            "denominator": 100,
+            "numerator": 3,
+            "rate": 0.03
+          },
+          "coverage": 0.95,
+          "defined": 100,
+          "inside": 95
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 100,
+            "mean": 0.0005290373614016355
+          },
+          "observed_retention_gap": {
+            "defined": 100,
+            "mean": 0.0005047602085688607
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 100,
+            "mean": -6.797951423098685
+          }
+        },
+        "removed_percent": 2,
+        "training_fold": 1
+      },
+      {
+        "above": 7,
+        "below": 1,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 5,
+            "below": 1,
+            "claim_direction_false_positive_rate": {
+              "denominator": 74,
+              "numerator": 1,
+              "rate": 0.013513513513513514
+            },
+            "coverage": 0.918918918918919,
+            "defined": 74,
+            "inside": 68
+          },
+          "without_coarsening": {
+            "above": 2,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 26,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "coverage": 0.9230769230769231,
+            "defined": 26,
+            "inside": 24
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 100,
+          "numerator": 1,
+          "rate": 0.01
+        },
+        "coarsened": 74,
+        "coverage": 0.92,
+        "defined": 100,
+        "inside": 92,
+        "opportunity_centered_sensitivity": {
+          "above": 1,
+          "below": 4,
+          "claim_direction_false_positive_rate": {
+            "denominator": 100,
+            "numerator": 4,
+            "rate": 0.04
+          },
+          "coverage": 0.95,
+          "defined": 100,
+          "inside": 95
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 100,
+            "mean": 0.0011007128698509979
+          },
+          "observed_retention_gap": {
+            "defined": 100,
+            "mean": 0.000988400470642198
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 100,
+            "mean": -5.870512215558294
+          }
+        },
+        "removed_percent": 5,
+        "training_fold": 1
+      },
+      {
+        "above": 13,
+        "below": 0,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 13,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 97,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "coverage": 0.865979381443299,
+            "defined": 97,
+            "inside": 84
+          },
+          "without_coarsening": {
+            "above": 0,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "coverage": 1.0,
+            "defined": 3,
+            "inside": 3
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 100,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "coarsened": 97,
+        "coverage": 0.87,
+        "defined": 100,
+        "inside": 87,
+        "opportunity_centered_sensitivity": {
+          "above": 3,
+          "below": 4,
+          "claim_direction_false_positive_rate": {
+            "denominator": 100,
+            "numerator": 4,
+            "rate": 0.04
+          },
+          "coverage": 0.93,
+          "defined": 100,
+          "inside": 93
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 100,
+            "mean": 0.0017699856957931362
+          },
+          "observed_retention_gap": {
+            "defined": 100,
+            "mean": 0.0018005520287906907
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 100,
+            "mean": -5.0173548540543065
+          }
+        },
+        "removed_percent": 10,
+        "training_fold": 1
+      },
+      {
+        "above": 3,
+        "below": 1,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 0,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 18,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "coverage": 1.0,
+            "defined": 18,
+            "inside": 18
+          },
+          "without_coarsening": {
+            "above": 3,
+            "below": 1,
+            "claim_direction_false_positive_rate": {
+              "denominator": 82,
+              "numerator": 1,
+              "rate": 0.012195121951219513
+            },
+            "coverage": 0.9512195121951219,
+            "defined": 82,
+            "inside": 78
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 100,
+          "numerator": 1,
+          "rate": 0.01
+        },
+        "coarsened": 18,
+        "coverage": 0.96,
+        "defined": 100,
+        "inside": 96,
+        "opportunity_centered_sensitivity": {
+          "above": 2,
+          "below": 4,
+          "claim_direction_false_positive_rate": {
+            "denominator": 100,
+            "numerator": 4,
+            "rate": 0.04
+          },
+          "coverage": 0.94,
+          "defined": 100,
+          "inside": 94
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 100,
+            "mean": 0.00028532296517825786
+          },
+          "observed_retention_gap": {
+            "defined": 100,
+            "mean": 0.00010329668465863695
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 100,
+            "mean": -7.202093254465108
+          }
+        },
+        "removed_percent": 1,
+        "training_fold": 2
+      },
+      {
+        "above": 7,
+        "below": 3,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 0,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 30,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "coverage": 1.0,
+            "defined": 30,
+            "inside": 30
+          },
+          "without_coarsening": {
+            "above": 7,
+            "below": 3,
+            "claim_direction_false_positive_rate": {
+              "denominator": 70,
+              "numerator": 3,
+              "rate": 0.04285714285714286
+            },
+            "coverage": 0.8571428571428571,
+            "defined": 70,
+            "inside": 60
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 100,
+          "numerator": 3,
+          "rate": 0.03
+        },
+        "coarsened": 30,
+        "coverage": 0.9,
+        "defined": 100,
+        "inside": 90,
+        "opportunity_centered_sensitivity": {
+          "above": 3,
+          "below": 5,
+          "claim_direction_false_positive_rate": {
+            "denominator": 100,
+            "numerator": 5,
+            "rate": 0.05
+          },
+          "coverage": 0.92,
+          "defined": 100,
+          "inside": 92
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 100,
+            "mean": 0.0005160155784747554
+          },
+          "observed_retention_gap": {
+            "defined": 100,
+            "mean": 0.00022982426971960624
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 100,
+            "mean": -6.610139268200812
+          }
+        },
+        "removed_percent": 2,
+        "training_fold": 2
+      },
+      {
+        "above": 8,
+        "below": 0,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 5,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 64,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "coverage": 0.921875,
+            "defined": 64,
+            "inside": 59
+          },
+          "without_coarsening": {
+            "above": 3,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 36,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "coverage": 0.9166666666666666,
+            "defined": 36,
+            "inside": 33
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 100,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "coarsened": 64,
+        "coverage": 0.92,
+        "defined": 100,
+        "inside": 92,
+        "opportunity_centered_sensitivity": {
+          "above": 2,
+          "below": 4,
+          "claim_direction_false_positive_rate": {
+            "denominator": 100,
+            "numerator": 4,
+            "rate": 0.04
+          },
+          "coverage": 0.94,
+          "defined": 100,
+          "inside": 94
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 100,
+            "mean": 0.0010558143477722092
+          },
+          "observed_retention_gap": {
+            "defined": 100,
+            "mean": 0.0007363476219211584
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 100,
+            "mean": -5.629934263151057
+          }
+        },
+        "removed_percent": 5,
+        "training_fold": 2
+      },
+      {
+        "above": 11,
+        "below": 1,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 11,
+            "below": 1,
+            "claim_direction_false_positive_rate": {
+              "denominator": 100,
+              "numerator": 1,
+              "rate": 0.01
+            },
+            "coverage": 0.88,
+            "defined": 100,
+            "inside": 88
+          },
+          "without_coarsening": {
+            "above": 0,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "coverage": null,
+            "defined": 0,
+            "inside": 0
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 100,
+          "numerator": 1,
+          "rate": 0.01
+        },
+        "coarsened": 100,
+        "coverage": 0.88,
+        "defined": 100,
+        "inside": 88,
+        "opportunity_centered_sensitivity": {
+          "above": 2,
+          "below": 4,
+          "claim_direction_false_positive_rate": {
+            "denominator": 100,
+            "numerator": 4,
+            "rate": 0.04
+          },
+          "coverage": 0.94,
+          "defined": 100,
+          "inside": 94
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 100,
+            "mean": 0.0017103064600303575
+          },
+          "observed_retention_gap": {
+            "defined": 100,
+            "mean": 0.001577251419246647
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 100,
+            "mean": -4.8107477918881525
+          }
+        },
+        "removed_percent": 10,
+        "training_fold": 2
+      }
+    ],
+    "distinct_hash_splits": 4,
+    "draws_per_comparison": 500,
+    "dyad_probability": 0.065,
+    "mean_fold_pearson_correlations": {
+      "observed_crossing_partners": {
+        "defined": 100,
+        "mean": -0.03142313919946491
+      },
+      "observed_directed_total_degree": {
+        "defined": 100,
+        "mean": -0.02804584302762636
+      },
+      "observed_undirected_degree": {
+        "defined": 100,
+        "mean": -0.03197314791074934
+      },
+      "potential_crossing_partners": {
+        "defined": 100,
+        "mean": -1.0
+      }
+    },
+    "nominal_coverage": 0.95,
+    "pooled_coverage": 0.9125,
+    "reciprocal_pairs_only": false,
+    "replications": 100,
+    "seed": 20261213,
+    "shared_hash_split_seeds": [
+      2547644333,
+      4258831033,
+      2554884473,
+      1662730298
+    ]
+  },
+  "null": {
+    "accounts_per_replication": 360,
+    "claim_direction": "targeted removal retains strictly fewer held-out links than the 2.5% matched quantile",
+    "claim_direction_false_positive_rate": {
+      "denominator": 1600,
+      "numerator": 26,
+      "rate": 0.01625
+    },
+    "comparisons": [
+      {
+        "above": 2,
+        "below": 3,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 1,
+            "below": 1,
+            "claim_direction_false_positive_rate": {
+              "denominator": 89,
+              "numerator": 1,
+              "rate": 0.011235955056179775
+            },
+            "coverage": 0.9775280898876404,
+            "defined": 89,
+            "inside": 87
+          },
+          "without_coarsening": {
+            "above": 1,
+            "below": 2,
+            "claim_direction_false_positive_rate": {
+              "denominator": 111,
+              "numerator": 2,
+              "rate": 0.018018018018018018
+            },
+            "coverage": 0.972972972972973,
+            "defined": 111,
+            "inside": 108
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 200,
+          "numerator": 3,
+          "rate": 0.015
+        },
+        "coarsened": 89,
+        "coverage": 0.975,
+        "defined": 200,
+        "inside": 195,
+        "opportunity_centered_sensitivity": {
+          "above": 1,
+          "below": 6,
+          "claim_direction_false_positive_rate": {
+            "denominator": 200,
+            "numerator": 6,
+            "rate": 0.03
+          },
+          "coverage": 0.965,
+          "defined": 200,
+          "inside": 193
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 200,
+            "mean": 0.0005580213060573115
+          },
+          "observed_retention_gap": {
+            "defined": 200,
+            "mean": 0.0006048375826711627
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 200,
+            "mean": -2.270819701241589
+          }
+        },
+        "removed_percent": 1,
+        "training_fold": 1
+      },
+      {
+        "above": 6,
+        "below": 3,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 5,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 123,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "coverage": 0.959349593495935,
+            "defined": 123,
+            "inside": 118
+          },
+          "without_coarsening": {
+            "above": 1,
+            "below": 3,
+            "claim_direction_false_positive_rate": {
+              "denominator": 77,
+              "numerator": 3,
+              "rate": 0.03896103896103896
+            },
+            "coverage": 0.948051948051948,
+            "defined": 77,
+            "inside": 73
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 200,
+          "numerator": 3,
+          "rate": 0.015
+        },
+        "coarsened": 123,
+        "coverage": 0.955,
+        "defined": 200,
+        "inside": 191,
+        "opportunity_centered_sensitivity": {
+          "above": 3,
+          "below": 4,
+          "claim_direction_false_positive_rate": {
+            "denominator": 200,
+            "numerator": 4,
+            "rate": 0.02
+          },
+          "coverage": 0.965,
+          "defined": 200,
+          "inside": 193
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 200,
+            "mean": 0.0010681615128634548
+          },
+          "observed_retention_gap": {
+            "defined": 200,
+            "mean": 0.0011783280436018484
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 200,
+            "mean": -2.223106035942984
+          }
+        },
+        "removed_percent": 2,
+        "training_fold": 1
+      },
+      {
+        "above": 10,
+        "below": 3,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 10,
+            "below": 1,
+            "claim_direction_false_positive_rate": {
+              "denominator": 168,
+              "numerator": 1,
+              "rate": 0.005952380952380952
+            },
+            "coverage": 0.9345238095238095,
+            "defined": 168,
+            "inside": 157
+          },
+          "without_coarsening": {
+            "above": 0,
+            "below": 2,
+            "claim_direction_false_positive_rate": {
+              "denominator": 32,
+              "numerator": 2,
+              "rate": 0.0625
+            },
+            "coverage": 0.9375,
+            "defined": 32,
+            "inside": 30
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 200,
+          "numerator": 3,
+          "rate": 0.015
+        },
+        "coarsened": 168,
+        "coverage": 0.935,
+        "defined": 200,
+        "inside": 187,
+        "opportunity_centered_sensitivity": {
+          "above": 5,
+          "below": 7,
+          "claim_direction_false_positive_rate": {
+            "denominator": 200,
+            "numerator": 7,
+            "rate": 0.035
+          },
+          "coverage": 0.94,
+          "defined": 200,
+          "inside": 188
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 200,
+            "mean": 0.002049848493735675
+          },
+          "observed_retention_gap": {
+            "defined": 200,
+            "mean": 0.0023370161847643717
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 200,
+            "mean": -1.9875351866965747
+          }
+        },
+        "removed_percent": 5,
+        "training_fold": 1
+      },
+      {
+        "above": 12,
+        "below": 3,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 12,
+            "below": 3,
+            "claim_direction_false_positive_rate": {
+              "denominator": 195,
+              "numerator": 3,
+              "rate": 0.015384615384615385
+            },
+            "coverage": 0.9230769230769231,
+            "defined": 195,
+            "inside": 180
+          },
+          "without_coarsening": {
+            "above": 0,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 5,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "coverage": 1.0,
+            "defined": 5,
+            "inside": 5
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 200,
+          "numerator": 3,
+          "rate": 0.015
+        },
+        "coarsened": 195,
+        "coverage": 0.925,
+        "defined": 200,
+        "inside": 185,
+        "opportunity_centered_sensitivity": {
+          "above": 7,
+          "below": 6,
+          "claim_direction_false_positive_rate": {
+            "denominator": 200,
+            "numerator": 6,
+            "rate": 0.03
+          },
+          "coverage": 0.935,
+          "defined": 200,
+          "inside": 187
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 200,
+            "mean": 0.0030909747702402425
+          },
+          "observed_retention_gap": {
+            "defined": 200,
+            "mean": 0.0035140229152240982
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 200,
+            "mean": -1.6344376382851806
+          }
+        },
+        "removed_percent": 10,
+        "training_fold": 1
+      },
+      {
+        "above": 5,
+        "below": 4,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 2,
+            "below": 4,
+            "claim_direction_false_positive_rate": {
+              "denominator": 65,
+              "numerator": 4,
+              "rate": 0.06153846153846154
+            },
+            "coverage": 0.9076923076923077,
+            "defined": 65,
+            "inside": 59
+          },
+          "without_coarsening": {
+            "above": 3,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 135,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "coverage": 0.9777777777777777,
+            "defined": 135,
+            "inside": 132
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 200,
+          "numerator": 4,
+          "rate": 0.02
+        },
+        "coarsened": 65,
+        "coverage": 0.955,
+        "defined": 200,
+        "inside": 191,
+        "opportunity_centered_sensitivity": {
+          "above": 3,
+          "below": 5,
+          "claim_direction_false_positive_rate": {
+            "denominator": 200,
+            "numerator": 5,
+            "rate": 0.025
+          },
+          "coverage": 0.96,
+          "defined": 200,
+          "inside": 192
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 200,
+            "mean": 0.0005987820594542744
+          },
+          "observed_retention_gap": {
+            "defined": 200,
+            "mean": 0.0006371726315910154
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 200,
+            "mean": -2.4689628460200144
+          }
+        },
+        "removed_percent": 1,
+        "training_fold": 2
+      },
+      {
+        "above": 10,
+        "below": 2,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 5,
+            "below": 1,
+            "claim_direction_false_positive_rate": {
+              "denominator": 95,
+              "numerator": 1,
+              "rate": 0.010526315789473684
+            },
+            "coverage": 0.9368421052631579,
+            "defined": 95,
+            "inside": 89
+          },
+          "without_coarsening": {
+            "above": 5,
+            "below": 1,
+            "claim_direction_false_positive_rate": {
+              "denominator": 105,
+              "numerator": 1,
+              "rate": 0.009523809523809525
+            },
+            "coverage": 0.9428571428571428,
+            "defined": 105,
+            "inside": 99
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 200,
+          "numerator": 2,
+          "rate": 0.01
+        },
+        "coarsened": 95,
+        "coverage": 0.94,
+        "defined": 200,
+        "inside": 188,
+        "opportunity_centered_sensitivity": {
+          "above": 7,
+          "below": 3,
+          "claim_direction_false_positive_rate": {
+            "denominator": 200,
+            "numerator": 3,
+            "rate": 0.015
+          },
+          "coverage": 0.95,
+          "defined": 200,
+          "inside": 190
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 200,
+            "mean": 0.0010572248801116394
+          },
+          "observed_retention_gap": {
+            "defined": 200,
+            "mean": 0.0013283318908666076
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 200,
+            "mean": -2.225789458934288
+          }
+        },
+        "removed_percent": 2,
+        "training_fold": 2
+      },
+      {
+        "above": 8,
+        "below": 5,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 6,
+            "below": 4,
+            "claim_direction_false_positive_rate": {
+              "denominator": 156,
+              "numerator": 4,
+              "rate": 0.02564102564102564
+            },
+            "coverage": 0.9358974358974359,
+            "defined": 156,
+            "inside": 146
+          },
+          "without_coarsening": {
+            "above": 2,
+            "below": 1,
+            "claim_direction_false_positive_rate": {
+              "denominator": 44,
+              "numerator": 1,
+              "rate": 0.022727272727272728
+            },
+            "coverage": 0.9318181818181818,
+            "defined": 44,
+            "inside": 41
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 200,
+          "numerator": 5,
+          "rate": 0.025
+        },
+        "coarsened": 156,
+        "coverage": 0.935,
+        "defined": 200,
+        "inside": 187,
+        "opportunity_centered_sensitivity": {
+          "above": 6,
+          "below": 6,
+          "claim_direction_false_positive_rate": {
+            "denominator": 200,
+            "numerator": 6,
+            "rate": 0.03
+          },
+          "coverage": 0.94,
+          "defined": 200,
+          "inside": 188
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 200,
+            "mean": 0.0019595535683954173
+          },
+          "observed_retention_gap": {
+            "defined": 200,
+            "mean": 0.0015588448519816378
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 200,
+            "mean": -1.90975229498657
+          }
+        },
+        "removed_percent": 5,
+        "training_fold": 2
+      },
+      {
+        "above": 13,
+        "below": 3,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 13,
+            "below": 3,
+            "claim_direction_false_positive_rate": {
+              "denominator": 193,
+              "numerator": 3,
+              "rate": 0.015544041450777202
+            },
+            "coverage": 0.917098445595855,
+            "defined": 193,
+            "inside": 177
+          },
+          "without_coarsening": {
+            "above": 0,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "coverage": 1.0,
+            "defined": 7,
+            "inside": 7
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 200,
+          "numerator": 3,
+          "rate": 0.015
+        },
+        "coarsened": 193,
+        "coverage": 0.92,
+        "defined": 200,
+        "inside": 184,
+        "opportunity_centered_sensitivity": {
+          "above": 7,
+          "below": 9,
+          "claim_direction_false_positive_rate": {
+            "denominator": 200,
+            "numerator": 9,
+            "rate": 0.045
+          },
+          "coverage": 0.92,
+          "defined": 200,
+          "inside": 184
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 200,
+            "mean": 0.0032501395566896882
+          },
+          "observed_retention_gap": {
+            "defined": 200,
+            "mean": 0.00349991033076513
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 200,
+            "mean": -1.69738573298335
+          }
+        },
+        "removed_percent": 10,
+        "training_fold": 2
+      }
+    ],
+    "distinct_hash_splits": 200,
+    "draws_per_comparison": 500,
+    "dyad_probability": 0.065,
+    "mean_fold_pearson_correlations": {
+      "observed_crossing_partners": {
+        "defined": 200,
+        "mean": -0.03747501601582671
+      },
+      "observed_directed_total_degree": {
+        "defined": 200,
+        "mean": -0.032934916033138556
+      },
+      "observed_undirected_degree": {
+        "defined": 200,
+        "mean": -0.0385578069066624
+      },
+      "potential_crossing_partners": {
+        "defined": 200,
+        "mean": -1.0
+      }
+    },
+    "nominal_coverage": 0.95,
+    "pooled_coverage": 0.9425,
+    "reciprocal_pairs_only": false,
+    "replications": 200,
+    "seed": 20261212,
+    "shared_hash_split_seeds": null
+  },
+  "planted": {
+    "bootstrap_rule": "paired account resampling with replacement, recomputing midranks and top-k membership",
+    "budget_rule": "round up the percentage of the eligible cohort",
+    "cohort_rule": "fixed supplied A/B cohort, or every binary-labelled account by default, including isolates",
+    "concentration": {
+      "account_denominator": "accounts with at least one crossing in the given role and scope",
+      "account_overlap_unit": "pooled crossing link share held by accounts in the role's top group in every selected layer",
+      "pair_overlap_unit": "distinct directed pair observed in at least two selected layers, counted once",
+      "pooled_unit": "distinct directed actor\u2013target pair per selected layer",
+      "scopes": {
+        "pairs_in_multiple_layers": {
+          "crossing_pairs": 809,
+          "recipients": {
+            "accounts": 425,
+            "gini": 0.3029273613029884,
+            "top_share": [
+              0.0,
+              0.04697156983930779,
+              0.07663782447466007,
+              0.15945611866501855,
+              0.25339925834363414,
+              0.33127317676143386,
+              0.4079110012360939,
+              0.4622991347342398,
+              0.5142150803461063,
+              0.5661310259579728,
+              0.6180469715698393,
+              0.6724351050679852,
+              0.7243510506798516,
+              0.7639060568603214,
+              0.7898640296662547,
+              0.8170580964153276,
+              0.8430160692212608,
+              0.8689740420271941,
+              0.8949320148331273,
+              0.9221260815822002,
+              0.9480840543881335,
+              0.9740420271940667,
+              1.0
+            ]
+          },
+          "senders": {
+            "accounts": 440,
+            "gini": 0.3023738622317114,
+            "top_share": [
+              0.0,
+              0.04573547589616811,
+              0.0754017305315204,
+              0.15327564894932014,
+              0.2521631644004944,
+              0.3337453646477132,
+              0.4079110012360939,
+              0.4622991347342398,
+              0.5166872682323856,
+              0.5710754017305315,
+              0.6254635352286774,
+              0.6798516687268232,
+              0.7280593325092707,
+              0.7552533992583437,
+              0.7824474660074165,
+              0.8096415327564895,
+              0.8368355995055624,
+              0.8640296662546354,
+              0.8912237330037083,
+              0.9184177997527813,
+              0.9456118665018541,
+              0.9728059332509271,
+              1.0
+            ]
+          }
+        },
+        "pooled": {
+          "crossing_pairs": 4954,
+          "recipients": {
+            "accounts": 639,
+            "gini": 0.3320413216300449,
+            "top_share": [
+              0.0,
+              0.05248284214775938,
+              0.09144125958821155,
+              0.18954380298748486,
+              0.27593863544610414,
+              0.3486071861122325,
+              0.41421073879693177,
+              0.47416229309648766,
+              0.5292692773516351,
+              0.5809446911586597,
+              0.6293903916027452,
+              0.6746063786838918,
+              0.719418651594671,
+              0.7581752119499394,
+              0.796931772305208,
+              0.8318530480419862,
+              0.8641501816713767,
+              0.896447315300767,
+              0.9228905934598305,
+              0.9487283003633428,
+              0.9695195801372628,
+              0.9884941461445297,
+              1.0
+            ]
+          },
+          "senders": {
+            "accounts": 634,
+            "gini": 0.322175369869678,
+            "top_share": [
+              0.0,
+              0.04763827210335083,
+              0.0843762616067824,
+              0.1806620912394025,
+              0.2644327815906338,
+              0.33831247476786436,
+              0.40230117077109406,
+              0.4634638675817521,
+              0.5205894226887364,
+              0.5706499798142914,
+              0.6223253936213161,
+              0.6689543802987485,
+              0.7127573677836092,
+              0.7547436415018167,
+              0.7935002018570851,
+              0.8318530480419862,
+              0.8631408962454582,
+              0.8954380298748487,
+              0.9241017359709326,
+              0.9491320145337101,
+              0.9717400080742834,
+              0.9901090028259992,
+              1.0
+            ]
+          }
+        },
+        "quote": {
+          "crossing_pairs": 1689,
+          "recipients": {
+            "accounts": 579,
+            "gini": 0.37036764352495216,
+            "top_share": [
+              0.0,
+              0.056246299585553584,
+              0.10065127294256956,
+              0.19301361752516283,
+              0.295441089402013,
+              0.3747779751332149,
+              0.443457667258733,
+              0.5085849615156898,
+              0.5600947306098283,
+              0.6116044997039668,
+              0.6631142687981054,
+              0.7134399052693902,
+              0.7477797513321492,
+              0.7821195973949082,
+              0.8164594434576673,
+              0.8507992895204263,
+              0.8851391355831854,
+              0.9147424511545293,
+              0.9319123741859088,
+              0.9490822972172883,
+              0.9662522202486679,
+              0.9834221432800474,
+              1.0
+            ]
+          },
+          "senders": {
+            "accounts": 568,
+            "gini": 0.3421611671211401,
+            "top_share": [
+              0.0,
+              0.046181172291296625,
+              0.08584961515689757,
+              0.1734754292480758,
+              0.26465364120781526,
+              0.3475429248075784,
+              0.413854351687389,
+              0.48016577856719955,
+              0.5411486086441681,
+              0.590882178804026,
+              0.6423919478981646,
+              0.6921255180580225,
+              0.7383066903493192,
+              0.7726465364120781,
+              0.8058022498519835,
+              0.8401420959147424,
+              0.8732978093546477,
+              0.9064535227945529,
+              0.9330965068087625,
+              0.9496743635287153,
+              0.9668442865600947,
+              0.9834221432800474,
+              1.0
+            ]
+          }
+        },
+        "reply": {
+          "crossing_pairs": 1658,
+          "recipients": {
+            "accounts": 571,
+            "gini": 0.3495718894116305,
+            "top_share": [
+              0.0,
+              0.04764776839565742,
+              0.08805790108564536,
+              0.17430639324487335,
+              0.2750301568154403,
+              0.3528347406513872,
+              0.42279855247285886,
+              0.49034981905910735,
+              0.5464414957780458,
+              0.5971049457177322,
+              0.649577804583836,
+              0.7002412545235223,
+              0.7394451145958987,
+              0.7744270205066345,
+              0.8082026537997588,
+              0.8431845597104946,
+              0.8769601930036188,
+              0.9119420989143546,
+              0.9312424607961399,
+              0.9487334137515079,
+              0.96562123039807,
+              0.9831121833534379,
+              1.0
+            ]
+          },
+          "senders": {
+            "accounts": 580,
+            "gini": 0.3491036146582921,
+            "top_share": [
+              0.0,
+              0.04764776839565742,
+              0.08624849215922799,
+              0.16948130277442702,
+              0.27020506634499397,
+              0.35042219541616404,
+              0.4203860072376357,
+              0.48914354644149577,
+              0.5416164053075995,
+              0.5940892641737032,
+              0.646562123039807,
+              0.6990349819059107,
+              0.7406513872135102,
+              0.7756332931242461,
+              0.8106151990349819,
+              0.8455971049457177,
+              0.8805790108564535,
+              0.9125452352231604,
+              0.9300361881785284,
+              0.9475271411338962,
+              0.9650180940892642,
+              0.982509047044632,
+              1.0
+            ]
+          }
+        },
+        "repost": {
+          "crossing_pairs": 1607,
+          "recipients": {
+            "accounts": 568,
+            "gini": 0.34480639280612113,
+            "top_share": [
+              0.0,
+              0.049782202862476664,
+              0.09023024268823895,
+              0.17734909769757312,
+              0.2713130056004978,
+              0.35283136278780336,
+              0.4225264467952707,
+              0.48599875544492843,
+              0.5401369010578718,
+              0.5924082140634723,
+              0.6465463596764157,
+              0.6981953951462352,
+              0.7330429371499689,
+              0.7691350342252644,
+              0.8039825762289982,
+              0.8400746733042938,
+              0.8749222153080274,
+              0.909769757311761,
+              0.9296826384567517,
+              0.9471064094586186,
+              0.9651524579962664,
+              0.9825762289981331,
+              1.0
+            ]
+          },
+          "senders": {
+            "accounts": 573,
+            "gini": 0.36284318931898074,
+            "top_share": [
+              0.0,
+              0.04853764779091475,
+              0.08836341008089608,
+              0.179215930304916,
+              0.2806471686372122,
+              0.35905413814561293,
+              0.4312383322962041,
+              0.5021779713752333,
+              0.5544492843808339,
+              0.6085874299937772,
+              0.6627255756067206,
+              0.7125077784691972,
+              0.7485998755444928,
+              0.7846919726197884,
+              0.819539514623522,
+              0.8556316116988176,
+              0.8917237087741132,
+              0.911014312383323,
+              0.9290603609209708,
+              0.9471064094586186,
+              0.9645301804604853,
+              0.9825762289981331,
+              1.0
+            ]
+          }
+        }
+      },
+      "top_accounts_in_every_layer": {
+        "recipients": {
+          "accounts": [
+            0,
+            0,
+            3,
+            17,
+            29,
+            33,
+            37,
+            40,
+            46,
+            52,
+            66,
+            84,
+            105,
+            129,
+            151,
+            180,
+            201,
+            226,
+            272,
+            323,
+            373,
+            417,
+            463
+          ],
+          "pooled_pair_share": [
+            0.0,
+            0.0,
+            0.022809850625756963,
+            0.10940654016955995,
+            0.17379895034315704,
+            0.19216794509487284,
+            0.20407751312071054,
+            0.21215179652805813,
+            0.22607993540573273,
+            0.23859507468712152,
+            0.268873637464675,
+            0.3114654824384336,
+            0.34800161485668146,
+            0.3883730318934195,
+            0.42874444893015745,
+            0.48284214775938633,
+            0.517561566410981,
+            0.561162696810658,
+            0.6199031085991118,
+            0.6814695195801372,
+            0.742834073475979,
+            0.7963262010496568,
+            0.8552684699232943
+          ]
+        },
+        "senders": {
+          "accounts": [
+            0,
+            0,
+            2,
+            21,
+            28,
+            31,
+            34,
+            40,
+            49,
+            58,
+            68,
+            81,
+            103,
+            128,
+            158,
+            187,
+            209,
+            235,
+            283,
+            337,
+            386,
+            437,
+            479
+          ],
+          "pooled_pair_share": [
+            0.0,
+            0.0,
+            0.014533710133225677,
+            0.12616067823980623,
+            0.16168752523213564,
+            0.17581752119499394,
+            0.18389180460234153,
+            0.20165522809850625,
+            0.22426322163907952,
+            0.24465078724263223,
+            0.2674606378683892,
+            0.2961243439644732,
+            0.341138473960436,
+            0.38251917642309247,
+            0.43480016148566814,
+            0.4876867178037949,
+            0.5262414210738797,
+            0.5660072668550666,
+            0.6261606782398063,
+            0.6949939442874445,
+            0.7501009285425918,
+            0.8146951958013726,
+            0.8661687525232136
+          ]
+        }
+      },
+      "top_percent": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100
+      ]
+    },
+    "crossing_link_unit": "distinct directed actor\u2013target pair per selected layer",
+    "crossing_partner_unit": "distinct opposite-side accounts in either direction across selected layers",
+    "degree_unit": "in-degree plus out-degree on distinct directed pairs per layer in training",
+    "eligible_accounts": 640,
+    "fold_orders": [
+      {
+        "evaluation_fold": 2,
+        "original_crossing_links": 2472,
+        "removal_curve": [
+          {
+            "high_degree_retained_share": 0.982200647249191,
+            "matched_random": {
+              "coarsened_target_cells": 0,
+              "coarsening_level_by_side": {
+                "A": 0,
+                "B": 0
+              },
+              "defined_draws": 500,
+              "draws": 500,
+              "final_target_cells": 2,
+              "initial_sparse_target_cells": 0,
+              "interval95": [
+                0.9575040453074434,
+                0.9866504854368932
+              ],
+              "mean": 0.9750784789644013,
+              "median": 0.9757281553398058
+            },
+            "removed_count": 7,
+            "removed_percent": 1,
+            "targeted_retained_share": 0.9223300970873787
+          },
+          {
+            "high_degree_retained_share": 0.9668284789644013,
+            "matched_random": {
+              "coarsened_target_cells": 0,
+              "coarsening_level_by_side": {
+                "A": 0,
+                "B": 0
+              },
+              "defined_draws": 500,
+              "draws": 500,
+              "final_target_cells": 5,
+              "initial_sparse_target_cells": 0,
+              "interval95": [
+                0.9336569579288025,
+                0.9716828478964401
+              ],
+              "mean": 0.9548122977346278,
+              "median": 0.9555016181229774
+            },
+            "removed_count": 13,
+            "removed_percent": 2,
+            "targeted_retained_share": 0.8483009708737864
+          },
+          {
+            "high_degree_retained_share": 0.8956310679611651,
+            "matched_random": {
+              "coarsened_target_cells": 0,
+              "coarsening_level_by_side": {
+                "A": 0,
+                "B": 0
+              },
+              "defined_draws": 500,
+              "draws": 500,
+              "final_target_cells": 8,
+              "initial_sparse_target_cells": 0,
+              "interval95": [
+                0.8652912621359223,
+                0.9183050161812297
+              ],
+              "mean": 0.8934158576051779,
+              "median": 0.8942152103559871
+            },
+            "removed_count": 32,
+            "removed_percent": 5,
+            "targeted_retained_share": 0.6290453074433657
+          },
+          {
+            "high_degree_retained_share": 0.8090614886731391,
+            "matched_random": {
+              "coarsened_target_cells": 0,
+              "coarsening_level_by_side": {
+                "A": 0,
+                "B": 0
+              },
+              "defined_draws": 500,
+              "draws": 500,
+              "final_target_cells": 10,
+              "initial_sparse_target_cells": 0,
+              "interval95": [
+                0.7629449838187703,
+                0.8329288025889967
+              ],
+              "mean": 0.8020760517799354,
+              "median": 0.8038025889967637
+            },
+            "removed_count": 64,
+            "removed_percent": 10,
+            "targeted_retained_share": 0.5728155339805825
+          }
+        ],
+        "synthetic_plant_recovery": {
+          "median_training_partners_other": 5.0,
+          "median_training_partners_planted": 20.5,
+          "planted_accounts_in_targeted_top_5_percent": 32
+        },
+        "training_fold": 1,
+        "who_bridges": {
+          "betweenness_exact": false,
+          "betweenness_sources": 128,
+          "predictors": {
+            "betweenness": {
+              "spearman": {
+                "defined_draws": 500,
+                "draws": 500,
+                "estimate": -0.012153929010258512,
+                "interval95": [
+                  -0.09309791355320252,
+                  0.06497590700585319
+                ],
+                "median": -0.008460729160725836
+              },
+              "top_k_precision": {
+                "defined_draws": 500,
+                "draws": 500,
+                "estimate": 0.0,
+                "interval95": [
+                  0.0,
+                  0.09375
+                ],
+                "median": 0.0
+              }
+            },
+            "k_shell": {
+              "spearman": {
+                "defined_draws": 500,
+                "draws": 500,
+                "estimate": -0.0218199100065918,
+                "interval95": [
+                  -0.09218428018676006,
+                  0.049240746621867594
+                ],
+                "median": -0.02013202682605252
+              },
+              "top_k_precision": {
+                "defined_draws": 500,
+                "draws": 500,
+                "estimate": 0.09375,
+                "interval95": [
+                  0.0,
+                  0.21875
+                ],
+                "median": 0.09375
+              }
+            },
+            "total_degree": {
+              "spearman": {
+                "defined_draws": 500,
+                "draws": 500,
+                "estimate": 0.02049393996518797,
+                "interval95": [
+                  -0.05657727383339507,
+                  0.08687433863022445
+                ],
+                "median": 0.021119467669574867
+              },
+              "top_k_precision": {
+                "defined_draws": 500,
+                "draws": 500,
+                "estimate": 0.0625,
+                "interval95": [
+                  0.0,
+                  0.1726562499999993
+                ],
+                "median": 0.0625
+              }
+            }
+          },
+          "projection": "simple undirected unweighted union of training pairs across selected layers, including isolates",
+          "projection_edges": 6820,
+          "top_k": 32
+        }
+      },
+      {
+        "evaluation_fold": 1,
+        "original_crossing_links": 2482,
+        "removal_curve": [
+          {
+            "high_degree_retained_share": 0.9770346494762289,
+            "matched_random": {
+              "coarsened_target_cells": 0,
+              "coarsening_level_by_side": {
+                "A": 0,
+                "B": 0
+              },
+              "defined_draws": 500,
+              "draws": 500,
+              "final_target_cells": 5,
+              "initial_sparse_target_cells": 0,
+              "interval95": [
+                0.9625100725221595,
+                0.9867042707493956
+              ],
+              "mean": 0.9771539081385979,
+              "median": 0.9778404512489928
+            },
+            "removed_count": 7,
+            "removed_percent": 1,
+            "targeted_retained_share": 0.9206285253827559
+          },
+          {
+            "high_degree_retained_share": 0.9633360193392425,
+            "matched_random": {
+              "coarsened_target_cells": 0,
+              "coarsening_level_by_side": {
+                "A": 0,
+                "B": 0
+              },
+              "defined_draws": 500,
+              "draws": 500,
+              "final_target_cells": 7,
+              "initial_sparse_target_cells": 0,
+              "interval95": [
+                0.9387389202256244,
+                0.9726027397260274
+              ],
+              "mean": 0.9586132151490734,
+              "median": 0.959709911361805
+            },
+            "removed_count": 13,
+            "removed_percent": 2,
+            "targeted_retained_share": 0.8585817888799355
+          },
+          {
+            "high_degree_retained_share": 0.8972602739726028,
+            "matched_random": {
+              "coarsened_target_cells": 0,
+              "coarsening_level_by_side": {
+                "A": 0,
+                "B": 0
+              },
+              "defined_draws": 500,
+              "draws": 500,
+              "final_target_cells": 8,
+              "initial_sparse_target_cells": 0,
+              "interval95": [
+                0.8704572925060435,
+                0.9196313456889605
+              ],
+              "mean": 0.8972997582594682,
+              "median": 0.8980660757453667
+            },
+            "removed_count": 32,
+            "removed_percent": 5,
+            "targeted_retained_share": 0.6514907332796132
+          },
+          {
+            "high_degree_retained_share": 0.7892828364222402,
+            "matched_random": {
+              "coarsened_target_cells": 0,
+              "coarsening_level_by_side": {
+                "A": 0,
+                "B": 0
+              },
+              "defined_draws": 500,
+              "draws": 500,
+              "final_target_cells": 8,
+              "initial_sparse_target_cells": 0,
+              "interval95": [
+                0.7709407735697018,
+                0.831204673650282
+              ],
+              "mean": 0.8008751007252216,
+              "median": 0.8013698630136986
+            },
+            "removed_count": 64,
+            "removed_percent": 10,
+            "targeted_retained_share": 0.5765511684125705
+          }
+        ],
+        "synthetic_plant_recovery": {
+          "median_training_partners_other": 5.0,
+          "median_training_partners_planted": 22.0,
+          "planted_accounts_in_targeted_top_5_percent": 32
+        },
+        "training_fold": 2,
+        "who_bridges": {
+          "betweenness_exact": false,
+          "betweenness_sources": 128,
+          "predictors": {
+            "betweenness": {
+              "spearman": {
+                "defined_draws": 500,
+                "draws": 500,
+                "estimate": 0.043757320168318334,
+                "interval95": [
+                  -0.04453123812246951,
+                  0.1267930546102048
+                ],
+                "median": 0.042264188981835926
+              },
+              "top_k_precision": {
+                "defined_draws": 500,
+                "draws": 500,
+                "estimate": 0.09375,
+                "interval95": [
+                  0.0,
+                  0.1875
+                ],
+                "median": 0.0625
+              }
+            },
+            "k_shell": {
+              "spearman": {
+                "defined_draws": 500,
+                "draws": 500,
+                "estimate": 0.057721949489781835,
+                "interval95": [
+                  -0.008789122811712282,
+                  0.12013684492086665
+                ],
+                "median": 0.05699759987523939
+              },
+              "top_k_precision": {
+                "defined_draws": 500,
+                "draws": 500,
+                "estimate": 0.09375,
+                "interval95": [
+                  0.0,
+                  0.21875
+                ],
+                "median": 0.09375
+              }
+            },
+            "total_degree": {
+              "spearman": {
+                "defined_draws": 500,
+                "draws": 500,
+                "estimate": 0.08017781399641291,
+                "interval95": [
+                  -0.0034444781155205098,
+                  0.15559579660923245
+                ],
+                "median": 0.07877292525386406
+              },
+              "top_k_precision": {
+                "defined_draws": 500,
+                "draws": 500,
+                "estimate": 0.0625,
+                "interval95": [
+                  0.0,
+                  0.15625
+                ],
+                "median": 0.0625
+              }
+            }
+          },
+          "projection": "simple undirected unweighted union of training pairs across selected layers, including isolates",
+          "projection_edges": 6766,
+          "top_k": 32
+        }
+      }
+    ],
+    "interpretation": "Bridge is a structural description only.",
+    "layers": [
+      "repost",
+      "reply",
+      "quote"
+    ],
+    "matching_rule": "Match side and separate training in/out-degree bins 0, 1, 2\u20133, 4\u20137, and so on. Within each side, merge adjacent bin indices in groups of 2, 4, 8, and so on along both axes until every targeted cell has at least two candidates per selected account or the side is pooled. Sample each cell's target quota uniformly without replacement, including targeted accounts in the pool.",
+    "seed": 20261212,
+    "top_k_rule": "top 5% of the eligible cohort rounded up; break score ties by seeded account hash"
+  },
+  "planted_bridge_count": 32,
+  "reciprocal_null": {
+    "accounts_per_replication": 2000,
+    "claim_direction": "targeted removal retains strictly fewer held-out links than the 2.5% matched quantile",
+    "claim_direction_false_positive_rate": {
+      "denominator": 800,
+      "numerator": 12,
+      "rate": 0.015
+    },
+    "comparisons": [
+      {
+        "above": 2,
+        "below": 0,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 0,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "coverage": null,
+            "defined": 0,
+            "inside": 0
+          },
+          "without_coarsening": {
+            "above": 2,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 100,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "coverage": 0.98,
+            "defined": 100,
+            "inside": 98
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 100,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "coarsened": 0,
+        "coverage": 0.98,
+        "defined": 100,
+        "inside": 98,
+        "opportunity_centered_sensitivity": {
+          "above": 1,
+          "below": 2,
+          "claim_direction_false_positive_rate": {
+            "denominator": 100,
+            "numerator": 2,
+            "rate": 0.02
+          },
+          "coverage": 0.97,
+          "defined": 100,
+          "inside": 97
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 100,
+            "mean": 0.0002808833511716917
+          },
+          "observed_retention_gap": {
+            "defined": 100,
+            "mean": 0.00018060322559656171
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 100,
+            "mean": -7.135092420047048
+          }
+        },
+        "removed_percent": 1,
+        "training_fold": 1
+      },
+      {
+        "above": 8,
+        "below": 3,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 0,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "coverage": null,
+            "defined": 0,
+            "inside": 0
+          },
+          "without_coarsening": {
+            "above": 8,
+            "below": 3,
+            "claim_direction_false_positive_rate": {
+              "denominator": 100,
+              "numerator": 3,
+              "rate": 0.03
+            },
+            "coverage": 0.89,
+            "defined": 100,
+            "inside": 89
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 100,
+          "numerator": 3,
+          "rate": 0.03
+        },
+        "coarsened": 0,
+        "coverage": 0.89,
+        "defined": 100,
+        "inside": 89,
+        "opportunity_centered_sensitivity": {
+          "above": 0,
+          "below": 4,
+          "claim_direction_false_positive_rate": {
+            "denominator": 100,
+            "numerator": 4,
+            "rate": 0.04
+          },
+          "coverage": 0.96,
+          "defined": 100,
+          "inside": 96
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 100,
+            "mean": 0.0004844641690794089
+          },
+          "observed_retention_gap": {
+            "defined": 100,
+            "mean": 0.0003766949300364997
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 100,
+            "mean": -6.228552203367424
+          }
+        },
+        "removed_percent": 2,
+        "training_fold": 1
+      },
+      {
+        "above": 6,
+        "below": 1,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 0,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "coverage": null,
+            "defined": 0,
+            "inside": 0
+          },
+          "without_coarsening": {
+            "above": 6,
+            "below": 1,
+            "claim_direction_false_positive_rate": {
+              "denominator": 100,
+              "numerator": 1,
+              "rate": 0.01
+            },
+            "coverage": 0.93,
+            "defined": 100,
+            "inside": 93
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 100,
+          "numerator": 1,
+          "rate": 0.01
+        },
+        "coarsened": 0,
+        "coverage": 0.93,
+        "defined": 100,
+        "inside": 93,
+        "opportunity_centered_sensitivity": {
+          "above": 1,
+          "below": 4,
+          "claim_direction_false_positive_rate": {
+            "denominator": 100,
+            "numerator": 4,
+            "rate": 0.04
+          },
+          "coverage": 0.95,
+          "defined": 100,
+          "inside": 95
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 100,
+            "mean": 0.0009212539340270226
+          },
+          "observed_retention_gap": {
+            "defined": 100,
+            "mean": 0.0007440923441560498
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 100,
+            "mean": -4.923767484976254
+          }
+        },
+        "removed_percent": 5,
+        "training_fold": 1
+      },
+      {
+        "above": 11,
+        "below": 0,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 0,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "coverage": null,
+            "defined": 0,
+            "inside": 0
+          },
+          "without_coarsening": {
+            "above": 11,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 100,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "coverage": 0.89,
+            "defined": 100,
+            "inside": 89
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 100,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "coarsened": 0,
+        "coverage": 0.89,
+        "defined": 100,
+        "inside": 89,
+        "opportunity_centered_sensitivity": {
+          "above": 2,
+          "below": 3,
+          "claim_direction_false_positive_rate": {
+            "denominator": 100,
+            "numerator": 3,
+            "rate": 0.03
+          },
+          "coverage": 0.95,
+          "defined": 100,
+          "inside": 95
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 100,
+            "mean": 0.0013824147761217506
+          },
+          "observed_retention_gap": {
+            "defined": 100,
+            "mean": 0.0013885110977491766
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 100,
+            "mean": -3.93573818700324
+          }
+        },
+        "removed_percent": 10,
+        "training_fold": 1
+      },
+      {
+        "above": 3,
+        "below": 3,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 0,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "coverage": null,
+            "defined": 0,
+            "inside": 0
+          },
+          "without_coarsening": {
+            "above": 3,
+            "below": 3,
+            "claim_direction_false_positive_rate": {
+              "denominator": 100,
+              "numerator": 3,
+              "rate": 0.03
+            },
+            "coverage": 0.94,
+            "defined": 100,
+            "inside": 94
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 100,
+          "numerator": 3,
+          "rate": 0.03
+        },
+        "coarsened": 0,
+        "coverage": 0.94,
+        "defined": 100,
+        "inside": 94,
+        "opportunity_centered_sensitivity": {
+          "above": 2,
+          "below": 7,
+          "claim_direction_false_positive_rate": {
+            "denominator": 100,
+            "numerator": 7,
+            "rate": 0.07
+          },
+          "coverage": 0.91,
+          "defined": 100,
+          "inside": 91
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 100,
+            "mean": 0.0002731079900351899
+          },
+          "observed_retention_gap": {
+            "defined": 100,
+            "mean": 9.799106482336729e-05
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 100,
+            "mean": -6.894049620512825
+          }
+        },
+        "removed_percent": 1,
+        "training_fold": 2
+      },
+      {
+        "above": 6,
+        "below": 3,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 0,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "coverage": null,
+            "defined": 0,
+            "inside": 0
+          },
+          "without_coarsening": {
+            "above": 6,
+            "below": 3,
+            "claim_direction_false_positive_rate": {
+              "denominator": 100,
+              "numerator": 3,
+              "rate": 0.03
+            },
+            "coverage": 0.91,
+            "defined": 100,
+            "inside": 91
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 100,
+          "numerator": 3,
+          "rate": 0.03
+        },
+        "coarsened": 0,
+        "coverage": 0.91,
+        "defined": 100,
+        "inside": 91,
+        "opportunity_centered_sensitivity": {
+          "above": 3,
+          "below": 9,
+          "claim_direction_false_positive_rate": {
+            "denominator": 100,
+            "numerator": 9,
+            "rate": 0.09
+          },
+          "coverage": 0.88,
+          "defined": 100,
+          "inside": 88
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 100,
+            "mean": 0.00047047107973482126
+          },
+          "observed_retention_gap": {
+            "defined": 100,
+            "mean": 0.00011801344968077055
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 100,
+            "mean": -6.0283558015331575
+          }
+        },
+        "removed_percent": 2,
+        "training_fold": 2
+      },
+      {
+        "above": 8,
+        "below": 2,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 0,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "coverage": null,
+            "defined": 0,
+            "inside": 0
+          },
+          "without_coarsening": {
+            "above": 8,
+            "below": 2,
+            "claim_direction_false_positive_rate": {
+              "denominator": 100,
+              "numerator": 2,
+              "rate": 0.02
+            },
+            "coverage": 0.9,
+            "defined": 100,
+            "inside": 90
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 100,
+          "numerator": 2,
+          "rate": 0.02
+        },
+        "coarsened": 0,
+        "coverage": 0.9,
+        "defined": 100,
+        "inside": 90,
+        "opportunity_centered_sensitivity": {
+          "above": 2,
+          "below": 8,
+          "claim_direction_false_positive_rate": {
+            "denominator": 100,
+            "numerator": 8,
+            "rate": 0.08
+          },
+          "coverage": 0.9,
+          "defined": 100,
+          "inside": 90
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 100,
+            "mean": 0.0008875976361351554
+          },
+          "observed_retention_gap": {
+            "defined": 100,
+            "mean": 0.00048687989634030207
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 100,
+            "mean": -4.742465878775556
+          }
+        },
+        "removed_percent": 5,
+        "training_fold": 2
+      },
+      {
+        "above": 7,
+        "below": 0,
+        "by_coarsening": {
+          "with_coarsening": {
+            "above": 0,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "coverage": null,
+            "defined": 0,
+            "inside": 0
+          },
+          "without_coarsening": {
+            "above": 7,
+            "below": 0,
+            "claim_direction_false_positive_rate": {
+              "denominator": 100,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "coverage": 0.93,
+            "defined": 100,
+            "inside": 93
+          }
+        },
+        "claim_direction_false_positive_rate": {
+          "denominator": 100,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "coarsened": 0,
+        "coverage": 0.93,
+        "defined": 100,
+        "inside": 93,
+        "opportunity_centered_sensitivity": {
+          "above": 3,
+          "below": 6,
+          "claim_direction_false_positive_rate": {
+            "denominator": 100,
+            "numerator": 6,
+            "rate": 0.06
+          },
+          "coverage": 0.91,
+          "defined": 100,
+          "inside": 91
+        },
+        "opportunity_diagnostics": {
+          "expected_gap_from_potential_dyads": {
+            "defined": 100,
+            "mean": 0.0013313695520887295
+          },
+          "observed_retention_gap": {
+            "defined": 100,
+            "mean": 0.0011745291333420237
+          },
+          "target_minus_matched_evaluation_partners": {
+            "defined": 100,
+            "mean": -3.752258292903546
+          }
+        },
+        "removed_percent": 10,
+        "training_fold": 2
+      }
+    ],
+    "distinct_hash_splits": 4,
+    "draws_per_comparison": 500,
+    "dyad_probability": 0.065,
+    "mean_fold_pearson_correlations": {
+      "observed_crossing_partners": {
+        "defined": 100,
+        "mean": -0.03142313919946491
+      },
+      "observed_directed_total_degree": {
+        "defined": 100,
+        "mean": -0.03197314791074934
+      },
+      "observed_undirected_degree": {
+        "defined": 100,
+        "mean": -0.03197314791074934
+      },
+      "potential_crossing_partners": {
+        "defined": 100,
+        "mean": -1.0
+      }
+    },
+    "nominal_coverage": 0.95,
+    "pooled_coverage": 0.92125,
+    "reciprocal_pairs_only": true,
+    "replications": 100,
+    "seed": 20261213,
+    "shared_hash_split_seeds": [
+      2547644333,
+      4258831033,
+      2554884473,
+      1662730298
+    ]
+  },
+  "seed": 20261212,
+  "synthetic": true
+}

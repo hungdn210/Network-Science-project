@@ -1,0 +1,30 @@
+[archive]
+event_date = 2023-10-07
+layers = ["repost", "reply", "quote"]
+
+[seeds]
+label_split = 20261130
+nulls = 20261209
+
+# Proposed thresholds from section 3.6, subject to the analysis plan freeze.
+[thresholds]
+status = "provisional"
+minimum_development_reliability_users = 60
+minimum_development_reliability_kappa = 0.60
+minimum_development_minority_precision = 0.80
+minimum_development_minority_precision_wilson_lower = 0.65
+minimum_predicted_minority_accounts = 100
+minimum_matched_target_posts_for_central_comparison = 300
+maximum_primary_interval_half_width_percentage_points = 5
+
+[validation]
+minimum_verified_minority_accounts = 100
+minimum_held_out_minority_precision = 0.80
+
+[inference]
+sesoi_percentage_points = 5
+
+[s1]
+weeks_each_side = 12
+comparison_weeks_each_side = 4
+placebo_dates = [2023-08-12, 2023-09-09]

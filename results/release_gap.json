@@ -1,0 +1,301 @@
+{
+  "dataset": "10.5281/zenodo.14669616",
+  "scope": "full",
+  "post_archive": {
+    "valid_rows": 233078977,
+    "paper_processed_rows": 235567116,
+    "paper_minus_archive": 2488139,
+    "invalid_rows": 78,
+    "members_with_invalid_rows": 1
+  },
+  "csv_reconciliation": {
+    "csv": 152728104,
+    "jsonl_gate": 151431319,
+    "csv_only": 1296785,
+    "jsonl_only": 0
+  },
+  "accounts": {
+    "affected_users": 16193,
+    "absent_users": 16191,
+    "present_users": 2,
+    "missing_rows_absent_users": 1288408,
+    "before_present_range": 3,
+    "after_present_range": 0,
+    "inside_present_range": 8374,
+    "unplaced_present_rows": 0,
+    "min": 1,
+    "median": 6.0,
+    "p90": 108.0,
+    "p95": 266.39999999999964,
+    "p99": 1386.7999999999993,
+    "max": 15963,
+    "users_matching_invalid_member": 1,
+    "missing_rows_matching_invalid_member": 71,
+    "top10_share_of_csv_only_rows": 0.10425937992805284,
+    "csv_only_rows_without_user": 0,
+    "present_users_by_date_pattern": {
+      "before+inside": 1,
+      "inside": 1
+    }
+  },
+  "monthly_by_csv_date": {
+    "2023-02": {
+      "csv_rows": 2388,
+      "csv_only_rows": 10,
+      "csv_only_share": 0.0041876046901172526
+    },
+    "2023-03": {
+      "csv_rows": 53820,
+      "csv_only_rows": 511,
+      "csv_only_share": 0.009494611668524711
+    },
+    "2023-04": {
+      "csv_rows": 952389,
+      "csv_only_rows": 10025,
+      "csv_only_share": 0.010526161053939094
+    },
+    "2023-05": {
+      "csv_rows": 2128178,
+      "csv_only_rows": 17357,
+      "csv_only_share": 0.008155802757100206
+    },
+    "2023-06": {
+      "csv_rows": 2209984,
+      "csv_only_rows": 14779,
+      "csv_only_share": 0.006687378732153717
+    },
+    "2023-07": {
+      "csv_rows": 8093398,
+      "csv_only_rows": 62207,
+      "csv_only_share": 0.007686141222759587
+    },
+    "2023-08": {
+      "csv_rows": 11239342,
+      "csv_only_rows": 97290,
+      "csv_only_share": 0.008656200692175752
+    },
+    "2023-09": {
+      "csv_rows": 15555019,
+      "csv_only_rows": 130043,
+      "csv_only_share": 0.008360195509886552
+    },
+    "2023-10": {
+      "csv_rows": 22603646,
+      "csv_only_rows": 194633,
+      "csv_only_share": 0.008610690505416692
+    },
+    "2023-11": {
+      "csv_rows": 19106109,
+      "csv_only_rows": 162825,
+      "csv_only_share": 0.008522143362628153
+    },
+    "2023-12": {
+      "csv_rows": 17631003,
+      "csv_only_rows": 150990,
+      "csv_only_share": 0.008563891685572284
+    },
+    "2024-01": {
+      "csv_rows": 17294873,
+      "csv_only_rows": 147778,
+      "csv_only_share": 0.008544613192591815
+    },
+    "2024-02": {
+      "csv_rows": 23549436,
+      "csv_only_rows": 203234,
+      "csv_only_share": 0.00863010052554974
+    },
+    "2024-03": {
+      "csv_rows": 12308519,
+      "csv_only_rows": 105103,
+      "csv_only_share": 0.008539045193008191
+    }
+  },
+  "weekly_by_csv_date_starting_relative_to_2023_10_07": {
+    "2023-07-15": {
+      "csv_rows": 1245990,
+      "csv_only_rows": 8726,
+      "csv_only_share": 0.007003266478864197
+    },
+    "2023-07-22": {
+      "csv_rows": 2085426,
+      "csv_only_rows": 16295,
+      "csv_only_share": 0.00781375124315128
+    },
+    "2023-07-29": {
+      "csv_rows": 2157977,
+      "csv_only_rows": 16992,
+      "csv_only_share": 0.007874041289596692
+    },
+    "2023-08-05": {
+      "csv_rows": 2102228,
+      "csv_only_rows": 16968,
+      "csv_only_share": 0.008071436590131993
+    },
+    "2023-08-12": {
+      "csv_rows": 2275675,
+      "csv_only_rows": 21389,
+      "csv_only_share": 0.009398969536511145
+    },
+    "2023-08-19": {
+      "csv_rows": 3039515,
+      "csv_only_rows": 27021,
+      "csv_only_share": 0.008889905132891267
+    },
+    "2023-08-26": {
+      "csv_rows": 2962028,
+      "csv_only_rows": 25296,
+      "csv_only_share": 0.008540094826922636
+    },
+    "2023-09-02": {
+      "csv_rows": 2942258,
+      "csv_only_rows": 24243,
+      "csv_only_share": 0.008239590137914487
+    },
+    "2023-09-09": {
+      "csv_rows": 3125884,
+      "csv_only_rows": 25594,
+      "csv_only_share": 0.008187763845363424
+    },
+    "2023-09-16": {
+      "csv_rows": 4168611,
+      "csv_only_rows": 36691,
+      "csv_only_share": 0.008801732759425142
+    },
+    "2023-09-23": {
+      "csv_rows": 4288643,
+      "csv_only_rows": 35149,
+      "csv_only_share": 0.008195832574546308
+    },
+    "2023-09-30": {
+      "csv_rows": 4844202,
+      "csv_only_rows": 40808,
+      "csv_only_share": 0.008424091315762638
+    },
+    "2023-10-07": {
+      "csv_rows": 5093453,
+      "csv_only_rows": 44493,
+      "csv_only_share": 0.008735331414661134
+    },
+    "2023-10-14": {
+      "csv_rows": 5304322,
+      "csv_only_rows": 46346,
+      "csv_only_share": 0.008737403196864746
+    },
+    "2023-10-21": {
+      "csv_rows": 5191770,
+      "csv_only_rows": 44024,
+      "csv_only_share": 0.008479574403334508
+    },
+    "2023-10-28": {
+      "csv_rows": 4821992,
+      "csv_only_rows": 41796,
+      "csv_only_share": 0.008667787088821384
+    },
+    "2023-11-04": {
+      "csv_rows": 4666689,
+      "csv_only_rows": 39401,
+      "csv_only_share": 0.008443031022637248
+    },
+    "2023-11-11": {
+      "csv_rows": 4479791,
+      "csv_only_rows": 38088,
+      "csv_only_share": 0.008502182356275104
+    },
+    "2023-11-18": {
+      "csv_rows": 4243168,
+      "csv_only_rows": 36466,
+      "csv_only_share": 0.008594050483035317
+    },
+    "2023-11-25": {
+      "csv_rows": 4267362,
+      "csv_only_rows": 35590,
+      "csv_only_share": 0.00834004708295195
+    },
+    "2023-12-02": {
+      "csv_rows": 4071599,
+      "csv_only_rows": 34834,
+      "csv_only_share": 0.008555361173828758
+    },
+    "2023-12-09": {
+      "csv_rows": 3941296,
+      "csv_only_rows": 34093,
+      "csv_only_share": 0.008650200340192668
+    },
+    "2023-12-16": {
+      "csv_rows": 4092967,
+      "csv_only_rows": 35429,
+      "csv_only_share": 0.008656067835386897
+    },
+    "2023-12-23": {
+      "csv_rows": 3787912,
+      "csv_only_rows": 32291,
+      "csv_only_share": 0.008524749254998533
+    }
+  },
+  "csv_reference_field_combinations": {
+    "quote": {
+      "csv_rows": 6097644,
+      "csv_only_rows": 47811,
+      "csv_only_share": 0.007840897238343202
+    },
+    "quote+repost": {
+      "csv_rows": 5702981,
+      "csv_only_rows": 45180,
+      "csv_only_share": 0.007922172632172543
+    },
+    "reply+root": {
+      "csv_rows": 82968773,
+      "csv_only_rows": 715124,
+      "csv_only_share": 0.008619194597466205
+    },
+    "reply+root+quote": {
+      "csv_rows": 223614,
+      "csv_only_rows": 1523,
+      "csv_only_share": 0.006810843685994616
+    },
+    "reply+root+quote+repost": {
+      "csv_rows": 61344,
+      "csv_only_rows": 564,
+      "csv_only_share": 0.009194053208137716
+    },
+    "reply+root+repost": {
+      "csv_rows": 4296691,
+      "csv_only_rows": 33795,
+      "csv_only_share": 0.007865354990619525
+    },
+    "repost": {
+      "csv_rows": 53377057,
+      "csv_only_rows": 452788,
+      "csv_only_share": 0.008482820624599067
+    }
+  },
+  "maximum_added_actions_by_layer_before_filters": {
+    "repost": 532327,
+    "reply": 716647,
+    "quote": 49334
+  },
+  "elapsed_seconds": 810.09,
+  "monthly_uniformity_diagnostic": {
+    "pearson_statistic": 2168.6187943835685,
+    "degrees_of_freedom": 13,
+    "p_value_under_independent_rows": 0.0,
+    "caution": "The full-release counts are descriptive. The nominal reference ignores within-account dependence."
+  },
+  "candidate_action_rows_by_layer": {
+    "reply": {
+      "csv_rows": 83192387,
+      "csv_only_rows": 716647,
+      "csv_only_share": 0.008614333905336795
+    },
+    "quote": {
+      "csv_rows": 6321258,
+      "csv_only_rows": 49334,
+      "csv_only_share": 0.007804459175689396
+    },
+    "repost": {
+      "csv_rows": 63438073,
+      "csv_only_rows": 532327,
+      "csv_only_share": 0.008391285781962514
+    }
+  }
+}

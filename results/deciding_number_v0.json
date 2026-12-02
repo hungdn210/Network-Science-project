@@ -1,0 +1,202 @@
+{
+  "anchor_dictionary": "strict",
+  "archive_window": [
+    "2023-02-17",
+    "2024-03-18"
+  ],
+  "deciding_number_primary": "both_endpoints",
+  "deciding_number_secondary": "actors_only",
+  "input_members": 2363248,
+  "input_rows": {
+    "actions": 151653411,
+    "authored_text": 167152463,
+    "authored_text_candidates": 1532138,
+    "invalid_rows": 78,
+    "other_text": 65926513,
+    "posts": 233078977,
+    "random_text_sample": 86928,
+    "row_fingerprints": 233078977
+  },
+  "label_split_seed": 20261130,
+  "late_target_start": "2024-03-05",
+  "pass1_reuse_key": "90a2e007885ad41fe2c6e642cc902e8620dd1e6ec08b9f0e4cfde2412c8043cb",
+  "primary_k": 3,
+  "provenance": {
+    "file_sha256": {
+      "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+      "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+      "config/project.toml": "5af4fd588a3d6465e67d94812d08a62332e4fb2990fdce9f2ce3d92d234a5761",
+      "src/wtad/pass2.py": "44976208723e6f2c297308e071615bfe917158bba0e961a2ed0b4850b7999887",
+      "src/wtad/pass2_sheets.py": "c7672624809036440bea8caea45523f76b8fe32b18355a687fd5cb0d67229b9b",
+      "src/wtad/pass2_tables.py": "294656889c7ae32d46516723bf0e3a8ccd0b1508b4055d5ce3e808b753071921",
+      "src/wtad/pass2_text.py": "c0b80983e55368abeeb26a03f3c71117921251addf9b8afcd5eea6739942a76f"
+    },
+    "git": {
+      "branch": "main",
+      "diff_sha256": "7c5983720e5a329780c8524a3ad39cefea71ceb694b6be6f8dfb52cb3c5ada2a",
+      "dirty": true,
+      "head": null
+    },
+    "uv_lock_sha256": "828fb755faf736c670a4f3681b4b8488b36f865b83242f7f5a2fb7ed5850b73a"
+  },
+  "scope": "full",
+  "scope_note": "full archive",
+  "source_directory": "pass1",
+  "topics": {
+    "israel_palestine": {
+      "accounts_with_any_evidence": 23630,
+      "by_k": {
+        "1": {
+          "actors_only": {
+            "all_targets": {
+              "all_three_layers": 4389,
+              "reply_and_repost": 15784
+            },
+            "excluding_last_14_days": {
+              "all_three_layers": 4120,
+              "reply_and_repost": 14754
+            }
+          },
+          "both_endpoints": {
+            "all_targets": {
+              "all_three_layers": 4216,
+              "reply_and_repost": 14938
+            },
+            "excluding_last_14_days": {
+              "all_three_layers": 3955,
+              "reply_and_repost": 13946
+            }
+          },
+          "common_cohort_accounts": 5039,
+          "proxy_labellable_accounts": 23630
+        },
+        "3": {
+          "actors_only": {
+            "all_targets": {
+              "all_three_layers": 3572,
+              "reply_and_repost": 12934
+            },
+            "excluding_last_14_days": {
+              "all_three_layers": 3344,
+              "reply_and_repost": 12070
+            }
+          },
+          "both_endpoints": {
+            "all_targets": {
+              "all_three_layers": 3227,
+              "reply_and_repost": 11515
+            },
+            "excluding_last_14_days": {
+              "all_three_layers": 3020,
+              "reply_and_repost": 10724
+            }
+          },
+          "common_cohort_accounts": 3177,
+          "proxy_labellable_accounts": 6819
+        },
+        "5": {
+          "actors_only": {
+            "all_targets": {
+              "all_three_layers": 3121,
+              "reply_and_repost": 11374
+            },
+            "excluding_last_14_days": {
+              "all_three_layers": 2921,
+              "reply_and_repost": 10606
+            }
+          },
+          "both_endpoints": {
+            "all_targets": {
+              "all_three_layers": 2696,
+              "reply_and_repost": 9695
+            },
+            "excluding_last_14_days": {
+              "all_three_layers": 2521,
+              "reply_and_repost": 9024
+            }
+          },
+          "common_cohort_accounts": 2324,
+          "proxy_labellable_accounts": 4011
+        }
+      }
+    },
+    "russia_ukraine": {
+      "accounts_with_any_evidence": 9944,
+      "by_k": {
+        "1": {
+          "actors_only": {
+            "all_targets": {
+              "all_three_layers": 1311,
+              "reply_and_repost": 6340
+            },
+            "excluding_last_14_days": {
+              "all_three_layers": 1215,
+              "reply_and_repost": 5875
+            }
+          },
+          "both_endpoints": {
+            "all_targets": {
+              "all_three_layers": 1232,
+              "reply_and_repost": 5927
+            },
+            "excluding_last_14_days": {
+              "all_three_layers": 1139,
+              "reply_and_repost": 5480
+            }
+          },
+          "common_cohort_accounts": 1412,
+          "proxy_labellable_accounts": 9944
+        },
+        "3": {
+          "actors_only": {
+            "all_targets": {
+              "all_three_layers": 801,
+              "reply_and_repost": 4454
+            },
+            "excluding_last_14_days": {
+              "all_three_layers": 739,
+              "reply_and_repost": 4127
+            }
+          },
+          "both_endpoints": {
+            "all_targets": {
+              "all_three_layers": 710,
+              "reply_and_repost": 3928
+            },
+            "excluding_last_14_days": {
+              "all_three_layers": 654,
+              "reply_and_repost": 3629
+            }
+          },
+          "common_cohort_accounts": 826,
+          "proxy_labellable_accounts": 2214
+        },
+        "5": {
+          "actors_only": {
+            "all_targets": {
+              "all_three_layers": 615,
+              "reply_and_repost": 3686
+            },
+            "excluding_last_14_days": {
+              "all_three_layers": 566,
+              "reply_and_repost": 3416
+            }
+          },
+          "both_endpoints": {
+            "all_targets": {
+              "all_three_layers": 513,
+              "reply_and_repost": 3089
+            },
+            "excluding_last_14_days": {
+              "all_three_layers": 469,
+              "reply_and_repost": 2847
+            }
+          },
+          "common_cohort_accounts": 559,
+          "proxy_labellable_accounts": 1214
+        }
+      }
+    }
+  },
+  "version": "v0"
+}

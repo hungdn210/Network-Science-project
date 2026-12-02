@@ -1,0 +1,41 @@
+[pair]
+triangle_probability = 0.10
+warmup_sweeps = 12
+thin_sweeps = 1
+chains = 4
+samples_per_chain = 512
+
+[event]
+chains = 4
+samples_per_chain = 512
+max_attempts_per_sample = 10000
+switch_warmup_sweeps = 12
+switch_thin_sweeps = 1
+cycle_probability = 0.10
+
+[diagnostics]
+min_ess = 1000
+max_rhat = 1.01
+interval_mass = 0.95
+acf_lags = 40
+nodes = 20000
+arcs = 100000
+minority_share = 0.10
+within_side_probability = 0.90
+pareto_shape = 1.5
+max_weight = 100.0
+benchmark_nodes = 100000
+benchmark_arcs = 1000000
+benchmark_sweeps = 5
+
+[validation]
+alpha = 0.01
+exact_draws_per_chain = 2048
+pair_thin_sweeps = 48
+pair_reducible_thin_sweeps = 192
+exact_mixing_tolerance = 1e-9
+exact_mean_se_multiplier = 5.0
+event_benchmark_arcs = 50000
+event_benchmark_overlapping_nodes = 2000
+event_benchmark_draws_per_chain = 50
+event_benchmark_tolerance = 0.0015

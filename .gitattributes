@@ -1,0 +1,9 @@
+# Keep LF in the working tree on every platform. The pass-1 reuse key hashes module bytes,
+# so a CRLF checkout (core.autocrlf=true is common on Windows) would otherwise invalidate it.
+* text=auto eol=lf
+*.parquet binary
+*.gz binary
+*.png binary
+*.pdf binary
+# Preserve the archived release audit bytes referenced by the result manifest.
+results/release_gap.json -text

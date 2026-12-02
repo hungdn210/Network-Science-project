@@ -1,0 +1,924 @@
+{
+  "artifacts": {
+    "figures/.gitkeep": {
+      "config_files": {
+        "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+        "config/nulls.toml": "fcf16a51c92db7ae978727781985bd2e3585e65ceb2839f6717ea0684b01a1ba",
+        "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+        "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+        "config/paths.example.toml": "b4133a0e5668547ea5faa07d93a928ee38cb1d7236054e6259583a45080e1efb",
+        "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f",
+        "config/propositions_v0.toml": "27377b4095890e93ca0ac46d84307265fbc91b9021a5145266c6b154c9ff41d4",
+        "config/stance.toml": "1d3fef5d430ab47959967aaa2fec26e1f301269b962c5b58d540206609993521",
+        "config/stance_thresholds.toml": "bb818d94731d824aaa89782eef325da38656a60287e2192120096945734c5263",
+        "config/superset_terms.toml": "6378fdc41c840bcbd290cb6b7e38b8531d1a4090bee630140a1451ecc7f1c208"
+      },
+      "config_sha256": "925509418b3e5a333e9563c00e1cdcd8565fc2c78257da34935b53f9cee915fc",
+      "generating_command": null,
+      "git": {
+        "branch": "main",
+        "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "inventory snapshot",
+        "generating_command": "unavailable",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "not applicable",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utc_time": "2026-11-29T19:03:37+00:00"
+    },
+    "figures/inference_coverage_synthetic.pdf": {
+      "config_files": {
+        "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+        "config/nulls.toml": "fcf16a51c92db7ae978727781985bd2e3585e65ceb2839f6717ea0684b01a1ba",
+        "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+        "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+        "config/paths.example.toml": "b4133a0e5668547ea5faa07d93a928ee38cb1d7236054e6259583a45080e1efb",
+        "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f",
+        "config/propositions_v0.toml": "27377b4095890e93ca0ac46d84307265fbc91b9021a5145266c6b154c9ff41d4",
+        "config/stance.toml": "1d3fef5d430ab47959967aaa2fec26e1f301269b962c5b58d540206609993521",
+        "config/stance_thresholds.toml": "bb818d94731d824aaa89782eef325da38656a60287e2192120096945734c5263",
+        "config/superset_terms.toml": "6378fdc41c840bcbd290cb6b7e38b8531d1a4090bee630140a1451ecc7f1c208"
+      },
+      "config_sha256": "925509418b3e5a333e9563c00e1cdcd8565fc2c78257da34935b53f9cee915fc",
+      "generating_command": "python -m wtad rq1 --synthetic",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "inventory snapshot",
+        "generating_command": "task report",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "not applicable",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "e10c210dd189c4f75300d8db1eaeafdc4f6892b4e1ac16d3d1b26feaeeb0541d",
+      "utc_time": "2026-12-01T10:43:26+00:00"
+    },
+    "figures/inference_coverage_synthetic.png": {
+      "config_files": {
+        "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+        "config/nulls.toml": "fcf16a51c92db7ae978727781985bd2e3585e65ceb2839f6717ea0684b01a1ba",
+        "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+        "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+        "config/paths.example.toml": "b4133a0e5668547ea5faa07d93a928ee38cb1d7236054e6259583a45080e1efb",
+        "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f",
+        "config/propositions_v0.toml": "27377b4095890e93ca0ac46d84307265fbc91b9021a5145266c6b154c9ff41d4",
+        "config/stance.toml": "1d3fef5d430ab47959967aaa2fec26e1f301269b962c5b58d540206609993521",
+        "config/stance_thresholds.toml": "bb818d94731d824aaa89782eef325da38656a60287e2192120096945734c5263",
+        "config/superset_terms.toml": "6378fdc41c840bcbd290cb6b7e38b8531d1a4090bee630140a1451ecc7f1c208"
+      },
+      "config_sha256": "925509418b3e5a333e9563c00e1cdcd8565fc2c78257da34935b53f9cee915fc",
+      "generating_command": "python -m wtad rq1 --synthetic",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "inventory snapshot",
+        "generating_command": "task report",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "not applicable",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "377a5e217cadb3c02dc9c8377bf111bcc3bb5bc344411b90ea144d5c59a14a49",
+      "utc_time": "2026-12-01T10:43:25+00:00"
+    },
+    "figures/null_diagnostics_synthetic.pdf": {
+      "config_files": {
+        "config/nulls.toml": "fcf16a51c92db7ae978727781985bd2e3585e65ceb2839f6717ea0684b01a1ba",
+        "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f"
+      },
+      "config_sha256": "e3b28d8f0a7428491e6f7ae9c729f26a7f82420e6cd10b62b0735f637de54b2c",
+      "generating_command": "python -m wtad null-diagnostics --synthetic",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "figure input",
+        "generating_command": "task report",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "not applicable",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "2e0931958092143b4ff6ebb6199d74b241627f803b09ee57cebf720d6331c6ed",
+      "utc_time": "2026-12-01T10:46:25+00:00"
+    },
+    "figures/null_diagnostics_synthetic.png": {
+      "config_files": {
+        "config/nulls.toml": "fcf16a51c92db7ae978727781985bd2e3585e65ceb2839f6717ea0684b01a1ba",
+        "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f"
+      },
+      "config_sha256": "e3b28d8f0a7428491e6f7ae9c729f26a7f82420e6cd10b62b0735f637de54b2c",
+      "generating_command": "python -m wtad null-diagnostics --synthetic",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "figure input",
+        "generating_command": "task report",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "not applicable",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "8a057936922d66c0af48b6668297c1f4664d306b45bfc40dc40e94a950b7e853",
+      "utc_time": "2026-12-01T10:46:24+00:00"
+    },
+    "figures/release_gap_monthly.png": {
+      "config_files": {
+        "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+        "config/nulls.toml": "fcf16a51c92db7ae978727781985bd2e3585e65ceb2839f6717ea0684b01a1ba",
+        "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+        "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+        "config/paths.example.toml": "b4133a0e5668547ea5faa07d93a928ee38cb1d7236054e6259583a45080e1efb",
+        "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f",
+        "config/propositions_v0.toml": "27377b4095890e93ca0ac46d84307265fbc91b9021a5145266c6b154c9ff41d4",
+        "config/stance.toml": "1d3fef5d430ab47959967aaa2fec26e1f301269b962c5b58d540206609993521",
+        "config/stance_thresholds.toml": "bb818d94731d824aaa89782eef325da38656a60287e2192120096945734c5263",
+        "config/superset_terms.toml": "6378fdc41c840bcbd290cb6b7e38b8531d1a4090bee630140a1451ecc7f1c208"
+      },
+      "config_sha256": "925509418b3e5a333e9563c00e1cdcd8565fc2c78257da34935b53f9cee915fc",
+      "generating_command": "python scripts/plot_release_gap.py results/release_gap.json figures/release_gap_monthly.png",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "inventory snapshot",
+        "generating_command": "task report",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "unavailable",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "df4d7c204f44d44f017fcdcde87c994e95d4801ec224f07ca30df36701795104",
+      "utc_time": "2026-11-30T11:54:46+00:00"
+    },
+    "figures/rq1_synthetic.pdf": {
+      "config_files": {
+        "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+        "config/nulls.toml": "fcf16a51c92db7ae978727781985bd2e3585e65ceb2839f6717ea0684b01a1ba",
+        "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+        "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+        "config/paths.example.toml": "b4133a0e5668547ea5faa07d93a928ee38cb1d7236054e6259583a45080e1efb",
+        "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f",
+        "config/propositions_v0.toml": "27377b4095890e93ca0ac46d84307265fbc91b9021a5145266c6b154c9ff41d4",
+        "config/stance.toml": "1d3fef5d430ab47959967aaa2fec26e1f301269b962c5b58d540206609993521",
+        "config/stance_thresholds.toml": "bb818d94731d824aaa89782eef325da38656a60287e2192120096945734c5263",
+        "config/superset_terms.toml": "6378fdc41c840bcbd290cb6b7e38b8531d1a4090bee630140a1451ecc7f1c208"
+      },
+      "config_sha256": "925509418b3e5a333e9563c00e1cdcd8565fc2c78257da34935b53f9cee915fc",
+      "generating_command": "python -m wtad rq1 --synthetic",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "inventory snapshot",
+        "generating_command": "task report",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "not applicable",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "6b4d286dcbcb5ff0e1d04ae257464262f01e57169bffab1b6f758e8ff67e24a4",
+      "utc_time": "2026-12-01T10:43:25+00:00"
+    },
+    "figures/rq1_synthetic.png": {
+      "config_files": {
+        "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+        "config/nulls.toml": "fcf16a51c92db7ae978727781985bd2e3585e65ceb2839f6717ea0684b01a1ba",
+        "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+        "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+        "config/paths.example.toml": "b4133a0e5668547ea5faa07d93a928ee38cb1d7236054e6259583a45080e1efb",
+        "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f",
+        "config/propositions_v0.toml": "27377b4095890e93ca0ac46d84307265fbc91b9021a5145266c6b154c9ff41d4",
+        "config/stance.toml": "1d3fef5d430ab47959967aaa2fec26e1f301269b962c5b58d540206609993521",
+        "config/stance_thresholds.toml": "bb818d94731d824aaa89782eef325da38656a60287e2192120096945734c5263",
+        "config/superset_terms.toml": "6378fdc41c840bcbd290cb6b7e38b8531d1a4090bee630140a1451ecc7f1c208"
+      },
+      "config_sha256": "925509418b3e5a333e9563c00e1cdcd8565fc2c78257da34935b53f9cee915fc",
+      "generating_command": "python -m wtad rq1 --synthetic",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "inventory snapshot",
+        "generating_command": "task report",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "not applicable",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "d71f2ab550993af530b2eb7cf2444f754898ac2bdf0c1893b8a8990e3eb07c82",
+      "utc_time": "2026-12-01T10:43:25+00:00"
+    },
+    "figures/rq2_synthetic.png": {
+      "config_files": {
+        "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+        "config/nulls.toml": "fcf16a51c92db7ae978727781985bd2e3585e65ceb2839f6717ea0684b01a1ba",
+        "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+        "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+        "config/paths.example.toml": "b4133a0e5668547ea5faa07d93a928ee38cb1d7236054e6259583a45080e1efb",
+        "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f",
+        "config/propositions_v0.toml": "27377b4095890e93ca0ac46d84307265fbc91b9021a5145266c6b154c9ff41d4",
+        "config/stance.toml": "1d3fef5d430ab47959967aaa2fec26e1f301269b962c5b58d540206609993521",
+        "config/stance_thresholds.toml": "bb818d94731d824aaa89782eef325da38656a60287e2192120096945734c5263",
+        "config/superset_terms.toml": "6378fdc41c840bcbd290cb6b7e38b8531d1a4090bee630140a1451ecc7f1c208"
+      },
+      "config_sha256": "925509418b3e5a333e9563c00e1cdcd8565fc2c78257da34935b53f9cee915fc",
+      "generating_command": "python -m wtad rq2 --synthetic",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "inventory snapshot",
+        "generating_command": "task report",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "not applicable",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "ae4cc89055067eccfed930089beda6b1b0571cd7947dab7f49c69292bc715140",
+      "utc_time": "2026-12-01T10:42:55+00:00"
+    },
+    "figures/rq3_concentration_synthetic.png": {
+      "config_files": {
+        "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+        "config/nulls.toml": "fcf16a51c92db7ae978727781985bd2e3585e65ceb2839f6717ea0684b01a1ba",
+        "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+        "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+        "config/paths.example.toml": "b4133a0e5668547ea5faa07d93a928ee38cb1d7236054e6259583a45080e1efb",
+        "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f",
+        "config/propositions_v0.toml": "27377b4095890e93ca0ac46d84307265fbc91b9021a5145266c6b154c9ff41d4",
+        "config/stance.toml": "1d3fef5d430ab47959967aaa2fec26e1f301269b962c5b58d540206609993521",
+        "config/stance_thresholds.toml": "bb818d94731d824aaa89782eef325da38656a60287e2192120096945734c5263",
+        "config/superset_terms.toml": "6378fdc41c840bcbd290cb6b7e38b8531d1a4090bee630140a1451ecc7f1c208"
+      },
+      "config_sha256": "925509418b3e5a333e9563c00e1cdcd8565fc2c78257da34935b53f9cee915fc",
+      "generating_command": "python -m wtad rq3 --synthetic",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "inventory snapshot",
+        "generating_command": "task report",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "not applicable",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "245b7ec4eda4123825b5298abbb7c752454ecef4d5acd7cc9952816defe47e9e",
+      "utc_time": "2026-12-01T10:54:02+00:00"
+    },
+    "figures/rq3_removal_synthetic.png": {
+      "config_files": {
+        "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+        "config/nulls.toml": "fcf16a51c92db7ae978727781985bd2e3585e65ceb2839f6717ea0684b01a1ba",
+        "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+        "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+        "config/paths.example.toml": "b4133a0e5668547ea5faa07d93a928ee38cb1d7236054e6259583a45080e1efb",
+        "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f",
+        "config/propositions_v0.toml": "27377b4095890e93ca0ac46d84307265fbc91b9021a5145266c6b154c9ff41d4",
+        "config/stance.toml": "1d3fef5d430ab47959967aaa2fec26e1f301269b962c5b58d540206609993521",
+        "config/stance_thresholds.toml": "bb818d94731d824aaa89782eef325da38656a60287e2192120096945734c5263",
+        "config/superset_terms.toml": "6378fdc41c840bcbd290cb6b7e38b8531d1a4090bee630140a1451ecc7f1c208"
+      },
+      "config_sha256": "925509418b3e5a333e9563c00e1cdcd8565fc2c78257da34935b53f9cee915fc",
+      "generating_command": "python -m wtad rq3 --synthetic",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "inventory snapshot",
+        "generating_command": "task report",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "not applicable",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "583b6f7b5f911cbd6ca839fe496d1c576c4ec739acf763517edaa15df50171af",
+      "utc_time": "2026-12-01T10:54:02+00:00"
+    },
+    "figures/s2_twitter2010.png": {
+      "config_files": {
+        "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+        "config/nulls.toml": "fcf16a51c92db7ae978727781985bd2e3585e65ceb2839f6717ea0684b01a1ba",
+        "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+        "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+        "config/paths.example.toml": "b4133a0e5668547ea5faa07d93a928ee38cb1d7236054e6259583a45080e1efb",
+        "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f",
+        "config/propositions_v0.toml": "27377b4095890e93ca0ac46d84307265fbc91b9021a5145266c6b154c9ff41d4",
+        "config/stance.toml": "1d3fef5d430ab47959967aaa2fec26e1f301269b962c5b58d540206609993521",
+        "config/stance_thresholds.toml": "bb818d94731d824aaa89782eef325da38656a60287e2192120096945734c5263",
+        "config/superset_terms.toml": "6378fdc41c840bcbd290cb6b7e38b8531d1a4090bee630140a1451ecc7f1c208"
+      },
+      "config_sha256": "925509418b3e5a333e9563c00e1cdcd8565fc2c78257da34935b53f9cee915fc",
+      "generating_command": "python -m wtad supporting --s2",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "inventory snapshot",
+        "generating_command": "task report",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "not applicable",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "3a223b8c7071c7a8d64418c5d592eec0482979707a1d1e8844588d6efa0a4215",
+      "utc_time": "2026-11-30T09:22:13+00:00"
+    },
+    "results/attrition_v0_israel_palestine.json": {
+      "config_files": {
+        "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+        "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+        "config/project.toml": "5af4fd588a3d6465e67d94812d08a62332e4fb2990fdce9f2ce3d92d234a5761"
+      },
+      "config_sha256": "901097cafa1d3f12bf2b33b167192b508119fa540b4bc000992f5dc1bbca1755",
+      "generating_command": "python -m wtad pass2",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "7c5983720e5a329780c8524a3ad39cefea71ceb694b6be6f8dfb52cb3c5ada2a",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": "90a2e007885ad41fe2c6e642cc902e8620dd1e6ec08b9f0e4cfde2412c8043cb",
+      "pass2_manifest_sha256": "479517621beb4295484fc600451c1f2808ac62b281ee1d4a5a17c89d5738c0c6",
+      "provenance_sources": {
+        "config": "archived",
+        "generating_command": "task report",
+        "git": "archived",
+        "pass1_reuse_key": "recorded or matched",
+        "pass2_manifest_sha256": "matched full manifest",
+        "utc_time": "file modification time"
+      },
+      "sha256": "16453eb05cb9250dc7b84a03d38d9834b80e034b8871f3f335b3a324b1685705",
+      "utc_time": "2026-11-30T16:15:10+00:00"
+    },
+    "results/attrition_v0_russia_ukraine.json": {
+      "config_files": {
+        "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+        "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+        "config/project.toml": "5af4fd588a3d6465e67d94812d08a62332e4fb2990fdce9f2ce3d92d234a5761"
+      },
+      "config_sha256": "901097cafa1d3f12bf2b33b167192b508119fa540b4bc000992f5dc1bbca1755",
+      "generating_command": "python -m wtad pass2",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "7c5983720e5a329780c8524a3ad39cefea71ceb694b6be6f8dfb52cb3c5ada2a",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": "90a2e007885ad41fe2c6e642cc902e8620dd1e6ec08b9f0e4cfde2412c8043cb",
+      "pass2_manifest_sha256": "479517621beb4295484fc600451c1f2808ac62b281ee1d4a5a17c89d5738c0c6",
+      "provenance_sources": {
+        "config": "archived",
+        "generating_command": "task report",
+        "git": "archived",
+        "pass1_reuse_key": "recorded or matched",
+        "pass2_manifest_sha256": "matched full manifest",
+        "utc_time": "file modification time"
+      },
+      "sha256": "574f2c92fd795970eb3bbbc397dac09c2e1b610c91197d8507efc948ab62060a",
+      "utc_time": "2026-11-30T16:15:11+00:00"
+    },
+    "results/deciding_number_v0.json": {
+      "config_files": {
+        "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+        "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+        "config/project.toml": "5af4fd588a3d6465e67d94812d08a62332e4fb2990fdce9f2ce3d92d234a5761"
+      },
+      "config_sha256": "901097cafa1d3f12bf2b33b167192b508119fa540b4bc000992f5dc1bbca1755",
+      "generating_command": "python -m wtad pass2",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "7c5983720e5a329780c8524a3ad39cefea71ceb694b6be6f8dfb52cb3c5ada2a",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": "90a2e007885ad41fe2c6e642cc902e8620dd1e6ec08b9f0e4cfde2412c8043cb",
+      "pass2_manifest_sha256": "479517621beb4295484fc600451c1f2808ac62b281ee1d4a5a17c89d5738c0c6",
+      "provenance_sources": {
+        "config": "archived",
+        "generating_command": "task report",
+        "git": "archived",
+        "pass1_reuse_key": "recorded or matched",
+        "pass2_manifest_sha256": "matched full manifest",
+        "utc_time": "file modification time"
+      },
+      "sha256": "2eb2e5ef7b537e36e7727cc60f9ac3d1d986090282f909eecc9c5661b55b58af",
+      "utc_time": "2026-11-30T16:15:11+00:00"
+    },
+    "results/dry_run_israel_palestine.json": {
+      "config_files": {
+        "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+        "config/nulls.toml": "fcf16a51c92db7ae978727781985bd2e3585e65ceb2839f6717ea0684b01a1ba",
+        "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+        "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+        "config/paths.example.toml": "b4133a0e5668547ea5faa07d93a928ee38cb1d7236054e6259583a45080e1efb",
+        "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f",
+        "config/propositions_v0.toml": "27377b4095890e93ca0ac46d84307265fbc91b9021a5145266c6b154c9ff41d4",
+        "config/stance.toml": "1d3fef5d430ab47959967aaa2fec26e1f301269b962c5b58d540206609993521",
+        "config/stance_thresholds.toml": "bb818d94731d824aaa89782eef325da38656a60287e2192120096945734c5263",
+        "config/superset_terms.toml": "6378fdc41c840bcbd290cb6b7e38b8531d1a4090bee630140a1451ecc7f1c208"
+      },
+      "config_sha256": "925509418b3e5a333e9563c00e1cdcd8565fc2c78257da34935b53f9cee915fc",
+      "generating_command": null,
+      "git": {
+        "branch": "main",
+        "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "inventory snapshot",
+        "generating_command": "unavailable",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "not applicable",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "224cc2166f3ca692cd312936ba9600fe19be5596354f9ed7b04120a45feca997",
+      "utc_time": "2026-12-01T10:14:31.713403+00:00"
+    },
+    "results/dry_run_russia_ukraine.json": {
+      "config_files": {
+        "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+        "config/nulls.toml": "fcf16a51c92db7ae978727781985bd2e3585e65ceb2839f6717ea0684b01a1ba",
+        "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+        "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+        "config/paths.example.toml": "b4133a0e5668547ea5faa07d93a928ee38cb1d7236054e6259583a45080e1efb",
+        "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f",
+        "config/propositions_v0.toml": "27377b4095890e93ca0ac46d84307265fbc91b9021a5145266c6b154c9ff41d4",
+        "config/stance.toml": "1d3fef5d430ab47959967aaa2fec26e1f301269b962c5b58d540206609993521",
+        "config/stance_thresholds.toml": "bb818d94731d824aaa89782eef325da38656a60287e2192120096945734c5263",
+        "config/superset_terms.toml": "6378fdc41c840bcbd290cb6b7e38b8531d1a4090bee630140a1451ecc7f1c208"
+      },
+      "config_sha256": "925509418b3e5a333e9563c00e1cdcd8565fc2c78257da34935b53f9cee915fc",
+      "generating_command": null,
+      "git": {
+        "branch": "main",
+        "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "inventory snapshot",
+        "generating_command": "unavailable",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "not applicable",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "1bbbf93ca399ce05ac3b4c50e8607046423492338e1e602b2cf5a2505ee56f5c",
+      "utc_time": "2026-12-01T10:08:12.249233+00:00"
+    },
+    "results/inference_coverage_synthetic.json": {
+      "config_files": {
+        "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+        "config/nulls.toml": "fcf16a51c92db7ae978727781985bd2e3585e65ceb2839f6717ea0684b01a1ba",
+        "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+        "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+        "config/paths.example.toml": "b4133a0e5668547ea5faa07d93a928ee38cb1d7236054e6259583a45080e1efb",
+        "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f",
+        "config/propositions_v0.toml": "27377b4095890e93ca0ac46d84307265fbc91b9021a5145266c6b154c9ff41d4",
+        "config/stance.toml": "1d3fef5d430ab47959967aaa2fec26e1f301269b962c5b58d540206609993521",
+        "config/stance_thresholds.toml": "bb818d94731d824aaa89782eef325da38656a60287e2192120096945734c5263",
+        "config/superset_terms.toml": "6378fdc41c840bcbd290cb6b7e38b8531d1a4090bee630140a1451ecc7f1c208"
+      },
+      "config_sha256": "925509418b3e5a333e9563c00e1cdcd8565fc2c78257da34935b53f9cee915fc",
+      "generating_command": "python -m wtad rq1 --synthetic",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "inventory snapshot",
+        "generating_command": "task report",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "not applicable",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "18b660e0f1c74b1e0d5fab0b1a934f6d7f0925688bcf05c751c9e05bf27a1306",
+      "utc_time": "2026-12-01T10:43:23+00:00"
+    },
+    "results/kappa_validation_synthetic.json": {
+      "config_files": {
+        "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f"
+      },
+      "config_sha256": "e72ce9c22f4cb1eacf1ca1e700b74b2e28299033c6361ccecb7b1314bd63dc0b",
+      "generating_command": "python -m wtad kappa-validation",
+      "git": null,
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": "producer",
+      "sha256": "1bd7660839e7e55c36629b4370015a45c0dc7a22995e3932b76d9722f1677281",
+      "utc_time": null
+    },
+    "results/null_diagnostics_synthetic.json": {
+      "config_files": {
+        "config/nulls.toml": "fcf16a51c92db7ae978727781985bd2e3585e65ceb2839f6717ea0684b01a1ba",
+        "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f"
+      },
+      "config_sha256": "e3b28d8f0a7428491e6f7ae9c729f26a7f82420e6cd10b62b0735f637de54b2c",
+      "generating_command": "python -m wtad null-diagnostics --synthetic",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "archived",
+        "generating_command": "task report",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "not applicable",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "21f9c7dc743dd75139da83799eb77383225f6746fed42f80230ce8a9624ab74e",
+      "utc_time": "2026-12-01T10:46:21+00:00"
+    },
+    "results/pass1_summary.json": {
+      "config_files": {
+        "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+        "config/superset_terms.toml": "6378fdc41c840bcbd290cb6b7e38b8531d1a4090bee630140a1451ecc7f1c208"
+      },
+      "config_sha256": "a7860fa670829c7666486e6bd84aab3b8c4daebd06dbcdf2b3288bd544e4e205",
+      "generating_command": "python -m wtad pass1-reconcile",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": "90a2e007885ad41fe2c6e642cc902e8620dd1e6ec08b9f0e4cfde2412c8043cb",
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "archived",
+        "generating_command": "task report",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "recorded or matched",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "f68f1dd1bcbbfdb003327429aa7fe0e7c2d43e4bb99b922ef91531a7cdd401c0",
+      "utc_time": "2026-11-30T16:15:10+00:00"
+    },
+    "results/pass1_summary_prefix.json": {
+      "config_files": {
+        "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+        "config/superset_terms.toml": "6378fdc41c840bcbd290cb6b7e38b8531d1a4090bee630140a1451ecc7f1c208"
+      },
+      "config_sha256": "a7860fa670829c7666486e6bd84aab3b8c4daebd06dbcdf2b3288bd544e4e205",
+      "generating_command": "python -m wtad pass1-reconcile --limit-members 2000 --trial-suffix tthreee",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": "85df33a975993e1afe6562635af05ad8eb18b1a7d7ae5e1c591fca2efd3e436d",
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "archived",
+        "generating_command": "task report",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "recorded or matched",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "7e1297b34709aa68cd54269e4deb10f38572efb44af4d4c11f5685b8bef45a94",
+      "utc_time": "2026-11-30T08:14:57+00:00"
+    },
+    "results/pass2_diagnostics_v0.json": {
+      "config_files": {
+        "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+        "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+        "config/project.toml": "5af4fd588a3d6465e67d94812d08a62332e4fb2990fdce9f2ce3d92d234a5761"
+      },
+      "config_sha256": "901097cafa1d3f12bf2b33b167192b508119fa540b4bc000992f5dc1bbca1755",
+      "generating_command": "python -m wtad pass2",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "7c5983720e5a329780c8524a3ad39cefea71ceb694b6be6f8dfb52cb3c5ada2a",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": "90a2e007885ad41fe2c6e642cc902e8620dd1e6ec08b9f0e4cfde2412c8043cb",
+      "pass2_manifest_sha256": "479517621beb4295484fc600451c1f2808ac62b281ee1d4a5a17c89d5738c0c6",
+      "provenance_sources": {
+        "config": "archived",
+        "generating_command": "task report",
+        "git": "archived",
+        "pass1_reuse_key": "recorded or matched",
+        "pass2_manifest_sha256": "matched full manifest",
+        "utc_time": "file modification time"
+      },
+      "sha256": "479517621beb4295484fc600451c1f2808ac62b281ee1d4a5a17c89d5738c0c6",
+      "utc_time": "2026-11-30T16:15:11+00:00"
+    },
+    "results/release_gap.json": {
+      "config_files": {
+        "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+        "config/nulls.toml": "fcf16a51c92db7ae978727781985bd2e3585e65ceb2839f6717ea0684b01a1ba",
+        "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+        "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+        "config/paths.example.toml": "b4133a0e5668547ea5faa07d93a928ee38cb1d7236054e6259583a45080e1efb",
+        "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f",
+        "config/propositions_v0.toml": "27377b4095890e93ca0ac46d84307265fbc91b9021a5145266c6b154c9ff41d4",
+        "config/stance.toml": "1d3fef5d430ab47959967aaa2fec26e1f301269b962c5b58d540206609993521",
+        "config/stance_thresholds.toml": "bb818d94731d824aaa89782eef325da38656a60287e2192120096945734c5263",
+        "config/superset_terms.toml": "6378fdc41c840bcbd290cb6b7e38b8531d1a4090bee630140a1451ecc7f1c208"
+      },
+      "config_sha256": "925509418b3e5a333e9563c00e1cdcd8565fc2c78257da34935b53f9cee915fc",
+      "generating_command": "python -m wtad.release_gap --data-root D:/Network_Science_Data",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "inventory snapshot",
+        "generating_command": "task report",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "unavailable",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "5730e9e34278128b588bc8e0bb64bc7d33d3949d7a27cf74b3d7cbd7ec861aef",
+      "utc_time": "2026-11-30T11:54:09+00:00"
+    },
+    "results/report_data_provenance.json": {
+      "config_files": {
+        "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+        "config/project.toml": "d5897155a9480f6c6817817bd8a900e9763a829de2878fb2fc3c2043896a980b"
+      },
+      "config_sha256": "9bad04b5bd25b9a8f0ff957acd0adc807fd9c7faf237f6c3e03dcfce578203f3",
+      "freeze_receipt_sha256": "6977ad31a0fbc2fc7a226b0954c5b58be958a228b6bec0870e1e94f3c6d261fa",
+      "generating_command": "PowerShell recipe in docs/task_reports/T14.md (report data provenance)",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "69bdbe43ecc96018face501ee3c3493f284c0d97a0cd2cff614d236d469dc132",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": "producer",
+      "release_gap_sha256": "5730e9e34278128b588bc8e0bb64bc7d33d3949d7a27cf74b3d7cbd7ec861aef",
+      "sha256": "773dfd09b96458bf6de429061e5558e200305170bf8513684e0d7f580923e866",
+      "utc_time": "2026-11-30T14:06:57.824366+00:00"
+    },
+    "results/rq1_synthetic.json": {
+      "config_files": {
+        "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+        "config/nulls.toml": "fcf16a51c92db7ae978727781985bd2e3585e65ceb2839f6717ea0684b01a1ba",
+        "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+        "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+        "config/paths.example.toml": "b4133a0e5668547ea5faa07d93a928ee38cb1d7236054e6259583a45080e1efb",
+        "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f",
+        "config/propositions_v0.toml": "27377b4095890e93ca0ac46d84307265fbc91b9021a5145266c6b154c9ff41d4",
+        "config/stance.toml": "1d3fef5d430ab47959967aaa2fec26e1f301269b962c5b58d540206609993521",
+        "config/stance_thresholds.toml": "bb818d94731d824aaa89782eef325da38656a60287e2192120096945734c5263",
+        "config/superset_terms.toml": "6378fdc41c840bcbd290cb6b7e38b8531d1a4090bee630140a1451ecc7f1c208"
+      },
+      "config_sha256": "925509418b3e5a333e9563c00e1cdcd8565fc2c78257da34935b53f9cee915fc",
+      "generating_command": "python -m wtad rq1 --synthetic",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "inventory snapshot",
+        "generating_command": "task report",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "not applicable",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "17c931770108493b0b5bd09f973e606779c43bee5eeebef401a7325efd3327fc",
+      "utc_time": "2026-12-01T10:43:23+00:00"
+    },
+    "results/rq2_synthetic.json": {
+      "config_files": {
+        "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+        "config/nulls.toml": "fcf16a51c92db7ae978727781985bd2e3585e65ceb2839f6717ea0684b01a1ba",
+        "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+        "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+        "config/paths.example.toml": "b4133a0e5668547ea5faa07d93a928ee38cb1d7236054e6259583a45080e1efb",
+        "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f",
+        "config/propositions_v0.toml": "27377b4095890e93ca0ac46d84307265fbc91b9021a5145266c6b154c9ff41d4",
+        "config/stance.toml": "1d3fef5d430ab47959967aaa2fec26e1f301269b962c5b58d540206609993521",
+        "config/stance_thresholds.toml": "bb818d94731d824aaa89782eef325da38656a60287e2192120096945734c5263",
+        "config/superset_terms.toml": "6378fdc41c840bcbd290cb6b7e38b8531d1a4090bee630140a1451ecc7f1c208"
+      },
+      "config_sha256": "925509418b3e5a333e9563c00e1cdcd8565fc2c78257da34935b53f9cee915fc",
+      "generating_command": "python -m wtad rq2 --synthetic",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "inventory snapshot",
+        "generating_command": "task report",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "not applicable",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "ea1d87e09a17b5b9be9c6b47a576757dbb04790b2ddd875ce1047b1175571203",
+      "utc_time": "2026-12-01T10:42:50+00:00"
+    },
+    "results/rq3_synthetic.json": {
+      "config_files": {
+        "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+        "config/nulls.toml": "fcf16a51c92db7ae978727781985bd2e3585e65ceb2839f6717ea0684b01a1ba",
+        "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+        "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+        "config/paths.example.toml": "b4133a0e5668547ea5faa07d93a928ee38cb1d7236054e6259583a45080e1efb",
+        "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f",
+        "config/propositions_v0.toml": "27377b4095890e93ca0ac46d84307265fbc91b9021a5145266c6b154c9ff41d4",
+        "config/stance.toml": "1d3fef5d430ab47959967aaa2fec26e1f301269b962c5b58d540206609993521",
+        "config/stance_thresholds.toml": "bb818d94731d824aaa89782eef325da38656a60287e2192120096945734c5263",
+        "config/superset_terms.toml": "6378fdc41c840bcbd290cb6b7e38b8531d1a4090bee630140a1451ecc7f1c208"
+      },
+      "config_sha256": "925509418b3e5a333e9563c00e1cdcd8565fc2c78257da34935b53f9cee915fc",
+      "generating_command": "python -m wtad rq3 --synthetic",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "inventory snapshot",
+        "generating_command": "task report",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "not applicable",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "17d5a26df1b6bc4d99f677b3226d983af013bd645dce9e5ac88b4688a509a9d9",
+      "utc_time": "2026-12-01T10:54:01+00:00"
+    },
+    "results/s1_synthetic.json": {
+      "config_files": {
+        "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f"
+      },
+      "config_sha256": "e72ce9c22f4cb1eacf1ca1e700b74b2e28299033c6361ccecb7b1314bd63dc0b",
+      "generating_command": "python -m wtad supporting --s1 --synthetic",
+      "git": null,
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": "producer",
+      "sha256": "f3f81cf6381a5971c52339a97a565ef005f9266aae73653f547ff234a765adf2",
+      "utc_time": null
+    },
+    "results/s2_twitter2010.json": {
+      "config_files": {
+        "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+        "config/nulls.toml": "fcf16a51c92db7ae978727781985bd2e3585e65ceb2839f6717ea0684b01a1ba",
+        "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+        "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+        "config/paths.example.toml": "b4133a0e5668547ea5faa07d93a928ee38cb1d7236054e6259583a45080e1efb",
+        "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f",
+        "config/propositions_v0.toml": "27377b4095890e93ca0ac46d84307265fbc91b9021a5145266c6b154c9ff41d4",
+        "config/stance.toml": "1d3fef5d430ab47959967aaa2fec26e1f301269b962c5b58d540206609993521",
+        "config/stance_thresholds.toml": "bb818d94731d824aaa89782eef325da38656a60287e2192120096945734c5263",
+        "config/superset_terms.toml": "6378fdc41c840bcbd290cb6b7e38b8531d1a4090bee630140a1451ecc7f1c208"
+      },
+      "config_sha256": "925509418b3e5a333e9563c00e1cdcd8565fc2c78257da34935b53f9cee915fc",
+      "generating_command": "python -m wtad supporting --s2",
+      "git": {
+        "branch": "main",
+        "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "inventory snapshot",
+        "generating_command": "task report",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "not applicable",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "89becd8d9b67cd4f463364c4bbdeef17d77cfa265334a64df731211b9e7c5550",
+      "utc_time": "2026-11-30T09:22:11+00:00"
+    }
+  },
+  "inventory": {
+    "config_files": {
+      "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+      "config/nulls.toml": "fcf16a51c92db7ae978727781985bd2e3585e65ceb2839f6717ea0684b01a1ba",
+      "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+      "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+      "config/paths.example.toml": "b4133a0e5668547ea5faa07d93a928ee38cb1d7236054e6259583a45080e1efb",
+      "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f",
+      "config/propositions_v0.toml": "27377b4095890e93ca0ac46d84307265fbc91b9021a5145266c6b154c9ff41d4",
+      "config/stance.toml": "1d3fef5d430ab47959967aaa2fec26e1f301269b962c5b58d540206609993521",
+      "config/stance_thresholds.toml": "bb818d94731d824aaa89782eef325da38656a60287e2192120096945734c5263",
+      "config/superset_terms.toml": "6378fdc41c840bcbd290cb6b7e38b8531d1a4090bee630140a1451ecc7f1c208"
+    },
+    "config_sha256": "925509418b3e5a333e9563c00e1cdcd8565fc2c78257da34935b53f9cee915fc",
+    "git": {
+      "branch": "main",
+      "diff_sha256": "68ce95989140eb6d8177a1e13cf0762be84c9d4436162741818504c8ed49d269",
+      "dirty": true,
+      "head": null
+    },
+    "utc_time": "2026-12-01T11:08:38.883471+00:00"
+  },
+  "schema_version": 1
+}

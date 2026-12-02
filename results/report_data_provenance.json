@@ -1,0 +1,49 @@
+{
+  "dates": {
+    "end": {
+      "day": 18,
+      "month": 3,
+      "year": 2024
+    },
+    "event": {
+      "day": 7,
+      "month": 10,
+      "year": 2023
+    },
+    "freeze": {
+      "day": 29,
+      "month": 11,
+      "year": 2026
+    },
+    "start": {
+      "day": 17,
+      "month": 2,
+      "year": 2023
+    }
+  },
+  "generation": {
+    "config_files": {
+      "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+      "config/project.toml": "d5897155a9480f6c6817817bd8a900e9763a829de2878fb2fc3c2043896a980b"
+    },
+    "config_sha256": "9bad04b5bd25b9a8f0ff957acd0adc807fd9c7faf237f6c3e03dcfce578203f3",
+    "freeze_receipt_sha256": "6977ad31a0fbc2fc7a226b0954c5b58be958a228b6bec0870e1e94f3c6d261fa",
+    "generating_command": "PowerShell recipe in docs/task_reports/T14.md (report data provenance)",
+    "git": {
+      "branch": "main",
+      "diff_sha256": "69bdbe43ecc96018face501ee3c3493f284c0d97a0cd2cff614d236d469dc132",
+      "dirty": true,
+      "head": null
+    },
+    "pass1_reuse_key": null,
+    "pass2_manifest_sha256": null,
+    "release_gap_sha256": "5730e9e34278128b588bc8e0bb64bc7d33d3949d7a27cf74b3d7cbd7ec861aef",
+    "utc_time": "2026-11-30T14:06:57.824366+00:00"
+  },
+  "local_sha_bits": 256,
+  "release_gap_absent_accounts_pct": 99.35401782099576,
+  "release_gap_csv_only_pct": 0.8490807952411954,
+  "release_version": 3,
+  "verified_bytes": 21957105933,
+  "verified_files": 8
+}

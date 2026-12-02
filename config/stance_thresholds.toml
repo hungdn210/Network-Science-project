@@ -1,0 +1,3 @@
+# Copy the approved per-topic tables produced by stance-fit here.
+# Change each approved table's status from "proposed" to "frozen".
+# The development data determine the numeric thresholds.

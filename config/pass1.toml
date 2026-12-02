@@ -1,0 +1,10 @@
+superset_terms = "config/superset_terms.toml"
+workers = 4
+max_invalid_rows_per_million = 10
+
+[archive]
+start_date = 2023-02-17
+end_date = 2024-03-18
+
+[seeds]
+sampling = 20261129

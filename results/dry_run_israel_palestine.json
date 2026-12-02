@@ -1,0 +1,139 @@
+{
+  "graph_sizes": {
+    "common_cohort_accounts": 3177,
+    "common_layers": {
+      "quote": {
+        "active_accounts": 3155,
+        "events": 14325,
+        "pairs": 11724
+      },
+      "reply": {
+        "active_accounts": 3119,
+        "events": 40319,
+        "pairs": 26779
+      },
+      "repost": {
+        "active_accounts": 3156,
+        "events": 125909,
+        "pairs": 67375
+      }
+    },
+    "folds": {
+      "1": {
+        "active_accounts": 3158,
+        "events": 89507,
+        "pairs": 52700
+      },
+      "2": {
+        "active_accounts": 3163,
+        "events": 91046,
+        "pairs": 53178
+      }
+    },
+    "proxy_labellable_accounts": 6819
+  },
+  "mcmc_diagnostics": {
+    "event": {
+      "quote": [
+        {
+          "acceptance": [
+            0.9977994484632908,
+            0.9977464263352117,
+            0.9977754686063707,
+            0.9978142360417249
+          ],
+          "draws_per_chain": 512,
+          "ess": 1497.7587934340113,
+          "iact_draws": 1.3673763819502698,
+          "r_hat": 1.0001709947594815
+        }
+      ],
+      "reply": [
+        {
+          "acceptance": [
+            0.9955940591341305,
+            0.9956119981316937,
+            0.99561024683114,
+            0.9955991710384493
+          ],
+          "draws_per_chain": 512,
+          "ess": 1650.2775872796992,
+          "iact_draws": 1.2410033413687103,
+          "r_hat": 0.9997361035938864
+        }
+      ],
+      "repost": [
+        {
+          "acceptance": [
+            0.9963180575284015,
+            0.996318390981394,
+            0.9963195277529591,
+            0.9963086753737508
+          ],
+          "draws_per_chain": 512,
+          "ess": 1698.0753503507487,
+          "iact_draws": 1.2060713322156005,
+          "r_hat": 1.000537694478846
+        }
+      ]
+    },
+    "pair": {
+      "quote": [
+        {
+          "acceptance": [
+            0.7501644047181876,
+            0.7496972348754171,
+            0.749937493651699,
+            0.7498627790322454
+          ],
+          "draws_per_chain": 512,
+          "ess": 1244.454459562629,
+          "iact_draws": 1.645701041338051,
+          "r_hat": 0.9997376052368331
+        }
+      ],
+      "reply": [
+        {
+          "acceptance": [
+            0.7948127292406691,
+            0.7950171163515675,
+            0.7951922849424281,
+            0.7951124684974469
+          ],
+          "draws_per_chain": 512,
+          "ess": 1518.124498425493,
+          "iact_draws": 1.3490329693803518,
+          "r_hat": 0.9995270834245816
+        }
+      ],
+      "repost": [
+        {
+          "acceptance": [
+            0.5799221345720801,
+            0.5798347802688043,
+            0.579853786344517,
+            0.5798986531461995
+          ],
+          "draws_per_chain": 512,
+          "ess": 1325.3023552603051,
+          "iact_draws": 1.5453077494891712,
+          "r_hat": 1.0047317362288604
+        }
+      ]
+    }
+  },
+  "peak_memory_bytes": 403259392,
+  "projected_real_runtime_seconds": {
+    "maximum_retry_schedule": 5254.071563458775,
+    "same_retry_schedule": 376.10323580000113
+  },
+  "runtime_seconds": {
+    "dyadic_inference": 1.2204614000002039,
+    "event_null": 139.70184210000025,
+    "load_interfaces": 1.004552700000204,
+    "pair_null": 215.1088719999998,
+    "random_labels_and_cohorts": 1.441558399999849,
+    "rq3_folds": 12.968028200000845,
+    "same_post_ladder": 4.6579209999999875
+  }
+}

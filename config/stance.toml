@@ -1,0 +1,10 @@
+# Proposed WP3 sampling and training settings for the 6 December freeze.
+seed = 20261206
+pilot_size = 20
+development_size = 100
+heldout_size = 200
+evidence_cap = 12
+unclear_half_width = 0.10
+outer_folds = 5
+calibration_folds = 3
+bootstrap_draws = 2000

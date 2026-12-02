@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77,<83"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wtad"
+version = "0.1.0"
+description = "Reproducible analysis of directed interactions in Bluesky"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "duckdb",
+    "matplotlib",
+    "networkx",
+    "numba>=0.68.1",
+    "numpy",
+    "orjson>=3.13.0",
+    "pyarrow",
+    "scikit-learn",
+    "scipy",
+    "statsmodels",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+default = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider -m 'not slow'"
+markers = ["slow: exact null enumeration and tests that take more than three seconds"]
