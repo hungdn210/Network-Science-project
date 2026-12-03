@@ -215,6 +215,7 @@ def run_proximity(paths, topic, project):
     broad = cohort_variants(by_layer)["common"]
     aggregate = {
         "version": VERSION, "topic": topic, "index_manifest_sha256": index_digest,
+        "follow_index_edges": index.receipt["full"]["edges"],
         "all_retained": _feasibility(by_layer, scores),
         "retained_common_cohort": {"accounts": len(broad[LAYERS[0]]), **_feasibility(induce(by_layer, broad), scores)},
         "evidence_eligible_common_cohort": {"accounts": len(common[LAYERS[0]]),
@@ -235,6 +236,30 @@ def run_proximity(paths, topic, project):
         publish_result(project, f"proximity_feasibility_{topic}.json",
                        aggregate | {"primary_k": minimum, "generation": generation})
     return report
+
+
+def refresh_proximity_aggregate(paths, topic, project):
+    """Add the count to an existing aggregate bound to this immutable index."""
+    from hashlib import sha256
+    import json
+
+    index_manifest = (private_directory(paths, project) / "index/manifest.json").read_bytes()
+    digest = sha256(index_manifest).hexdigest()
+    filename = f"proximity_feasibility_{topic}.json"
+    aggregate = read_json(project / "results" / filename)
+    if (aggregate["topic"] != topic or aggregate["version"] != VERSION
+            or aggregate["index_manifest_sha256"] != digest):
+        raise ValueError("Proximity aggregate differs from the current follow index. Rebuild proximity.")
+    edges = json.loads(index_manifest)["full"]["edges"]
+    generation = aggregate["generation"]
+    command = f"python -m wtad proximity --topic {topic} --aggregate-only"
+    publish_result(project, filename, aggregate | {
+        "follow_index_edges": edges,
+        "generation": generation | {"generating_command": command,
+                                    "base_generating_command": generation.get("base_generating_command",
+                                                                              generation["generating_command"])},
+    })
+    return {"topic": topic, "follow_index_edges": edges}
 
 
 def require_proximity(paths, topic, project, pass2_digest):

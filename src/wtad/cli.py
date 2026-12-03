@@ -35,12 +35,17 @@ def main(argv: list[str] | None = None) -> int:
         if target == "core":
             command.add_argument("--coverage-exclusions", type=Path,
                                  help="Private list of accounts with CSV omissions")
+        if target == "figures":
+            command.add_argument("--fixtures", action="store_true", help="Render using public synthetic and dry-run aggregates")
+            command.add_argument("--output-dir", type=Path, help="Figure directory (default: figures/)")
         if target == "all":
             command.add_argument("--teammate", choices=("all", "half"), help="Override the RQ2 allocation in config/rq2.toml")
     subcommands.add_parser("kappa-validation", help="Simulate coder agreement bias and interval coverage")
     subcommands.add_parser("follow-index", help="Build the private Failla v3 outgoing follow index")
     proximity = subcommands.add_parser("proximity", help="Score retained pairs and report blinded feasibility")
     proximity.add_argument("--topic", required=True, choices=topics)
+    proximity.add_argument("--aggregate-only", action="store_true",
+                           help="Add the follow edge count to an existing aggregate without scoring pairs")
     dry_run = subcommands.add_parser("dry-run", help="Time production stages using only random labels")
     dry_run.add_argument("--topic", choices=topics, required=True)
     dry_run.add_argument("--random-labels", action="store_true", required=True)
@@ -48,6 +53,9 @@ def main(argv: list[str] | None = None) -> int:
     subcommands.add_parser("results-manifest", help="Write provenance and SHA-256 for public result artifacts")
     report = subcommands.add_parser("check-report", help="Verify numeric result citations in Markdown or LaTeX")
     report.add_argument("source", type=Path)
+    report.add_argument("--allow-missing", action="store_true", help="List missing tag paths without failing")
+    report.add_argument("--render", type=Path, metavar="OUTPUT",
+                        help="Write a filled report, using the frozen branch for conditional blocks")
     rebuild = subcommands.add_parser("rebuild-check", help="Compare rebuilt outputs with a saved manifest")
     rebuild.add_argument("--manifest", type=Path, default=PROJECT_ROOT / "results/MANIFEST.json")
     rebuild.add_argument("--results-dir", type=Path, default=PROJECT_ROOT / "results")
@@ -106,12 +114,14 @@ def main(argv: list[str] | None = None) -> int:
     evaluate = subcommands.add_parser("stance-eval", help="Evaluate independently completed stance sheets")
     evaluate.add_argument("--stage", choices=("pilot", "dev", "heldout"), required=True)
     evaluate.add_argument("--topic", choices=topics, required=True)
+    evaluate.add_argument("--publish", action="store_true", help="Publish the aggregate agreement and validation results")
     verify = subcommands.add_parser("stance-verify", help="Check the final minority verification and held-out precision")
     verify.add_argument("--topic", choices=topics, required=True)
     verify.add_argument("--next-batch-size", type=int, help="Maximum accounts in the next supplementary coding batch")
     gate = subcommands.add_parser("gate-g2", help="Evaluate the blinded measurement gate")
     decision = subcommands.add_parser("g2-decision", help="Print the frozen branch from both blinded G2 receipts")
     decision.add_argument("--date", required=True, help="Decision date (YYYY-MM-DD)")
+    decision.add_argument("--publish", action="store_true", help="Also publish the aggregate G2 verdicts for the report")
     gate.add_argument("--topic", choices=topics, required=True)
     gate.add_argument("--feasibility", type=Path, help="Blinded G2 feasibility JSON when development reliability passes")
     gate.add_argument("--thresholds", type=Path, default=PROJECT_ROOT / "config/stance_thresholds.toml",
@@ -160,7 +170,7 @@ def main(argv: list[str] | None = None) -> int:
 
         try:
             if args.target == "figures":
-                production.figures()
+                production.figures(fixtures=args.fixtures, output_dir=args.output_dir)
             else:
                 production.run_all(args.topic, args.stance, teammate=args.teammate)
         except (OSError, RuntimeError, ValueError, KeyError) as error:
@@ -169,7 +179,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.target == "g2-decision":
         from .analysis_freeze import G2_TOPICS, decision_lines, has_frozen_marker
         from .private_paths import coding_paths
-        from .stance_workflow import read_gate
+        from .stance_workflow import publish_gate, read_gate
 
         try:
             contents = (PROJECT_ROOT / "analysis_plan.md").read_text(encoding="utf-8-sig")
@@ -177,7 +187,12 @@ def main(argv: list[str] | None = None) -> int:
                 raise RuntimeError("Record the analysis-plan freeze before resolving G2.")
             private = coding_paths(load_paths())
             receipts = {topic: read_gate(private, topic) for topic in G2_TOPICS}
-            print("\n".join(decision_lines(receipts, args.date)))
+            lines = decision_lines(receipts, args.date)
+            if args.publish:
+                for topic, receipt in receipts.items():
+                    publish_gate(PROJECT_ROOT, private, topic, receipt,
+                                 f"python -m wtad g2-decision --date {args.date} --publish")
+            print("\n".join(lines))
         except (OSError, ValueError, RuntimeError, KeyError) as error:
             parser.exit(1, f"g2-decision: {error}\n")
         return 0
@@ -186,12 +201,14 @@ def main(argv: list[str] | None = None) -> int:
         from duckdb import Error as DuckDBError
 
         from .follow_index import build_index
-        from .proximity import run_proximity
+        from .proximity import refresh_proximity_aggregate, run_proximity
 
         try:
             paths = load_paths()
             if args.target == "follow-index":
                 report = build_index(paths, PROJECT_ROOT)
+            elif args.aggregate_only:
+                report = refresh_proximity_aggregate(paths, args.topic, PROJECT_ROOT)
             else:
                 report = run_proximity(paths, args.topic, PROJECT_ROOT)
                 report = {key: value for key, value in report.items() if key != "thresholds"}
@@ -219,13 +236,16 @@ def main(argv: list[str] | None = None) -> int:
                 write_manifest()
                 return 0
             if args.target == "check-report":
-                from .report_checker import check_report
+                from .report_checker import check_report, is_unresolved
 
-                checked, issues = check_report(args.source)
+                checked, issues = check_report(args.source, allow_missing=args.allow_missing, render_to=args.render)
                 for issue in issues:
                     print(issue, file=sys.stderr)
-                print(f"check-report: {checked} markers, {len(issues)} issues")
-                return int(bool(issues))
+                unresolved = sum(map(is_unresolved, issues))
+                errors = len(issues) - unresolved
+                suffix = f", {unresolved} unresolved" if args.allow_missing else ""
+                print(f"check-report: {checked} markers, {errors} issues{suffix}")
+                return int(bool(errors))
             if args.s1:
                 from .s1 import run_s1
 

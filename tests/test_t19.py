@@ -221,7 +221,10 @@ def test_dry_run_writer_rejects_forbidden_nested_key(retained, monkeypatch, forb
 
 
 def test_core_cli_writes_one_versioned_sensitivity_json(retained, monkeypatch, planted):
-    from wtad import proximity
+    from wtad import production, proximity
+    from wtad.report_checker import check_report
+    from wtad.results_manifest import write_manifest
+    from wtad.rq3 import run_real
 
     inputs, stance = planted
     paths = DataPaths(retained)
@@ -253,6 +256,25 @@ def test_core_cli_writes_one_versioned_sensitivity_json(retained, monkeypatch, p
     decomposition = read_json(project / "results" / f"rq2_decomposition_{TOPIC}.json")
     primary = decomposition["variants"][proximity.PRIMARY]["pooled_directed_pairs"]
     assert primary["delta"] == pytest.approx(primary["composition"] + primary["within_stratum_rate"])
+    headline = decomposition["variants"][proximity.PRIMARY]["same_post_ladder"]["estimates"]["equal_weight_within_post"]
+    assert headline["author_bootstrap_pp"]["interval95"] is not None
+    assert "target_author" not in headline["leave_one_target_author_out"][0]
+    run_real(TOPIC, retained / "approved.parquet", project=project)
+    shutil.copy(PROJECT_ROOT / "results/s2_twitter2010.json", project / "results")
+    for topic in (TOPIC, "russia_ukraine"):
+        reliability = {"paired_users": 80, "value": .7}
+        criteria = {"development_reliability": reliability, "attainable_precision": {"value": 2.5},
+                    "predicted_minority_accounts": {"value": 110}, "matched_target_posts": {"value": 50}}
+        write_json(project / "results" / f"g2_{topic}.json", {"criteria": criteria})
+    paths = production.figures(project)
+    assert len(paths) == 12
+    assert (project / "figures" / f"rq2_decomposition_{TOPIC}.pdf").is_file()
+    write_manifest(project)
+    source = PROJECT_ROOT / "report/draft/results.md"
+    output = project / "render.md"
+    checked, issues = check_report(source, project, render_to=output)
+    assert checked and not issues
+    assert "[[RESULT" in output.read_text(encoding="utf-8")
 
 
 def test_owner_archive_rebuilds_broad_evidence_and_authored_language(tmp_path, monkeypatch):

@@ -21,6 +21,7 @@ from .pass1_state import file_sha256, read_json, run_lock, write_json
 from .pass2_sheets import write_csv
 from .pass2_text import TOPICS
 from .private_paths import coding_paths
+from .results_manifest import generation_record
 from .stance_eval import DEV_RELIABILITY_STAGE, LABELS, SIDES, gate_g2, gate_input, validation_report
 from .stance_model import METHOD, POST_SEPARATOR, Thresholds, develop_classifier, fit_classifier, predict_users
 from .stance_sheets import (EvidenceSource, Settings, check_reissue, completed_labels, directories, pilot_sample,
@@ -469,6 +470,16 @@ def evaluate_gate(paths, topic, feasibility, settings, *, source=None, threshold
     return result
 
 
+def publish_gate(project, paths, topic, report, command, feasibility=None):
+    _, keys = directories(paths, DEV_RELIABILITY_STAGE, topic)
+    generation = generation_record(
+        project, command, config_names=("project.toml", "stance.toml", "coders.toml"),
+        gate_sha256=file_sha256(keys / "gate_g2.json"),
+        feasibility_sha256=file_sha256(feasibility) if feasibility else None,
+    )
+    write_json(project / "results" / f"g2_{topic}.json", report | {"generation": generation})
+
+
 def run_cli(args):
     if args.target == "stance":
         from .stance_synthetic import run_synthetic
@@ -483,9 +494,24 @@ def run_cli(args):
     settings = Settings.load()
     roster = load_roster()
     if args.target == "stance-eval":
-        evaluate_sheets(paths, args.topic, args.stage, settings, roster=roster)
+        report = evaluate_sheets(paths, args.topic, args.stage, settings, roster=roster)
+        if args.publish:
+            stage = DEV_RELIABILITY_STAGE if args.stage == "dev" else args.stage
+            _, keys = directories(paths, stage, args.topic)
+            filename = f"stance_validation_{args.topic}_{args.stage}.json"
+            command = f"python -m wtad stance-eval --stage {args.stage} --topic {args.topic} --publish"
+            generation = generation_record(
+                PROJECT_ROOT, command, config_names=("stance.toml", "coders.toml"),
+                sample_sha256=file_sha256(keys / "sample.json"),
+                labels_sha256=file_sha256(keys / "pre_adjudication.csv"),
+            )
+            write_json(PROJECT_ROOT / "results" / filename, report | {"generation": generation})
     elif args.target == "gate-g2":
-        evaluate_gate(paths, args.topic, args.feasibility, settings, source=source_paths, thresholds=args.thresholds)
+        report = evaluate_gate(paths, args.topic, args.feasibility, settings, source=source_paths,
+                               thresholds=args.thresholds)
+        command = f"python -m wtad gate-g2 --topic {args.topic}"
+        publish_gate(PROJECT_ROOT, paths, args.topic, report,
+                     command + (" --feasibility <private receipt>" if args.feasibility else ""), args.feasibility)
     elif args.target == "g2-feasibility":
         from .g2_feasibility import write_feasibility
 

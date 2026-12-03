@@ -364,12 +364,14 @@
       }
     }
   },
+  "follow_index_edges": 144580966,
   "generation": {
+    "base_generating_command": "python -m wtad proximity --topic israel_palestine",
     "config_files": {
       "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27"
     },
     "config_sha256": "548dc04b178e4df0614415c88d1d78fa5a0218ad4632a756b83d0d0b261853c2",
-    "generating_command": "python -m wtad proximity --topic israel_palestine",
+    "generating_command": "python -m wtad proximity --topic israel_palestine --aggregate-only",
     "git": {
       "branch": "main",
       "diff_sha256": "b52e7070e7849940f16aca10ad8a3f0c3978433a86a38b207208ef0fb57be378",

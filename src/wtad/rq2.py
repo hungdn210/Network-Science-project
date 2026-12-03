@@ -437,5 +437,25 @@ def run_cli(args):
                 raise ValueError("No private RQ2 samples to evaluate")
         for topic in topics:
             report = evaluate(paths, topic, roster=roster)
+            publish_evaluation(PROJECT_ROOT, paths, topic, report)
             print(f"{topic}: {report['paired_rows']} paired pre-adjudication rows; "
                   f"{directories(paths, topic)[1] / 'evaluation.json'}")
+
+
+def publish_evaluation(project, paths, topic, report, *, command=None):
+    from .results_manifest import generation_record
+
+    _, keys = directories(paths, topic)
+    receipt = read_json(keys / "evaluation_receipt.json")
+    manifest = read_json(keys / "sample.json")
+    generation = generation_record(
+        project, command or f"python -m wtad rq2-eval --topic {topic}",
+        config_names=("project.toml", "rq2.toml", "coders.toml"),
+        sample_sha256=receipt["sample_sha256"], labels_sha256=receipt["labels_sha256"],
+        pass2_manifest_sha256=manifest.get("pass2_manifest_sha256"),
+        plan_sha256=manifest.get("plan_sha256"), stance_sha256=manifest.get("stance_sha256"),
+        proximity_sha256=manifest.get("proximity_sha256"),
+    )
+    result = report | {"synthetic": False, "generation": generation}
+    write_json(project / "results" / f"rq2_evaluation_{topic}.json", result)
+    return result

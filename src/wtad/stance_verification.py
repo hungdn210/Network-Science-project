@@ -168,6 +168,7 @@ def run_verification(topic, next_batch_size=None, *, project=PROJECT_ROOT):
             "topic": topic, "predicted_minority_sides": sides, "seed": seed,
             "heldout_verified": {side: heldout_counts.get(side, 0) for side in sides},
             "total_verified": {side: totals[side] for side in sides},
+            "minimum_observed_verified_accounts": min(totals[side] for side in sides),
             "minimum_verified_accounts_per_side": target, "verification_pass": count_pass,
             "heldout_precision": {side: precision[side] for side in sides}, "precision_floor": precision_floor,
             "precision_pass": precision_pass, "passes_final_measurement": count_pass and precision_pass,
@@ -176,5 +177,15 @@ def run_verification(topic, next_batch_size=None, *, project=PROJECT_ROOT):
         }
         output = heldout_keys / "verification" / "minority_verification.json"
         write_json(output, result)
+        from .results_manifest import generation_record
+
+        public = project / "results" / f"stance_validation_{topic}_minority_verification.json"
+        public.parent.mkdir(exist_ok=True)
+        generation = generation_record(
+            project, f"python -m wtad stance-verify --topic {topic}",
+            config_names=("project.toml", "stance.toml", "stance_thresholds.toml", "coders.toml"),
+            pass2_manifest_sha256=archive_digest, verification_sha256=file_sha256(output),
+        )
+        write_json(public, result | {"generation": generation})
     print(output)
     return result

@@ -40,7 +40,7 @@ def run_core(topic=None, stance=None, *, project=PROJECT_ROOT, command="python -
         retained, rq2_labels, _ = prepare_inputs(rows, stance_rows)
         cohorts = cohort_variants(retained)
         rq2_estimates = decompose(induce(retained, cohorts["common"]), rq2_labels,
-                                  pair_strata(proximity_path))
+                                  pair_strata(proximity_path), bootstrap_rng=np.random.default_rng(SEED))
         del retained, cohorts, rq2_labels
         rows = source.interaction_rows()
     if include_sensitivities:

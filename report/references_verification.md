@@ -4,6 +4,10 @@ The table covers every entry in `references.bib`. Conference and journal years f
 
 | Key | DOI or URL | Fields checked | Status |
 | --- | --- | --- | --- |
+| `cohen1960` | [10.1177/001316446002000104](https://doi.org/10.1177/001316446002000104) | Author, title, journal, issue year, volume, issue and pages. Accessed 2026-12-03. [SAGE](https://journals.sagepub.com/doi/10.1177/001316446002000104) | VERIFIED |
+| `efron1987` | [10.1080/01621459.1987.10478410](https://doi.org/10.1080/01621459.1987.10478410) | Author, title, journal, volume, issue and pages. The issue year is 1987 and the online publication date is 2012. Accessed 2026-12-03. [Taylor & Francis](https://www.tandfonline.com/doi/abs/10.1080/01621459.1987.10478410) | VERIFIED |
+| `kish1965` | ISBN 0-471-48900-X | Author, title, New York imprint, year and original edition ISBN checked against the library catalogs. Wiley’s current page identifies the 1995 Classics Library reprint and its separate ISBN 978-0-471-10949-5. Accessed 2026-12-03. [Wiley](https://www.wiley.com/en-gb/Survey%2BSampling-p-9780471109495), [Indiana University](https://iucat.iu.edu/iuk/3840139), [CiNii Books](https://cir.nii.ac.jp/crid/1971149384789052932) | VERIFIED |
+| `holm1979` | [10.2307/4615733](https://doi.org/10.2307/4615733) | The journal’s archive confirms author, title, year, volume, issue and pages. The CiNii Crossref record confirms the DOI. Accessed 2026-12-03. [Wiley journal archive on JSTOR](https://www.jstor.org/stable/i412579), [CiNii Crossref record](https://cir.nii.ac.jp/crid/1370022307169783306) | VERIFIED |
 | `an2024` | [10.1609/icwsm.v18i1.31298](https://doi.org/10.1609/icwsm.v18i1.31298) | Title, author order, year, proceedings via DOI CSL metadata | VERIFIED |
 | `aronow2015` | [10.1093/pan/mpv018](https://doi.org/10.1093/pan/mpv018) | Title, author order, print year, journal via Crossref | VERIFIED |
 | `bakshy2015` | [10.1126/science.aaa1160](https://doi.org/10.1126/science.aaa1160) | Title, author order, year, journal via Crossref | VERIFIED |

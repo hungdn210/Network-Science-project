@@ -110,7 +110,9 @@ def test_proximity_publishes_aggregate_manifest_and_brief(tmp_path, monkeypatch,
         filenames.append(published.name)
         public = read_json(published)
         private = read_json(paths.derived / "follow" / topic / "feasibility.json")
-        assert set(public) == {"topic", "version", "primary_k", "index_manifest_sha256", "generation", *cohorts}
+        assert set(public) == {"topic", "version", "primary_k", "index_manifest_sha256", "follow_index_edges",
+                               "generation", *cohorts}
+        assert public["follow_index_edges"] == private["follow_index_edges"] == 9
         assert public["topic"] == topic and public["primary_k"] == 3
         assert public["index_manifest_sha256"] == index_digest
         entry = read_json(manifest)["artifacts"][f"results/{published.name}"]

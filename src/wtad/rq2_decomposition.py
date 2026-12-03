@@ -8,7 +8,7 @@ from collections import Counter
 
 import numpy as np
 
-from .inference import dyadic_intervals
+from .inference import dyadic_intervals, same_post_inference
 from .proximity import PRIMARY, STRATA
 from .rq1 import CONTRASTS, contrast_name, distinct_pairs, post_reactions, share
 
@@ -135,7 +135,7 @@ def _strict_post_support(posts, authors, strata):
     return {"posts": len(eligible), "authors": len({authors[post] for post in eligible}), "minimum_per_cell": 2}
 
 
-def decompose(edges, labels, proximity):
+def decompose(edges, labels, proximity, *, bootstrap_rng=None, draws=999):
     pairs = {layer: distinct_pairs(edges[layer]) for layer in LAYERS}
     authors, actors = post_reactions(edges)
     eligible_posts = sum(all(layer in layers for layer in LAYERS) for layers in actors.values())
@@ -149,7 +149,16 @@ def decompose(edges, labels, proximity):
         variant = {"pooled_directed_pairs": pooled, "same_post_ladder": ladder}
         if field == PRIMARY:
             variant["strict_same_post_supporting"] = _strict_post_support(posts, authors, strata)
-            variant["same_post_secondary_crossing"] = _post_gap(posts, "quote", "repost", lambda record: record[1])
+            outcome = lambda record: record[1]
+            variant["same_post_secondary_crossing"] = _post_gap(posts, "quote", "repost", outcome)
+            if bootstrap_rng is not None:
+                for left, right, estimate in (
+                    ("reply", "repost", ladder["estimates"]["equal_weight_within_post"]),
+                    ("quote", "repost", variant["same_post_secondary_crossing"]),
+                ):
+                    differences = [(authors[post], difference) for post, difference
+                                   in _post_differences(posts, left, right, outcome)]
+                    estimate.update(same_post_inference(differences, draws, bootstrap_rng, include_account_ids=False))
         variants[field] = variant
     return variants
 
@@ -164,6 +173,13 @@ def _post_gap(posts, left, right, outcome):
     n = len(rates[left])
     shares = {layer: share(sum(values), n) for layer, values in rates.items()}
     return {"posts": n, "layers": shares, "difference": shares[left] - shares[right] if n else None}
+
+
+def _post_differences(posts, left, right, outcome):
+    for post, layers in posts.items():
+        if layers.get(left) and layers.get(right):
+            a, b = layers[left], layers[right]
+            yield post, sum(map(outcome, a)) / len(a) - sum(map(outcome, b)) / len(b)
 
 
 def follow_only(edges, proximity):

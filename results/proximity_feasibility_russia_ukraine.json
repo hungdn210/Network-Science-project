@@ -364,12 +364,14 @@
       }
     }
   },
+  "follow_index_edges": 144580966,
   "generation": {
+    "base_generating_command": "python -m wtad proximity --topic russia_ukraine",
     "config_files": {
       "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27"
     },
     "config_sha256": "548dc04b178e4df0614415c88d1d78fa5a0218ad4632a756b83d0d0b261853c2",
-    "generating_command": "python -m wtad proximity --topic russia_ukraine",
+    "generating_command": "python -m wtad proximity --topic russia_ukraine --aggregate-only",
     "git": {
       "branch": "main",
       "diff_sha256": "11cdf1415cdc80cf28100d22f618b80edb8476ddd615b88d77ff39a590d71ab0",

@@ -19,16 +19,20 @@ SOURCE_RULES = {".github/workflows": {".yml", ".yaml"}, "checkpoints": {".md"},
                 "config": {".toml"}, "docs": {".md"}, "meetings": {".md"},
                 "report": {".md", ".tex", ".bib"}, "scripts": {".py"}, "src/wtad": {".py"},
                 "tests": {".py"}}
+TOPIC_SUFFIX = r"_(?:israel_palestine|russia_ukraine)"
 RESULT_STEMS = re.compile(
     r"(?:attrition_v0|dry_run|proximity_feasibility|sensitivity|topicality)_(?:israel_palestine|russia_ukraine)"
     r"|stance_validation_(?:israel_palestine|russia_ukraine)_(?:pilot|dev|heldout|minority_verification)"
     r"|pass1_summary(?:_prefix)?|pass2_diagnostics_v0|deciding_number_v0|release_gap|report_data_provenance|api_timing_audit"
     r"|rq[123](?:_synthetic)?|s1(?:_synthetic)?|s2_twitter2010"
     r"|(?:inference_coverage|null_diagnostics|kappa_validation)_synthetic"
+    rf"|(?:rq1|rq2_decomposition|rq2_evaluation|rq3|follow_only|g2){TOPIC_SUFFIX}"
 )
 FIGURE_STEMS = re.compile(
     r"rq1(?:_same_post)?(?:_synthetic)?|rq2(?:_synthetic)?|rq3_(?:removal|concentration)(?:_synthetic)?"
     r"|release_gap_monthly|s2_twitter2010|(?:inference_coverage|null_diagnostics)_synthetic"
+    rf"|(?:rq1|rq2_decomposition|rq3_removal|follow_only|null_diagnostics|sensitivity){TOPIC_SUFFIX}"
+    r"|s1_weekly|s2_benchmark"
 )
 RAW_MARKER = re.compile(
     r"\bat://(?:did:|[\w-]+\.)[^\s]+|\bdid:plc:[a-z2-7]{24}\b|\bdid:web:[\w-]+\.[\w.:-]+"

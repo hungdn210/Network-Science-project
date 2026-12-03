@@ -125,11 +125,10 @@ uv run --locked python -m wtad.release_gap --data-root ../wtad-data --coverage-e
 uv run --locked python scripts/plot_release_gap.py results/release_gap.json figures/release_gap_monthly.png
 uv run --locked python scripts/report_data_provenance.py ../submission/private/derived-tables/manifests/failla_v3_t2_verified.json
 uv run --locked python -m wtad topicality-eval --topic TOPIC
-uv run --locked python -m wtad stance-eval --topic TOPIC --stage pilot
-uv run --locked python -m wtad stance-eval --topic TOPIC --stage dev
-uv run --locked python -m wtad stance-eval --topic TOPIC --stage heldout
+uv run --locked python -m wtad stance-eval --topic TOPIC --stage pilot --publish
+uv run --locked python -m wtad stance-eval --topic TOPIC --stage dev --publish
+uv run --locked python -m wtad stance-eval --topic TOPIC --stage heldout --publish
 uv run --locked python -c "from shutil import copyfile; copyfile('../wtad-coding/derived/coding_returns/topicality_TOPIC_evaluation.json', 'results/topicality_TOPIC.json')"
-uv run --locked python -c "from shutil import copyfile; copyfile('../wtad-coding/derived/stance_keys/heldout/TOPIC/evaluation.json', 'results/stance_validation_TOPIC_heldout.json')"
 uv run --locked python -m wtad all
 uv run --locked python scripts/download_conover.py
 uv run --locked python scripts/download_conover.py --verify-only
@@ -137,7 +136,7 @@ uv run --locked python -m wtad supporting --s2
 uv run --locked python scripts/api_timing_audit.py ../submission/private/api-samples/random_baseline_requests.csv ../submission/private/api-samples/random_baseline_records.csv
 ```
 
-`all` checks the frozen plan and topic, resumes the original RQ2 sample, and rebuilds RQ1, sensitivities, RQ3 and RQ2 in that order. It draws figures and refreshes the result manifest. With GNU Make, the equivalent is `make all`. The `--teammate` option can replay a previously issued `all` or `half` RQ2 sample when its original allocation differs from the configuration. For pilot or development validation cited in the report, use the same aggregate copy command with the corresponding `pilot` or `dev_reliability` directory and a `pilot` or `dev` output suffix. If the final report includes S1, also run `uv run --locked python -m wtad supporting --s1 --topic TOPIC --coverage-exclusions ../wtad-coding/derived/diagnostics/release_omission_accounts.txt`. Rebuild any approved replications in separate output workspaces since the analysis targets reuse primary filenames. The [exhibit list](../report/slides/figures.md) records which result producers and exhibit renderers are ready.
+`all` checks the frozen stance branch, resumes the original primary-topic reaction sample, and rebuilds the core results and RQ3 for the selected topics. It draws figures and refreshes the result manifest. With GNU Make, the equivalent is `make all`. Use `--teammate` to replay an existing sample whose allocation differs from the configuration. The stance evaluation commands publish topic- and stage-specific aggregates. If the final report includes S1, run `uv run --locked python -m wtad supporting --s1 --topic TOPIC --coverage-exclusions ../wtad-coding/derived/diagnostics/release_omission_accounts.txt` on the primary topic. The [T26b handoff](task_reports/T26b.md#real-data-commands-for-claude) also covers rebuilding the follow-only branch, publishing the G2 receipts and rendering Results from the saved aggregates.
 
 After archiving both original held-out returns, run `python -m wtad stance-verify --topic TOPIC` to check the verified minority count and both precision estimates. The gate uses full-sample weights for Nicola and two-phase overlap weights for Claudio. If the count is short, add `--next-batch-size 25` to generate both blind sheets for up to 25 additional eligible users. Run `coding-outboxes` and collect both returns in the coders' inboxes under the issued names before rerunning the verification command. Each account contributes at most once. The held-out precision denominator stays fixed across batches. The private aggregate receipt lives at `derived/stance_keys/heldout/TOPIC/verification/minority_verification.json`. Production RQ1 includes the check when the held-out snapshot and canonical predictions are available. During a tie, verify both sides.
 
@@ -146,6 +145,8 @@ After archiving both original held-out returns, run `python -m wtad stance-verif
 Keep the submitted manifest and the submitted JSON in the sibling `reference/results/` tree. Use that manifest as the baseline, even if `all` generated a local manifest. Rerun `results-manifest` after all supporting results and figures are in place.
 
 To refresh the CP1 design C feasibility figures, run `uv run --locked python -m wtad follow-index`, then run `uv run --locked python -m wtad proximity --topic TOPIC` for each topic. Each proximity run registers its public `results/proximity_feasibility_<topic>.json` in `results/MANIFEST.json`. Run `uv run --locked python -m wtad cp1-brief` to render the new counts in the handout.
+
+To add the deduplicated follow edge count to an existing feasibility aggregate, use `uv run --locked python -m wtad proximity --topic TOPIC --aggregate-only`. The command verifies the index manifest hash and refreshes the public aggregate and its manifest entry.
 
 ```sh
 uv run --locked python -m wtad rebuild-check --manifest ../reference/results/MANIFEST.json

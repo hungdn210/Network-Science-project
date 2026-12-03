@@ -278,7 +278,7 @@ def cluster_bootstraps(endpoints, layer_codes, crossing, draws, rng):
     return result
 
 
-def same_post_inference(post_differences, draws, rng):
+def same_post_inference(post_differences, draws, rng, *, include_account_ids=True):
     """Resample whole target-author blocks of already matched post differences."""
     by_author = defaultdict(list)
     for author, value in post_differences:
@@ -294,12 +294,15 @@ def same_post_inference(post_differences, draws, rng):
         remaining = total - int(count)
         estimate = float((full - subtotal) / remaining) if remaining else None
         influence.append({
-            "target_author": author,
+            **({"target_author": author} if include_account_ids else {}),
             "posts_removed": int(count),
             "posts_remaining": remaining,
             "effect_without_author_pp": None if estimate is None else 100 * estimate,
             "change_from_full_pp": None if estimate is None else 100 * (estimate - full / total),
         })
+    if not include_account_ids:
+        # Sort by effect so the public ordering does not depend on private IDs.
+        influence.sort(key=lambda record: (record["posts_remaining"], record["effect_without_author_pp"] or 0))
     return {
         "target_authors": len(authors),
         "author_bootstrap_pp": interval_summary(sample, draws, scale=100),

@@ -130,13 +130,8 @@ def estimate_same_post(edges, labels, draws, rng, *, include_account_ids=False, 
     ladders, differences = same_post_ladders(edges, labels, direction=direction)
     for scope, contrasts in ladders.items():
         for key, row in contrasts.items():
-            inference = same_post_inference(differences[scope][key], draws, rng)
-            if not include_account_ids:
-                # Sort by effect so the public ordering does not depend on private IDs.
-                records = inference["leave_one_target_author_out"]
-                for record in records:
-                    del record["target_author"]
-                records.sort(key=lambda record: (record["posts_remaining"], record["effect_without_author_pp"] or 0))
+            inference = same_post_inference(differences[scope][key], draws, rng,
+                                            include_account_ids=include_account_ids)
             row.update(inference)
     return ladders
 

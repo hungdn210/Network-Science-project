@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import subprocess
 
+from .analysis_freeze import follow_only_topic
 from .config import PROJECT_ROOT, load_paths
 from .pass1_state import file_sha256, git_state, read_json, run_lock, utc_now, write_json
 
@@ -29,6 +30,8 @@ FIGURE_SOURCES = {
     "rq3_removal_synthetic": "rq3_synthetic",
     "rq3_concentration": "rq3",
     "rq3_removal": "rq3",
+    "s1_weekly": "s1",
+    "s2_benchmark": "s2_twitter2010",
 }
 
 
@@ -99,6 +102,8 @@ def _legacy_record(path, source, payload, derived, snapshot):
                 command += f" --trial-suffix {match[2]}"
     if path.name == "release_gap_monthly.png":
         command = "python scripts/plot_release_gap.py results/release_gap.json figures/release_gap_monthly.png"
+    elif path.stem == "s2_benchmark":
+        command = "python -m wtad figures"
     is_figure = path.parent.name == "figures"
     return {
         "generating_command": command,
@@ -160,6 +165,19 @@ def _write_manifest(project):
     for name, path in files.items():
         is_result = name.startswith("results/")
         source = path.stem if is_result else FIGURE_SOURCES.get(path.stem, path.stem)
+        if not is_result and source == "rq2" and "rq1" in payloads:
+            reaction = f"rq2_evaluation_{payloads['rq1'].get('topic')}"
+            if reaction in payloads:
+                source = reaction
+        if not is_result and (match := re.fullmatch(r"(null_diagnostics|rq3_removal)_(israel_palestine|russia_ukraine)",
+                                                   source)):
+            figure, topic = match.groups()
+            source = f"{'rq1' if figure == 'null_diagnostics' else 'rq3'}_{topic}"
+            fallback = f"follow_only_{topic}"
+            plan = project / "analysis_plan.md"
+            if figure == "rq3_removal" and fallback in payloads and plan.is_file():
+                if follow_only_topic(plan.read_text(encoding="utf-8-sig")) == topic:
+                    source = fallback
         payload = payloads.get(source)
         if not isinstance(payload, dict):
             payload = {}
@@ -169,6 +187,14 @@ def _write_manifest(project):
                 provenance["generating_command"] = "python -m wtad figures"
         else:
             provenance = _legacy_record(path, source, payload, derived, snapshot)
+        if not is_result and source in json_files:
+            inputs = [source]
+            if source.startswith("rq1_"):
+                decomposition = source.replace("rq1_", "rq2_decomposition_", 1)
+                if path.stem == source and decomposition in json_files:
+                    inputs.append(decomposition)
+            provenance["figure_inputs"] = {f"results/{item}.json": sha256(json_files[item]).hexdigest()
+                                           for item in inputs}
         digest = sha256(json_files[source]).hexdigest() if is_result else file_sha256(path)
         entries[name] = provenance | {"sha256": digest}
     destination = project / MANIFEST

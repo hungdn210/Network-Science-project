@@ -19,6 +19,16 @@ from .rq1 import SIDES, directed_mixing, distinct_pairs, prepare_inputs
 
 RESULT = "results/s2_twitter2010.json"
 FIGURE = "figures/s2_twitter2010.png"
+# An et al. (2024), Table 1, direct reactions to original posts. The
+# denominator sums all four partisan cells in each layer.
+PUBLISHED_COMPARISON = {
+    layer: {"crossing": crossing, "total": total, "cross_share": crossing / total}
+    for layer, crossing, total in (
+        ("retweet", 230_614 + 546_706, 43_186_941),
+        ("quote", 157_367 + 418_280, 3_950_943),
+        ("reply", 237_716 + 477_637, 2_862_223),
+    )
+}
 
 
 def aggregate_layers(events_by_layer, labels):
@@ -195,6 +205,7 @@ def run_s2(project=PROJECT_ROOT):
     archive = release_directory(DATA_DIRECTORY) / ARCHIVE_NAME
     verified = verify_file(archive, ARCHIVE_NAME, *RELEASE_FILES[ARCHIVE_NAME])
     result, eligible, labels = reproduce_pilot(archive)
+    result["published_comparison"] = PUBLISHED_COMPARISON
     result["archive"] = {"name": ARCHIVE_NAME, **verified}
     for layer, row in result["published_labels"].items():
         print(f"{layer}: {row['events']['total']:,} events, {row['pairs']['total']:,} directed pairs, "
