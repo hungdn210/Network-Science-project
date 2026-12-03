@@ -5,13 +5,13 @@ import math
 import numpy as np
 
 from .agreement import agreement_report, kappa_interval, kappa_values, measure, wilson
+from .coding_roster import CODERS
 from .config import load_project
 
 LABELS = ("A", "B", "mixed", "neutral", "insufficient")
 SIDES = LABELS[:2]
 COLLAPSED_LABELS = (*SIDES, "not-assignable")
 DEV_RELIABILITY_STAGE = "dev_reliability"
-CODERS = ("harry", "teammate")
 
 
 def _side_rate(reference, predicted, side, denominator_labels, weights):
@@ -45,7 +45,7 @@ def _bootstrap_kappa(matrix, cells, weights, strata, draws, seed):
 
 
 def evaluate_labels(reference, predicted, *, probabilities=None, strata=None, draws=2000, seed=20261206,
-                    labels=LABELS):
+                    labels=LABELS, coder_roles=CODERS):
     """Use rows=reference and columns=prediction or second coder."""
     reference, predicted = np.asarray(reference), np.asarray(predicted)
     if (reference.ndim != 1 or reference.shape != predicted.shape or not len(reference)
@@ -76,7 +76,7 @@ def evaluate_labels(reference, predicted, *, probabilities=None, strata=None, dr
     matrix = np.bincount(cells, weights=weights, minlength=counts.size).reshape(counts.shape)
     squared = np.bincount(cells, weights=weights**2, minlength=counts.size).reshape(counts.shape)
     agreement = agreement_report(counts, labels, lambda: _bootstrap_kappa(matrix, cells, weights, groups, draws, seed),
-                                 matrix=matrix, squared_weights=squared)
+                                 matrix=matrix, squared_weights=squared, coder_roles=coder_roles)
     by_side = {side: {"precision": _side_rate(reference, predicted, side, predicted, weights),
                      "recall": _side_rate(reference, predicted, side, reference, weights)} for side in SIDES}
     totals = matrix.sum(axis=1)
@@ -113,8 +113,10 @@ def validation_report(first, second, *, topic, stage, draws, seed, predictions=N
         report["classifier"] = {}
         for coder, labels in zip(CODERS, (first, second), strict=True):
             report["classifier"][coder] = {
-                "unweighted": evaluate_labels(labels, predictions, draws=draws, seed=seed),
-                "inverse_probability_weighted": evaluate_labels(labels, predictions, **design, draws=draws, seed=seed),
+                "unweighted": evaluate_labels(labels, predictions, draws=draws, seed=seed,
+                                              coder_roles=(coder, "classifier")),
+                "inverse_probability_weighted": evaluate_labels(labels, predictions, **design, draws=draws, seed=seed,
+                                                                coder_roles=(coder, "classifier")),
             }
     return report
 
@@ -128,6 +130,18 @@ def gate_input(report, oof_precision):
             "labels": agreement["labels"], "paired_users": agreement["sample_size"],
             "kappa": agreement["cohens_kappa"], "kappa_status": agreement["kappa_reporting"]["status"],
             "oof_precision": oof_precision, "verified_so_far": verified}
+
+
+def development_reliability(reliability, thresholds):
+    kappa = reliability["kappa"]["estimate"]
+    threshold = thresholds["minimum_development_reliability_kappa"]
+    users = reliability["paired_users"]
+    minimum = thresholds["minimum_development_reliability_users"]
+    passes = kappa is not None and (kappa >= threshold or math.isclose(kappa, threshold, rel_tol=0, abs_tol=1e-12))
+    return {"value": kappa, "threshold": threshold, "pass": passes and users >= minimum,
+            "paired_users": users, "minimum_paired_users": minimum, "kappa_status": reliability["kappa_status"],
+            "bootstrap_95": reliability["kappa"]["bootstrap_95"],
+            "bootstrap_method": reliability["kappa"]["bootstrap_method"]}
 
 
 def _require_fields(data, fields):
@@ -216,15 +230,11 @@ def gate_g2(reliability, feasibility, thresholds=None):
             bounds = wilson(point, total)
             precision[side] = counts | {"estimate": point, "wilson_95": bounds, "pass": bounds is not None
                                         and point >= precision_threshold and bounds[0] >= lower_threshold}
-    minimum_users = _number(thresholds["minimum_development_reliability_users"], 60, integer=True)
-    agreement = criterion(estimate, "minimum_development_reliability_kappa")
-    at_boundary = estimate is not None and math.isclose(estimate, agreement["threshold"], rel_tol=0, abs_tol=1e-12)
-    agreement["pass"] = (agreement["pass"] or at_boundary) and paired >= minimum_users
+    _number(thresholds["minimum_development_reliability_users"], 60, integer=True)
+    _number(thresholds["minimum_development_reliability_kappa"], 0)
     width = feasibility["primary_interval_half_width_percentage_points"]
     results = {
-        "development_reliability": agreement | {"paired_users": paired, "minimum_paired_users": minimum_users,
-                                               "kappa_status": status, "bootstrap_95": kappa["bootstrap_95"],
-                                               "bootstrap_method": kappa["bootstrap_method"]},
+        "development_reliability": development_reliability(reliability, thresholds),
         "development_minority_precision": {"threshold": precision_threshold, "wilson_lower_threshold": lower_threshold,
                                            "by_side": precision, "pass": all(row["pass"] for row in precision.values())},
         "predicted_minority_accounts": criterion(_number(feasibility["predicted_minority_accounts"], 0, integer=True),

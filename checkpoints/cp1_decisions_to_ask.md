@@ -1,12 +1,14 @@
-# CP1 decisions to ask the instructors
+# CP1 design feedback and project logistics
 
-## Propositions and registered scope
+## Research questions for feedback
 
-**Ruling requested.** Do an immediate Gaza ceasefire and continued international military assistance to Ukraine fit the registered project, and may we narrow to a qualifying topic?
+- **RQ1.** On the same Bluesky post, do replies connect people with opposing stances more often than reposts do? Quote is the secondary contrast.
+- **RQ2.** How much of that gap reflects differences in the follow overlap of the pairs each layer reaches, and how much remains when pairs have comparable follow overlap?
+- **RQ3.** Do the remaining low-overlap cross-stance links concentrate on a few accounts, tested on held-out pairs?
 
-**Our default.** Keep both propositions for the blinded assessment and prioritise the registered primary if both topics qualify. If the registration permits either and names neither, prioritise Israel–Palestine.
+Invite feedback on the headline denominator, the separate pooled directed-pair estimate, and the interpretation of the difference in crossing rates at comparable follow overlap. The follow snapshot is undated. Influence, homophily and shared environments can produce the same pattern. [Lecture eleven, pages twenty to twenty-three](../../UZH_master_materials/UZH_modules/Network%20Science/materials/Session%2011/L11_Social_Networks_2026-handout.pdf)
 
-**If the ruling differs.** Record the approved scope and wording before G2. Log a dated amendment if the design is already frozen. If the wording changes, recode the affected evidence before fitting.
+The team freezes the design Monday evening. G2 then selects both qualifying topics with Israel–Palestine primary, the sole qualifying topic, or follow-only if neither passes. Follow-only uses same-post overlap contrasts and a held-out low-overlap bridge test. [Analysis plan](../analysis_plan.md)
 
 ## Archive licence
 
@@ -26,11 +28,7 @@
 
 ## Optional API samples
 
-**Ruling requested.** May we retain and use the random timing and survivorship pilot and, if feasible, collect a sample from seeds on both sides using public endpoints, hashed identifiers and a deletion path?
-
-**Our default.** Use the archive for core estimates. Treat API samples as optional timing and survivorship checks, with instructor approval and a logged protocol frozen before any further collection.
-
-**If the ruling differs.** Follow any narrower protocol or omit the API analysis, handle pilot retention or deletion as directed and keep the archive’s repost clock limitation explicit. [Timing audit](../scripts/api_timing_audit.py)
+Present the timing and survivorship pilot and invite feedback on how to report its limitations. [Timing audit](../scripts/api_timing_audit.py)
 
 ## Checkpoint credit
 
@@ -40,10 +38,3 @@
 
 **If the ruling differs.** Confirm the qualifying session or fallback with the instructors and record actual attendance, material shown, feedback and decisions. [Notes template](cp1_notes_template.md)
 
-## Russia–Ukraine fallback
-
-**Ruling requested.** If Russia–Ukraine has too little independently supported minority evidence, would a narrower reply–repost comparison fit the registration, or should we omit the topic?
-
-**Our default.** Retain Russia–Ukraine as a replication if it qualifies alongside the primary topic. If it fails the blinded rule, omit it from substantive comparisons under the current design.
-
-**If the ruling differs.** Document any approved narrower contrast and cohort before unblinding, reassess feasibility for that scope and record an unresolved measurement problem if minority support remains inadequate. [Gate criteria](../analysis_plan.md)

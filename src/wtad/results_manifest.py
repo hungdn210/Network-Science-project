@@ -8,7 +8,7 @@ import re
 import subprocess
 
 from .config import PROJECT_ROOT, load_paths
-from .pass1_state import file_sha256, git_state, read_json, utc_now, write_json
+from .pass1_state import file_sha256, git_state, read_json, run_lock, utc_now, write_json
 
 MANIFEST = Path("results/MANIFEST.json")
 PASS2_RESULTS = (
@@ -122,6 +122,29 @@ def _legacy_record(path, source, payload, derived, snapshot):
 
 
 def write_manifest(project=PROJECT_ROOT):
+    with run_lock((project / MANIFEST).parent):
+        entries = _write_manifest(project)
+    print(f"{MANIFEST.as_posix()}: {len(entries)} artifacts")
+    return entries
+
+
+def publish_result(project, filename, payload):
+    """Write a producer result and update its entry in the public inventory."""
+    destination = project / MANIFEST
+    path = destination.with_name(filename)
+    with run_lock(destination.parent):
+        write_json(path, payload)
+        if not destination.exists():
+            _write_manifest(project)
+            return
+        manifest = read_json(destination)
+        manifest["artifacts"][path.relative_to(project).as_posix()] = payload["generation"] | {
+            "provenance_sources": "producer", "sha256": file_sha256(path),
+        }
+        write_json(destination, manifest)
+
+
+def _write_manifest(project):
     files = artifacts(project)
     try:
         derived = load_paths(project).derived
@@ -149,7 +172,5 @@ def write_manifest(project=PROJECT_ROOT):
         digest = sha256(json_files[source]).hexdigest() if is_result else file_sha256(path)
         entries[name] = provenance | {"sha256": digest}
     destination = project / MANIFEST
-    destination.parent.mkdir(exist_ok=True)
     write_json(destination, {"schema_version": 1, "inventory": snapshot, "artifacts": entries})
-    print(f"{MANIFEST.as_posix()}: {len(entries)} artifacts")
     return entries

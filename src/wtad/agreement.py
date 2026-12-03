@@ -122,12 +122,12 @@ def wilson_agreement(matrix, *, squared_weights=None):
     return raw, specific
 
 
-def agreement_report(counts, labels, bootstrap, *, matrix=None, squared_weights=None):
+def agreement_report(counts, labels, bootstrap, *, matrix=None, squared_weights=None, coder_roles):
     """Check unweighted coder marginals before computing any kappa estimate or draws."""
     matrix = counts if matrix is None else matrix
     marginals = (counts.sum(axis=1), counts.sum(axis=0))
     prevalence = {coder: {label: measure(count, counts.sum()) for label, count in zip(labels, margin, strict=True)}
-                  for coder, margin in zip(("first", "second"), marginals, strict=True)}
+                  for coder, margin in zip(coder_roles, marginals, strict=True)}
     triggers = {coder: {label: row for label, row in values.items() if row["numerator"] < MINIMUM_CATEGORY_COUNT}
                 for coder, values in prevalence.items()}
     sparse = any(triggers.values())

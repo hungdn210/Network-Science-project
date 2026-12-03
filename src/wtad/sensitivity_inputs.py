@@ -9,6 +9,7 @@ import duckdb
 from pyarrow.parquet import ParquetFile
 
 from .analysis_inputs import parquet_rows
+from .coding_roster import check_assignment, key_path, load_roster
 from .config import load_pass1, load_paths
 from .pass1_state import file_sha256, read_json
 from .pass2 import Settings as PopulationSettings, manifest_files
@@ -36,17 +37,22 @@ class SensitivityInputs:
     input_hashes: dict = field(default_factory=dict)
 
 
-def _held_out(coding, source, hashes):
+def _held_out(coding, source, hashes, project):
     _, keys = directories(coding, "heldout", source.topic)
     snapshot = keys / "pre_adjudication.csv"
     if not snapshot.is_file():
         return None
+    names = load_roster(project)["heldout"]
+    check_assignment(read_json(keys / "sample.json"), names)
+    receipt = keys / "evaluation_receipt.json"
+    if receipt.is_file():
+        check_assignment(read_json(receipt), names)
     first = sample_keys(coding, "heldout", source.topic, CODERS[0], source.provenance["pass2_manifest_sha256"])
     pairs = _read_snapshot(snapshot, first)
     hashes["held_out_snapshot_sha256"] = file_sha256(snapshot)
-    hashes["held_out_harry_key_sha256"] = file_sha256(keys / f"{CODERS[0]}_key.csv")
-    return {int(row["user"]): (row["side"], harry, teammate)
-            for row, (harry, teammate) in zip(first, pairs, strict=True)}
+    hashes["held_out_coder_A_key_sha256"] = file_sha256(key_path(keys, CODERS[0]))
+    return {int(row["user"]): (row["side"], first_label, second_label)
+            for row, (first_label, second_label) in zip(first, pairs, strict=True)}
 
 
 def _archive_inputs(inputs, source, paths, coding, project):
@@ -124,7 +130,7 @@ def load_sensitivity_inputs(source, rows, project, coverage_exclusions):
     coding = coding_paths(paths, project)
     inputs = SensitivityInputs(rows, {row["user"]: len(row["evidence_post_ids"])
                                      for row in parquet_rows(source.users, ("user", "evidence_post_ids"))})
-    inputs.held_out = _held_out(coding, source, inputs.input_hashes)
+    inputs.held_out = _held_out(coding, source, inputs.input_hashes, project)
     if coverage_exclusions is None:
         default = coding.derived / "diagnostics" / "release_omission_accounts.txt"
         coverage_exclusions = default if default.is_file() else None

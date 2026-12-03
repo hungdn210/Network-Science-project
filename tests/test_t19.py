@@ -1,5 +1,6 @@
 import copy
 from functools import partial
+import gzip
 from hashlib import md5
 import shutil
 
@@ -13,11 +14,13 @@ from wtad import cli, core, dry_run, null_reporting
 from tests.fixture.generate import _post, _reply, _repost
 from tests.test_pass1 import prepare
 from wtad.analysis_inputs import require_analysis_inputs
-from wtad.config import PROJECT_ROOT, load_pass1
+from wtad.config import DataPaths, PROJECT_ROOT, load_pass1
+from wtad.follow_index import build_index
 from wtad.pass1 import run_pass1
 from wtad.pass1_state import file_sha256, read_json, write_json
 from wtad.pass2 import Settings, manifest_files
 from wtad.pass2_tables import export_interfaces, joined_actions, post_index, raw_views, text_populations
+from wtad.proximity import run_proximity
 from wtad.release_gap import _write_omission_accounts
 from wtad.rq1 import LAYERS, prepare_inputs
 from wtad.rq1_synthetic import estimate_rq1
@@ -218,22 +221,38 @@ def test_dry_run_writer_rejects_forbidden_nested_key(retained, monkeypatch, forb
 
 
 def test_core_cli_writes_one_versioned_sensitivity_json(retained, monkeypatch, planted):
+    from wtad import proximity
+
     inputs, stance = planted
+    paths = DataPaths(retained)
+    project = retained / "project"
+    project.mkdir()
+    shutil.copytree(retained / "config", project / "config")
+    paths.raw.mkdir()
+    monkeypatch.setattr(proximity, "MIN_BIN_PAIRS", 4)
+    with gzip.open(paths.raw / "followers.csv.gz", "wt") as stream:
+        for user in inputs.evidence:
+            stream.write(f"{user},{100 + user % 3}\n{user},{120 + user % 5}\n")
+    build_index(paths, project)
+    run_proximity(paths, TOPIC, project)
     pq.write_table(pa.Table.from_pylist([
         row | {"evidence_ids": list(range(inputs.evidence[row["user"]]))} for row in stance]),
         retained / "approved.parquet")
-    (retained / "analysis_plan.md").write_text(f"FROZEN 2026-12-06\nG2 PRIMARY {TOPIC} 2026-12-08\n", encoding="utf-8")
-    monkeypatch.setattr(core, "run_core", partial(core.run_core, project=retained))
+    (project / "analysis_plan.md").write_text(f"FROZEN 2026-12-07\nG2 PRIMARY {TOPIC} 2026-12-08\n", encoding="utf-8")
+    monkeypatch.setattr(core, "run_core", partial(core.run_core, project=project))
     assert cli.main(["core", "--topic", TOPIC, "--stance", str(retained / "approved.parquet")]) == 0
-    artifact, = (retained / "results").glob("sensitivity_*.json")
+    artifact, = (project / "results").glob("sensitivity_*.json")
     result = read_json(artifact)
     assert set(result) == {"schema_version", "topic", "generation", "variants"}
     assert result["schema_version"] == 1 and result["topic"] == TOPIC
     assert result["variants"]["label_error"]["status"] == "unavailable"
     assert result["variants"]["dictionary"]["broad"]["reason"]
     assert _effect(result["variants"]["unit"]["pairs"]) > 0
-    rq1 = read_json(retained / "results/rq1.json")
+    rq1 = read_json(project / "results/rq1.json")
     assert result["variants"]["unit"]["matching_nulls"]["estimates"] == rq1["null_references"]
+    decomposition = read_json(project / "results" / f"rq2_decomposition_{TOPIC}.json")
+    primary = decomposition["variants"][proximity.PRIMARY]["pooled_directed_pairs"]
+    assert primary["delta"] == pytest.approx(primary["composition"] + primary["within_stratum_rate"])
 
 
 def test_owner_archive_rebuilds_broad_evidence_and_authored_language(tmp_path, monkeypatch):

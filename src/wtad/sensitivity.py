@@ -187,8 +187,8 @@ def _held_out_variants(inputs, stance, baseline, event, posts, edges, labels, se
     if any(labels.get(user, "insufficient") != assigned for user, (assigned, _, _) in inputs.held_out.items()
            if assigned in SIDES or user in labels):
         raise ValueError("Held-out predictions do not match the production labels")
-    human = {user: harry for user, (_, harry, teammate) in inputs.held_out.items()
-             if harry == teammate and harry in SIDES and user in labels}
+    human = {user: first for user, (_, first, second) in inputs.held_out.items()
+             if first == second and first in SIDES and user in labels}
     if human:
         paired = [row for row in stance if row["user"] in human]
         coded = [row | {"side": human[row["user"]]} for row in paired]
@@ -207,7 +207,7 @@ def _held_out_variants(inputs, stance, baseline, event, posts, edges, labels, se
     counts = {side: (sum(a == side and h in SIDES and h != a for a, h, _ in inputs.held_out.values()),
                      sum(a == side and h == a for a, h, _ in inputs.held_out.values())) for side in SIDES}
     if not all(sum(row) for row in counts.values()):
-        return human_result, _variant(reason="Each assigned side needs a held-out case with a binary Harry reference.")
+        return human_result, _variant(reason="Each assigned side needs a held-out case with a binary coder_A reference.")
     errors = label_error_sensitivity(edges, labels, counts, draws, rng)
     errors["fixed_pair_denominators"] = {layer: baseline["layers"][layer]["denominator"] for layer in LAYERS}
     errors["fixed_event_denominators"] = {layer: len(edges[layer]) for layer in LAYERS}

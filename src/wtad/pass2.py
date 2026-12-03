@@ -11,6 +11,7 @@ import tomllib
 
 import duckdb
 
+from .coding_roster import load_roster, private_path, return_path, supersede
 from .config import PROJECT_ROOT, load_pass1, load_project
 from .pass1 import MEMBERS_PER_CHUNK, load_pass1_manifest
 from .pass1_state import file_sha256, peak_rss_bytes, run_lock, run_provenance, write_json
@@ -19,9 +20,10 @@ from .pass2_sheets import (check_topicality_templates, coding_secret, export_cod
 from .pass2_tables import LAYERS, cleanup_summary, dictionary_summary, evaluate, export_interfaces, join_summary, joined_actions
 from .pass2_tables import post_index, raw_views, text_populations
 from .pass2_text import TOPICS, Dictionaries
+from .private_paths import coding_paths
 
 INPUT_TABLES = ("posts", "actions", "row_fingerprints", "authored_text", "other_text")
-CONFIG_FILES = ("config/pass2.toml", "config/dictionaries_v0.toml", "config/project.toml")
+CONFIG_FILES = ("config/pass2.toml", "config/dictionaries_v0.toml", "config/project.toml", "config/coders.toml")
 CODE_FILES = ("src/wtad/pass2.py", "src/wtad/pass2_tables.py", "src/wtad/pass2_sheets.py", "src/wtad/pass2_text.py")
 
 
@@ -191,6 +193,10 @@ def run_pass2(paths, limit_members=None, *, trial_suffix="", members_per_chunk=M
     else:
         sheets = paths.derived / "coding_sheets"
         keys = paths.derived / "coding_keys"
+    private_path(sheets, project)
+    private_path(keys, project)
+    names = load_roster(project)["topicality"]
+    person, = names.values()
     window = load_pass1(project)
     settings = Settings.load(project, window)
     late_date = window.window_end - timedelta(days=settings.late_days - 1)
@@ -209,6 +215,9 @@ def run_pass2(paths, limit_members=None, *, trial_suffix="", members_per_chunk=M
 
     with run_lock(destination), TemporaryDirectory(prefix="wtad-pass2-", dir=spill_root) as scratch_dir:
         check_topicality_templates(sheets)
+        if scope == "full" and any(return_path(coding_paths(paths, project), person, "topicality", topic,
+                                               required=False, warn=False) for topic in TOPICS):
+            raise ValueError("Archive the existing topicality return and its matching key before regenerating Pass 2")
         scratch = Path(scratch_dir)
         staged_sheets, staged_keys = scratch / "sheets", scratch / "keys"
         staged_sheets.mkdir()
@@ -220,7 +229,7 @@ def run_pass2(paths, limit_members=None, *, trial_suffix="", members_per_chunk=M
                                                                 settings, window, late_start, phase)
             interfaces = [path for topic in TOPICS for path in export_interfaces(db, scratch, topic)]
             secret = coding_secret(keys / "display_id_hmac.key", staged_keys / "display_id_hmac.key")
-            samples = phase("coding_sample", export_coding, db, staged_sheets, staged_keys, settings, secret)
+            samples = phase("coding_sample", export_coding, db, staged_sheets, staged_keys, settings, secret, names)
             trace_rows = trace_sample(db, settings)
             reposts, examples = phase("repost_hash_check", repost_diagnostics, db, settings)
             write_csv(staged_sheets / "repost_text_mismatches.csv",
@@ -244,6 +253,9 @@ def run_pass2(paths, limit_members=None, *, trial_suffix="", members_per_chunk=M
         manifest_path.unlink(missing_ok=True)
         sheets.mkdir(parents=True, exist_ok=True)
         keys.mkdir(parents=True, exist_ok=True)
+        # Preserve a formerly issued topicality template if its filename has changed.
+        supersede(sheets, [path for pattern in ("topicality_*.csv", "*__topicality__*.csv")
+                           for path in sheets.glob(pattern) if not (staged_sheets / path.name).exists()])
         for path in interfaces:
             path.replace(destination / path.name)
         for staged, final in ((staged_keys, keys), (staged_sheets, sheets)):

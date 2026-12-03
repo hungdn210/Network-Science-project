@@ -16,6 +16,8 @@ import tomllib
 
 import duckdb
 
+from .coding_roster import (LEGACY, assignments, check_assignment, has_labels, key_path, legacy_names, private_path,
+                            return_path, sheet_name, supersede)
 from .config import PROJECT_ROOT
 from .pass1_state import file_sha256, read_json, write_json
 from .pass2_sheets import spreadsheet_text, write_csv
@@ -233,7 +235,34 @@ def directories(paths, stage, topic):
     return sheets, keys
 
 
-def publish_sample(paths, topic, stage, source_digest, rows, summary, coders, seed):
+def existing_templates(sheets, stage, topic):
+    return [*sheets.glob(f"*__{stage}__{topic}__fill_column_label.csv"),
+            *(path for name in LEGACY.values() if (path := sheets / f"{name}.csv").is_file())]
+
+
+def ready_sample(paths, stage, topic, names, source_digest):
+    sheets, keys = directories(paths, stage, topic)
+    manifest = keys / "sample.json"
+    sample = read_json(manifest) if manifest.is_file() else {}
+    return (sample.get("coder_names") == names and sample.get("pass2_manifest_sha256") == source_digest
+            and all((sheets / sheet_name(person, stage, topic)).is_file()
+                    and (keys / f"{role}_key.csv").is_file() for role, person in names.items()))
+
+
+def check_reissue(paths, stage, topic, names):
+    sheets, keys = directories(paths, stage, topic)
+    manifest = keys / "sample.json"
+    old_names = read_json(manifest).get("coder_names", {}) if manifest.is_file() else {}
+    # Protect returns under the former assignment as well as the current one.
+    returned = any(return_path(paths, person, stage, topic, legacy_names(role), sheets,
+                               required=False, warn=False)
+                   for registry in (old_names, names) for role, person in registry.items())
+    if (returned or any(sheets.glob("*.completed.csv")) or (keys / "pre_adjudication.csv").exists()
+            or any(has_labels(path, ("label",)) for path in existing_templates(sheets, stage, topic))):
+        raise ValueError(f"Preserve the original returns and keys before reissuing {stage} {topic}")
+
+
+def publish_sample(paths, topic, stage, source_digest, rows, summary, names, seed):
     sheets, keys = directories(paths, stage, topic)
     if not rows and not (stage == "dev" and "reliability_sample_sha256" in summary):
         raise ValueError(f"No eligible rows for {stage} {topic}")
@@ -244,7 +273,7 @@ def publish_sample(paths, topic, stage, source_digest, rows, summary, coders, se
         key_fields = ("display_id", "user", "evidence_ids", "stratum", "inclusion_probability")
         if stage == "heldout":
             key_fields += ("probability_a", "side")
-        for coder in coders:
+        for coder, person in names.items():
             order = list(range(len(rows)))
             Random(seed_for(seed, topic, stage, coder)).shuffle(order)
             sheet_rows, key_rows = [], []
@@ -254,13 +283,17 @@ def publish_sample(paths, topic, stage, source_digest, rows, summary, coders, se
                 sheet_rows.append({"display_id": display_id, "text": spreadsheet_text(row["text"]), "label": ""})
                 key_rows.append({"display_id": display_id, **{field: row[field] for field in key_fields[1:]}}
                                 | {"evidence_ids": json.dumps(row["evidence_ids"])})
-            write_csv(scratch / f"{coder}.csv", SHEET_FIELDS, sheet_rows)
+            write_csv(scratch / sheet_name(person, stage, topic), SHEET_FIELDS, sheet_rows)
             write_csv(scratch / f"{coder}_key.csv", key_fields, key_rows)
-        for coder in coders:
-            (scratch / f"{coder}.csv").replace(sheets / f"{coder}.csv")
+        write_json(scratch / "sample.json", {"stage": stage, "topic": topic, "pass2_manifest_sha256": source_digest,
+                                            "rows": len(rows), "coder_names": names, **summary})
+        supersede(sheets, existing_templates(sheets, stage, topic), batch=scratch.name)
+        supersede(keys, [*keys.glob("*_key.csv"), *keys.glob("sample.json")], batch=scratch.name)
+        for coder, person in names.items():
+            name = sheet_name(person, stage, topic)
+            (scratch / name).replace(private_path(sheets / name))
             (scratch / f"{coder}_key.csv").replace(keys / f"{coder}_key.csv")
-        write_json(keys / "sample.json", {"stage": stage, "topic": topic, "pass2_manifest_sha256": source_digest,
-                                         "rows": len(rows), **summary})
+        (scratch / "sample.json").replace(keys / "sample.json")
 
 
 def sample_keys(paths, stage, topic, coder, source_digest=None):
@@ -268,16 +301,18 @@ def sample_keys(paths, stage, topic, coder, source_digest=None):
     manifest = read_json(keys / "sample.json")
     if source_digest is not None and manifest["pass2_manifest_sha256"] != source_digest:
         raise ValueError("Stance sheet keys belong to a different pass-2 run")
-    with (keys / f"{coder}_key.csv").open(encoding="utf-8-sig", newline="") as stream:
+    with key_path(keys, coder).open(encoding="utf-8-sig", newline="") as stream:
         rows = list(csv.DictReader(stream))
     if len(rows) != manifest["rows"] or len({row["display_id"] for row in rows}) != len(rows):
         raise ValueError("Stance key row count or display IDs differ from the sample manifest")
     return rows
 
 
-def completed_labels(paths, stage, topic, coder, keys):
-    sheets, _ = directories(paths, stage, topic)
-    path = sheets / f"{coder}.completed.csv"
+def completed_labels(paths, stage, topic, coder, keys, roster):
+    sheets, directory = directories(paths, stage, topic)
+    names = assignments(stage, roster)
+    check_assignment(read_json(directory / "sample.json"), names)
+    path = return_path(paths, names[coder], stage, topic, legacy_names(coder), sheets)
     with path.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
         if tuple(reader.fieldnames or ()) != SHEET_FIELDS:

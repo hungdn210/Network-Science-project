@@ -4,12 +4,6 @@ Network Science HS26 final project at the University of Zurich. The study asks h
 
 Start with the [clean-machine rebuild guide](docs/REBUILD.md) for a fixture-only run or the full submission workflow on Windows or macOS.
 
-## Team check-in on Monday 7 December
-
-Read the [one-page handout](checkpoints/CP1_Handout_2026-12-07.pdf) and the [three-person walkthrough](checkpoints/cp1_talk.md). Review the [questions for the TA](checkpoints/cp1_decisions_to_ask.md) and use the [notes template](checkpoints/cp1_notes_template.md) to record the meeting. The team agreed on Monday with Shengliang Zhu by email. Confirm the time and meeting point with Harry.
-
-One teammate independently codes 40 pilot posts across the two candidate topics. If both topics stay in scope, that teammate also codes 120 development accounts, 60 per topic, by Monday evening. The first batch uses the [stance codebook](docs/codebook_v0.md). Receive and return your coding files through the team's private channel. The [work plan](FINAL_PROJECT_PLAN.md) and [coding checklist](checkpoints/HARRY_TODO_1-8_DEC.md) describe later validation and the conversation sample.
-
 ## Data access
 
 Obtain Failla and Rossetti's [Bluesky Social Dataset v3](https://doi.org/10.5281/zenodo.14669616) separately. Put the eight files in `Failla_Rossetti_v3/` under your external data root. Keep that directory read-only and use `derived/` alongside it for outputs. Only aggregate results belong in `results/`. Tests generate synthetic input in temporary directories. See [the data contract](docs/data_contract.md) for field meanings and limits.
@@ -41,6 +35,8 @@ Before the blinded decision, Harry's account can run `python -m wtad dry-run --t
 
 After Harry records the dated blinded decision, use `python -m wtad rq1 --real` for the RQ1 estimates and production null references and `python -m wtad rq3 --real` for the bridge test. Run `python -m wtad rq2-sheets --topic <topic> --teammate <all-or-half>` to publish private templates and `python -m wtad rq2-eval --topic <topic>` to archive completed independent returns. `python -m wtad all --teammate <all-or-half>` resumes with the same approved RQ2 allocation, produces the core results and sensitivities, and refreshes the figures and result manifest. `python -m wtad figures` uses existing real results for the primary topic.
 
+In Harry's account, run `python -m wtad follow-index` once and `python -m wtad proximity --topic <topic>` for each candidate before G2. The commands write the follow index and size-matched pair scores under the private data root and print aggregate feasibility. After the freeze, `g2-decision` applies the branch rule to both completed verdicts. Once the decision is recorded, `core` writes both RQ2 decompositions in stance-primary or the same-post overlaps and held-out bridges in follow-only. [Owner commands and expected runtimes](docs/task_reports/T23.md#real-data-commands-for-claude)
+
 Run `python -m wtad results-manifest` after rebuilding report artifacts, then `python -m wtad check-report report/<file>.md` (or `.tex`). Write a displayed number followed immediately by its citation, such as `16.05{{res:rq1.pooled_pair_lpm.contrasts.reply_minus_repost.effect_pp|2}}` or `16.05\res{rq1.pooled_pair_lpm.contrasts.reply_minus_repost.effect_pp|2}`. The first path segment names the JSON file stem, and subsequent segments select object keys or zero-based array entries. Percent-encode literal dots in keys as `%2E`. Set decimal places per citation with `|2`, or set a document default using a line with `<!-- res-round: 2 -->` in Markdown or `% res-round: 2` in TeX. Values are rounded to nearest with ties away from zero and are compared in the units stored in JSON. The checker fails on mismatches, untagged matching numbers and manifest discrepancies. For older artifacts, the manifest identifies the inventory snapshot and file modification time when original generation metadata is unavailable.
 
 `data` verifies all eight files against the pinned sizes and MD5 values. It also compares the output with `manifest.json` in the release directory if present. Use the following command to compare against a prior manifest, check Zenodo metadata, and write a fresh manifest. Replace `<prior-manifest>` with the path to your prior manifest, or omit `--reference-manifest` if you have none.
@@ -50,8 +46,6 @@ uv run python scripts/download.py D:/Network_Science_Data/Failla_Rossetti_v3 --v
 ```
 
 A default downloader invocation requires `curl` and a writable destination for the release, resumable segments, and assembly. Use `--verify-only` for a release already held read-only.
-
-The optional API timing collector is `scripts/collect_repost_timing_sample.py`. It reuses the seeded account draw from the first probe and stores request outcomes and repost timestamps under keyed pseudonyms. After the optional collection protocol is confirmed, run it with a new absolute directory under the external data root. The [rebuild guide](docs/REBUILD.md) documents the timing audit and the private sample files needed to reproduce it.
 
 ## Hardware and runtime
 

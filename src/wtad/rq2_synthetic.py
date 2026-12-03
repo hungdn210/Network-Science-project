@@ -6,7 +6,6 @@ from pathlib import Path
 from random import Random
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
-from unittest.mock import patch
 
 import duckdb
 import numpy as np
@@ -14,7 +13,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from . import rq2
-from .cli import main
+from .coding_roster import inbox, load_roster, sheet_name
 from .config import DataPaths
 from .figure_output import save_figure
 from .pass1_state import read_json, write_json
@@ -133,13 +132,15 @@ def fixture(paths):
 def complete_sheets(paths, truth):
     sheets, keys = rq2.directories(paths, TOPIC)
     manifest = read_json(keys / "sample.json")
-    size = manifest["coders"]["teammate"]["rows"]
+    size = manifest["coders"][rq2.CODERS[1]]["rows"]
     changes = {variable: set(Random(1640 + index).sample(range(size), size // rate))
                for index, (variable, rate) in enumerate(zip(rq2.VARIABLES, (5, 8, 10), strict=True))}
     confusion = {variable: Counter() for variable in rq2.VARIABLES}
     for coder in rq2.CODERS:
+        person = manifest["coder_names"][coder]
+        name = sheet_name(person, "rq2", TOPIC)
         key = rq2._keys(keys, coder, manifest)
-        rows = rq2._read_csv(sheets / f"{coder}.csv", rq2.SHEET_FIELDS)
+        rows = rq2._read_csv(sheets / name, rq2.SHEET_FIELDS)
         by_display = {item["display_id"]: truth[rq2._event(item)] for item in key}
         for index, row in enumerate(rows):
             if "@" in row["actor_text"] or "@" in row["target_text"]:
@@ -149,12 +150,14 @@ def complete_sheets(paths, truth):
                 raise RuntimeError("Synthetic target context recovery differs from the planted status")
             for variable, categories in rq2.VARIABLES.items():
                 first = second = labels[variable]
-                if coder == "teammate":
+                if coder == rq2.CODERS[1]:
                     if index in changes[variable]:
                         second = categories[(categories.index(first) + 1) % len(categories)]
                     confusion[variable][first, second] += 1
                 row[variable] = second
-        write_csv(sheets / f"{coder}.completed.csv", rq2.SHEET_FIELDS, rows)
+        folder = inbox(paths, person)
+        folder.mkdir(parents=True, exist_ok=True)
+        write_csv(folder / name, rq2.SHEET_FIELDS, rows)
     expected = {}
     for variable, counts in confusion.items():
         categories = rq2.VARIABLES[variable]
@@ -269,22 +272,14 @@ def _figure(path, output, *, real=False):
 
 def run_synthetic(project):
     results = {}
+    roster = load_roster(project)
     for mode in ("all", "half"):
         with TemporaryDirectory(prefix="wtad-rq2-synthetic-") as scratch:
-            root = Path(scratch)
-            paths = DataPaths(root)
-            synthetic_project = root / "invented-project"
-            synthetic_project.mkdir()
-            (synthetic_project / "analysis_plan.md").write_text(
-                f"# Invented plan\n\nFROZEN 2026-12-06\nG2 PRIMARY {TOPIC} 2026-12-08\n", encoding="utf-8")
+            paths = DataPaths(Path(scratch))
             truth, exclusions = fixture(paths)
-            with (patch.object(rq2, "PROJECT_ROOT", synthetic_project),
-                  patch.dict("os.environ", WTAD_DATA_ROOT=str(root), WTAD_CODING_ROOT=str(root))):
-                topic_args = [] if mode == "all" else ["--topic", TOPIC]
-                main(["rq2-sheets", *topic_args, "--teammate", mode])
-                planted = complete_sheets(paths, truth)
-                main(["rq2-eval", *topic_args])
-                report = read_json(rq2.directories(paths, TOPIC)[1] / "evaluation.json")
+            rq2.generate_sheets(paths, TOPIC, rq2.stance_path(paths, TOPIC), mode, "invented plan", roster=roster)
+            planted = complete_sheets(paths, truth)
+            report = rq2.evaluate(paths, TOPIC, roster=roster)
             rates = _population_rates(truth)
             checks = _validate(report, planted, rates)
             results[mode] = {"evaluation": report, "planted_agreement": planted}

@@ -4,6 +4,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 
+from wtad.coding_roster import load_roster
 from wtad.config import PROJECT_ROOT, DataPaths
 from wtad.g2_feasibility import prediction_binding
 from wtad.pass1_state import file_sha256, read_json, write_json
@@ -44,6 +45,7 @@ def test_verification_uses_the_common_cohort_and_separate_supplementary_returns(
     manifest["private_output_bytes"]["interfaces"][edges.name] = edges.stat().st_size
     write_json(manifest_path, manifest)
     digest = file_sha256(manifest_path)
+    roster = load_roster(project)
     model = paths.derived / "stance_keys/model" / TOPIC
     model.mkdir(parents=True)
     predictions = model / f"stance_{TOPIC}_{METHOD}.parquet"
@@ -59,14 +61,14 @@ def test_verification_uses_the_common_cohort_and_separate_supplementary_returns(
         keys.mkdir(parents=True)
         publish_sample(paths, topic, "pilot", digest,
                        [{"user": 7, "evidence_ids": [700], "text": "Invented", "stratum": "other",
-                         "inclusion_probability": 1.0}], {}, CODERS, 42)
+                         "inclusion_probability": 1.0}], {}, roster["pilot"], 42)
     _, heldout = directories(paths, "heldout", TOPIC)
     heldout.mkdir(parents=True)
     publish_sample(paths, TOPIC, "heldout", digest, [
         {"user": user, "side": "B", "probability_a": 0.1, "evidence_ids": [user * 100], "text": "Invented",
          "stratum": "outside:B:activity_1", "inclusion_probability": 0.5}
         for user in (5, 8)
-    ], {}, CODERS, 42)
+    ], {}, roster["heldout"], 42)
     from wtad.stance_sheets import Settings
     from wtad.stance_workflow import evaluate_sheets
 

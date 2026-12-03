@@ -6,7 +6,11 @@ import re
 
 TOPIC = r"(?:israel_palestine|russia_ukraine)"
 STAGE = r"(?:pilot|dev|dev_reliability|heldout|verify_[0-9]{4})"
-CODER = r"(?:harry|teammate)"
+CODER = r"(?:harry|teammate|coder_A|coder_B)"
+PERSON = r"[A-Za-z][A-Za-z0-9-]{0,39}"
+RQ2_SHEET = rf"{PERSON}__rq2__{TOPIC}__fill_column_position_hostility_context_sufficient"
+INBOX_SHEET = (rf"{PERSON}__(?:{STAGE}__{TOPIC}__fill_column_label"
+               rf"|topicality__{TOPIC}__fill_column_topical_yes_no)(?:\.completed)?\.csv")
 RELATIVE_FILES = re.compile(
     rf"derived-tables/(?:pass2/(?:pass2_manifest\.json|(?:interactions|users)_{TOPIC}\.parquet)"
     rf"|manifests/failla_v3_t2_verified\.json"
@@ -14,7 +18,8 @@ RELATIVE_FILES = re.compile(
     rf"|annotations/(?:stance_keys/{STAGE}/{TOPIC}/(?:sample\.json|(?:{CODER}_key|pre_adjudication)\.csv)"
     rf"|stance_sheets/{STAGE}/{TOPIC}/{CODER}\.completed\.csv"
     rf"|rq2_keys/{TOPIC}/(?:sample\.json|pre_adjudication\.json|{CODER}_key\.csv)"
-    rf"|rq2_sheets/{TOPIC}/{CODER}\.csv"
+    rf"|rq2_sheets/{TOPIC}/(?:{CODER}|{RQ2_SHEET})\.csv"
+    rf"|inbox/{PERSON}/{INBOX_SHEET}"
     rf"|coding_returns/(?:pass2_manifest\.json|topicality_{TOPIC}(?:_key|\.completed)\.csv))"
 )
 DIGEST = r"[0-9a-f]{64}"
@@ -30,7 +35,7 @@ VALUES = {
     "display_id": DISPLAY, "user": INTEGER, "actor": INTEGER, "target_author": INTEGER,
     "post_id": INTEGER, "source_post_id": INTEGER, "target_post_id": INTEGER,
     "stratum": STRATUM, "inclusion_probability": DECIMAL, "probability_a": DECIMAL,
-    "side": SIDE, "label": SIDE, "harry": SIDE, "teammate": SIDE,
+    "side": SIDE, "label": SIDE, "harry": SIDE, "teammate": SIDE, "coder_A": SIDE, "coder_B": SIDE,
     "evidence_ids": rf"\[(?:(?:{INTEGER})(?:, (?:{INTEGER}))*)?\]",
     "draw": r"enrichment|random", "topical_yes_no": YES_NO,
     "layer": r"reply|quote", "cell": r"(?:reply|quote):(?:A→B|B→A|within)",
@@ -44,10 +49,10 @@ STANCE_KEY = "display_id user evidence_ids stratum inclusion_probability"
 def _native_csv(path, name):
     if "/stance_keys/" in name:
         if path.name == "pre_adjudication.csv":
-            fields = "display_id harry teammate"
+            fields = "display_id coder_A coder_B"
         else:
             fields = STANCE_KEY + (" probability_a side" if "/heldout/" in name else "")
-    elif "/stance_sheets/" in name:
+    elif "/stance_sheets/" in name or ("/inbox/" in name and "__fill_column_label" in path.name):
         fields = "display_id text label"
     elif "/rq2_keys/" in name:
         fields = ("display_id cell inclusion_probability layer source_post_id target_post_id actor target_author "
@@ -62,7 +67,10 @@ def _native_csv(path, name):
     blank_sheet = "/rq2_sheets/" in name
     with path.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.reader(stream, strict=True)
-        if next(reader, []) != header:
+        actual = next(reader, [])
+        if path.name == "pre_adjudication.csv" and actual == ["display_id", "harry", "teammate"]:
+            header = actual
+        if actual != header:
             raise ValueError(f"Unexpected private CSV schema: {name}")
         for line, row in enumerate(reader, 2):
             if len(row) != len(header) or any(
@@ -114,10 +122,16 @@ def _native_parquet(path, name):
 
 
 def _rq2_snapshot(data, name):
-    if (not isinstance(data, dict) or set(data) != {"sample_sha256", "labels"}
+    if (not isinstance(data, dict) or set(data) - {"coder_names"} != {"sample_sha256", "labels"}
             or not re.fullmatch(DIGEST, str(data["sample_sha256"]))
-            or not isinstance(data["labels"], dict) or set(data["labels"]) != {"harry", "teammate"}):
+            or not isinstance(data["labels"], dict)
+            or set(data["labels"]) not in ({"harry", "teammate"}, {"coder_A", "coder_B"})):
         raise ValueError(f"Unexpected RQ2 snapshot schema: {name}")
+    if "coder_names" in data:
+        names = data["coder_names"]
+        if (not isinstance(names, dict) or names.keys() != {"coder_A", "coder_B"}
+                or any(not isinstance(person, str) or not re.fullmatch(PERSON, person) for person in names.values())):
+            raise ValueError(f"Unexpected RQ2 coder names: {name}")
     fields = {"position", "hostility", "context_sufficient", "notes"}
     for entries in data["labels"].values():
         if not isinstance(entries, dict) or any(

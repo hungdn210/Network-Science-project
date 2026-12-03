@@ -5,7 +5,10 @@ import csv
 from hashlib import sha256
 import hmac
 import json
+from random import Random
 import secrets
+
+from .coding_roster import has_labels, sheet_name
 from .pass2_tables import EARLY_STAGES, LAYERS
 from .pass2_text import TOPICS, mask, mismatch_kind
 
@@ -23,12 +26,9 @@ def write_csv(path, fields, rows):
 
 
 def check_topicality_templates(sheets):
-    for path in sheets.glob("topicality_*.csv"):
-        with path.open(encoding="utf-8-sig", newline="") as stream:
-            rows = csv.DictReader(stream)
-            if "topical_yes_no" not in (rows.fieldnames or ()) or any(
-                    (row.get("topical_yes_no") or "").strip() for row in rows):
-                raise ValueError(f"Archive the existing topicality return and its matching key before regenerating {path}")
+    for path in (*sheets.glob("topicality_*.csv"), *sheets.glob("*__topicality__*__fill_column_topical_yes_no.csv")):
+        if has_labels(path, ("topical_yes_no",)):
+            raise ValueError(f"Archive the existing topicality return and its matching key before regenerating {path}")
 
 
 def query_rows(db, sql, parameters=()):
@@ -88,10 +88,12 @@ def coding_sample(db, topic, settings):
                   "random_draws": random_n, "total_draws": len(rows), "requested_per_draw": limit}
 
 
-def export_coding(db, sheets, keys, settings, secret):
+def export_coding(db, sheets, keys, settings, secret, names):
     summary = {}
+    (role, person), = names.items()
     for topic in TOPICS:
         rows, summary[topic] = coding_sample(db, topic, settings)
+        Random(f"{settings.trace_seed}:{topic}:topicality:{role}").shuffle(rows)
         coding = []
         key = []
         for row in rows:
@@ -100,7 +102,7 @@ def export_coding(db, sheets, keys, settings, secret):
             coding.append(dict(display_id=display, text=spreadsheet_text(row["text"]), topical_yes_no=""))
             key.append({"display_id": display} | {name: row[name] for name in
                         ("post_id", "stratum", "draw", "inclusion_probability")})
-        write_csv(sheets / f"topicality_{topic}.csv", ("display_id", "text", "topical_yes_no"), coding)
+        write_csv(sheets / sheet_name(person, "topicality", topic), ("display_id", "text", "topical_yes_no"), coding)
         write_csv(keys / f"topicality_{topic}_key.csv",
                   ("display_id", "post_id", "stratum", "draw", "inclusion_probability"), key)
     return summary

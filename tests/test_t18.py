@@ -3,6 +3,7 @@ import csv
 import pytest
 
 from wtad.cli import main
+from wtad.coding_roster import CODERS, load_roster, sheet_name
 from wtad.config import DataPaths
 from wtad.g2_feasibility import feasible_topology, projected_width
 from wtad.pass1_state import file_sha256, write_json
@@ -27,15 +28,16 @@ def test_dev_uses_read_only_inputs_and_publishes_independent_blind_copies(tmp_pa
     assert main(["stance-sheets", "--stage", "dev"]) == 0
     assert not (source.derived / "stance_sheets").exists()
     for topic in TOPICS:
-        a, b = [sample_keys(output, "dev_reliability", topic, coder, digest) for coder in ("harry", "teammate")]
+        a, b = [sample_keys(output, "dev_reliability", topic, coder, digest) for coder in CODERS]
         assert len(a) == len(b) == 60
         assert {row["user"] for row in a} == {row["user"] for row in b}
         assert {row["display_id"] for row in a}.isdisjoint(row["display_id"] for row in b)
-        remainder = sample_keys(output, "dev", topic, "harry", digest)
+        remainder = sample_keys(output, "dev", topic, CODERS[0], digest)
         assert len(remainder) == 40
         assert {row["user"] for row in a}.isdisjoint(row["user"] for row in remainder)
         sheets, _ = directories(output, "dev_reliability", topic)
-        for filename in ("harry.csv", "teammate.csv"):
+        for person in load_roster()["dev_reliability"].values():
+            filename = sheet_name(person, "dev_reliability", topic)
             with (sheets / filename).open(encoding="utf-8-sig", newline="") as stream:
                 reader = csv.DictReader(stream)
                 assert tuple(reader.fieldnames) == SHEET_FIELDS

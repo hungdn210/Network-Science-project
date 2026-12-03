@@ -3,21 +3,41 @@
 from collections import Counter
 import csv
 
+from .coding_roster import CODERS, check_assignment, load_roster, private_path, return_path
 from .config import PROJECT_ROOT, load_paths
-from .pass1_state import read_json, write_json
+from .pass1_state import file_sha256, read_json, run_lock, write_json
 from .pass2_sheets import STRATA, inclusion_probability
 from .private_paths import coding_paths
 from .rq2_stats import count_interval
 
 
-def evaluate_topic(coding, topic):
-    derived = coding.derived
-    returns = derived / "coding_returns"
-    if returns.resolve().is_relative_to(PROJECT_ROOT):
-        raise ValueError("Topicality returns require private storage outside the repository")
-    sheet = returns / f"topicality_{topic}.completed.csv"
-    key = returns / f"topicality_{topic}_key.csv"
-    sample = read_json(returns / "pass2_manifest.json")["coding_sheets"][topic]
+def evaluate_topic(coding, topic, *, source=None, project=PROJECT_ROOT):
+    names = load_roster(project)["topicality"]
+    returns = private_path(coding.derived / "coding_returns", project)
+    legacy = f"topicality_{topic}"
+    with run_lock(returns):
+        sheet = return_path(coding, names[CODERS[0]], "topicality", topic,
+                            (f"{legacy}.completed.csv", f"{legacy}.csv"), returns, fields=("topical_yes_no",))
+        source = source or coding
+        key = returns / f"{legacy}_key.csv"
+        manifest = returns / "pass2_manifest.json"
+        if not key.is_file():
+            key = source.derived / "coding_keys" / key.name
+            manifest = source.derived / "pass2" / manifest.name
+        receipt = returns / f"{legacy}_receipt.json"
+        if receipt.is_file():
+            check_assignment(read_json(receipt), names)
+        report = _evaluate(sheet, private_path(key, project), private_path(manifest, project), topic)
+        path = returns / f"{legacy}_evaluation.json"
+        write_json(path, report)
+        write_json(receipt, {"stage": "topicality", "topic": topic, "coder_names": names,
+                             "labels_sha256": file_sha256(sheet), "sample_sha256": file_sha256(manifest)})
+    print(path)
+    return report
+
+
+def _evaluate(sheet, key, manifest, topic):
+    sample = read_json(manifest)["coding_sheets"][topic]
     with sheet.open(encoding="utf-8-sig", newline="") as stream:
         rows = list(csv.DictReader(stream))
     with key.open(encoding="utf-8-sig", newline="") as stream:
@@ -63,11 +83,9 @@ def evaluate_topic(coding, topic):
             "dictionary_hits_in_frame": frame_hits,
             "estimated_topical_posts_in_frame": total,
         }
-    path = returns / f"topicality_{topic}_evaluation.json"
-    write_json(path, {"topic": topic, "rows": len(rows), "dictionary": output})
-    print(path)
+    return {"topic": topic, "rows": len(rows), "coder_role": CODERS[0], "dictionary": output}
 
 
 def run_cli(topic):
     source = load_paths()
-    evaluate_topic(coding_paths(source), topic)
+    evaluate_topic(coding_paths(source), topic, source=source)

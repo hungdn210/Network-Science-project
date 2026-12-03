@@ -4,6 +4,7 @@ import pytest
 from wtad import rq2
 from wtad.agreement import MINIMUM_CATEGORY_COUNT, wilson
 from wtad.cli import main
+from wtad.coding_roster import CODERS, inbox, sheet_name
 from wtad.config import DataPaths
 from wtad.pass1_state import read_json
 from wtad.pass2_sheets import write_csv
@@ -62,7 +63,7 @@ def test_sparse_agreement_uses_both_coder_margins_and_paired_wilson():
     result = agreement(pairs, rq2.TOPICS[0])
     context = result["context_sufficient"]
     assert context["kappa_reporting"]["triggering_prevalence"] == {
-        "first": {}, "second": {"yes": {"estimate": (minimum - 1) / len(pairs),
+        CODERS[0]: {}, CODERS[1]: {"yes": {"estimate": (minimum - 1) / len(pairs),
                                        "numerator": minimum - 1, "denominator": len(pairs)}}}
     assert context["cohens_kappa"]["estimate"] is None
     assert context["cohens_kappa"]["bootstrap_draws"] == 0
@@ -93,6 +94,8 @@ def test_rq2_unequal_sampling_recovers_known_weighted_population_rate():
 @pytest.mark.slow
 @pytest.mark.parametrize(("mode", "paired_rows"), [("half", 77), ("all", 154)])
 def test_rq2_blinding_snapshot_and_planted_agreement(tmp_path, mode, paired_rows):
+    from wtad.coding_outboxes import build_outboxes
+    from wtad.config import PROJECT_ROOT
     from wtad.rq2_synthetic import TOPIC, complete_sheets, fixture
 
     paths = DataPaths(tmp_path)
@@ -100,6 +103,11 @@ def test_rq2_blinding_snapshot_and_planted_agreement(tmp_path, mode, paired_rows
     stance = rq2.stance_path(paths, TOPIC)
     manifest = rq2.generate_sheets(paths, TOPIC, stance, mode, "synthetic")
     sheets, keys = rq2.directories(paths, TOPIC)
+    build_outboxes(paths, paths)
+    for person in manifest["coder_names"].values():
+        folder = paths.derived / "outbox" / person.lower()
+        assert (folder / sheet_name(person, "rq2", TOPIC)).is_file()
+        assert (folder / "rq2_codebook_v0.md").read_bytes() == (PROJECT_ROOT / "docs/rq2_codebook_v0.md").read_bytes()
     harry, teammate = (rq2._keys(keys, coder, manifest) for coder in rq2.CODERS)
     assert len(harry) == 154 and len(teammate) == paired_rows
     teammate_events = [rq2._event(row) for row in teammate]
@@ -107,13 +115,22 @@ def test_rq2_blinding_snapshot_and_planted_agreement(tmp_path, mode, paired_rows
     assert teammate_set <= {rq2._event(row) for row in harry}
     assert {row["display_id"] for row in harry}.isdisjoint(row["display_id"] for row in teammate)
     assert teammate_events != [rq2._event(row) for row in harry if rq2._event(row) in teammate_set]
-    blank = rq2._read_csv(sheets / "harry.csv", rq2.SHEET_FIELDS)
+    person = manifest["coder_names"][CODERS[0]]
+    name = sheet_name(person, "rq2", TOPIC)
+    blank = rq2._read_csv(sheets / name, rq2.SHEET_FIELDS)
     assert all(not row["position"] and "cell" not in row and "actor" not in row for row in blank)
     with pytest.raises(FileNotFoundError):
         rq2.evaluate(paths, TOPIC)
     assert not (keys / "pre_adjudication.json").exists()
     planted_agreement = complete_sheets(paths, truth)
-    first = rq2.evaluate(paths, TOPIC)
+    if mode == "half":
+        second_person = manifest["coder_names"][CODERS[1]]
+        folder = inbox(paths, second_person)
+        (folder / sheet_name(second_person, "rq2", TOPIC)).rename(folder / "teammate.csv")
+        with pytest.warns(UserWarning, match=r"Legacy return teammate\.csv.*coder_B"):
+            first = rq2.evaluate(paths, TOPIC)
+    else:
+        first = rq2.evaluate(paths, TOPIC)
     assert first["paired_rows"] == paired_rows
     for variable, planted in planted_agreement.items():
         recovered = first["agreement"][variable]
@@ -135,10 +152,13 @@ def test_rq2_blinding_snapshot_and_planted_agreement(tmp_path, mode, paired_rows
                 assert recovered["specific_agreement"][label]["estimate"] == expected
     assert first["agreement"]["position"]["raw_agreement"]["agreed"] == paired_rows - paired_rows // 5
     assert first["estimates"]["overall"]["position"]["unclear"]["sample_size"] == 154
+    assert first["estimates"]["by_cell"].keys() == manifest["cells"].keys()
     snapshot = read_json(keys / "pre_adjudication.json")
-    assert len(snapshot["labels"]["harry"]) == 154
+    assert len(snapshot["labels"][CODERS[0]]) == 154
+    assert read_json(keys / "evaluation_receipt.json")["coder_names"] == manifest["coder_names"]
+    assert first["primary_coder"] == CODERS[0]
     (keys / "adjudication.csv").write_text("Already adjudicated", encoding="utf-8")
-    write_csv(sheets / "harry.completed.csv", rq2.SHEET_FIELDS, blank)
+    write_csv(inbox(paths, person) / name, rq2.SHEET_FIELDS, blank)
     assert rq2.evaluate(paths, TOPIC) == first
     assert (keys / "adjudication.csv").read_text(encoding="utf-8") == "Already adjudicated"
     assert rq2.generate_sheets(paths, TOPIC, stance, mode, "synthetic") == manifest

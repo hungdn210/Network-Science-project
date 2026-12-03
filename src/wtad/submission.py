@@ -20,7 +20,7 @@ SOURCE_RULES = {".github/workflows": {".yml", ".yaml"}, "checkpoints": {".md"},
                 "report": {".md", ".tex", ".bib"}, "scripts": {".py"}, "src/wtad": {".py"},
                 "tests": {".py"}}
 RESULT_STEMS = re.compile(
-    r"(?:attrition_v0|dry_run|sensitivity|topicality)_(?:israel_palestine|russia_ukraine)"
+    r"(?:attrition_v0|dry_run|proximity_feasibility|sensitivity|topicality)_(?:israel_palestine|russia_ukraine)"
     r"|stance_validation_(?:israel_palestine|russia_ukraine)_(?:pilot|dev|heldout|minority_verification)"
     r"|pass1_summary(?:_prefix)?|pass2_diagnostics_v0|deciding_number_v0|release_gap|report_data_provenance|api_timing_audit"
     r"|rq[123](?:_synthetic)?|s1(?:_synthetic)?|s2_twitter2010"

@@ -27,12 +27,13 @@ Use the [decision prompts](cp1_decisions_to_ask.md) and add questions raised in 
 
 | Question | Instructor feedback | Evidence shown or requested |
 | --- | --- | --- |
-| Propositions and registered scope | | |
+| Feedback on the three research questions and the same-post headline | | |
+| Feedback on follow-overlap measurement and interpretation | | |
 | Archive licence | | |
 | Political labels and privacy | | |
 | Optional API samples | | |
 | Checkpoint credit | | |
-| Russia–Ukraine fallback | | |
+| Blinded branch rule, presented for feedback | | |
 | Additional question | | |
 
 ## Resulting decisions and actions

@@ -1,4 +1,4 @@
-"""Held-out analysis of cross-side links.
+"""Held-out analysis of cross-stance or low-overlap links.
 
 Bridge is a structural description only.
 """
@@ -67,8 +67,9 @@ def _endpoints(links):
     return np.array([(actor, target) for actor, target, _ in links], dtype=np.intp).reshape(-1, 2).T
 
 
-def _crossing(links, sides):
-    return [(a, b, layer) for a, b, layer in links if sides[a] != sides[b]]
+def _crossing(links, sides, accounts=(), far_pairs=None):
+    return [(a, b, layer) for a, b, layer in links if (sides[a] is None or sides[a] != sides[b])
+            and (far_pairs is None or (accounts[a], accounts[b]) in far_pairs)]
 
 
 def _partners(crossing, size):
@@ -95,7 +96,7 @@ class Training:
         return self.in_degree + self.out_degree
 
 
-def rank_training(fold, labels):
+def rank_training(fold, labels, *, far_pairs=None):
     """Fit the account order using only the supplied training fold and fixed labels."""
     assert fold.number in (1, 2)
     training_pairs = {(min(e.actor, e.target), max(e.actor, e.target)) for e in fold.events}
@@ -108,7 +109,7 @@ def rank_training(fold, labels):
     links = _ordered_links(fold, positions)
     actors, targets = _endpoints(links)
     size = len(accounts)
-    partners = _partners(_crossing(links, sides), size)
+    partners = _partners(_crossing(links, sides, accounts, far_pairs), size)
     return Training(accounts, sides, links, np.bincount(targets, minlength=size),
                     np.bincount(actors, minlength=size), partners, _descending(partners))
 
@@ -134,7 +135,7 @@ def _budget(size, percent):
 
 
 def matching_cells(training, selected):
-    """Return candidate pools and quotas with a fixed side count per draw."""
+    """Match degree bins within each stance, or over one pool in follow-only."""
     side_cells = defaultdict(lambda: defaultdict(list))
     for i, (side, indeg, outdeg) in enumerate(zip(training.sides, training.in_degree, training.out_degree, strict=True)):
         side_cells[side][int(indeg).bit_length(), int(outdeg).bit_length()].append(i)
@@ -155,7 +156,7 @@ def matching_cells(training, selected):
             if len(groups) == 1 or all(size >= 2 * count for size, count in zip(sizes, counts, strict=True)):
                 break
             level += 1
-        levels[side] = level
+        levels["all_accounts" if side is None else side] = level
         for group, count in zip(groups.values(), counts, strict=True):
             if count:
                 cells.append((np.array([i for key in group for i in base[key]], dtype=np.intp), count))
@@ -281,13 +282,14 @@ def order_rngs(seed, training_number):
     return tuple(np.random.default_rng(child) for child in np.random.SeedSequence([seed, training_number]).spawn(2))
 
 
-def evaluate_order(training_fold, held_out_fold, labels, *, random_draws=500, bootstrap_draws=500):
+def evaluate_order(training_fold, held_out_fold, labels, *, random_draws=500, bootstrap_draws=500, far_pairs=None):
     if random_draws < 1 or bootstrap_draws < 0:
         raise ValueError("Require positive matched draws and nonnegative bootstrap draws")
-    training = rank_training(training_fold, labels)
+    options = {"far_pairs": far_pairs} if far_pairs is not None else {}
+    training = rank_training(training_fold, labels, **options)
     assert training_fold.number != held_out_fold.number and training_fold.seed == held_out_fold.seed
     positions = {node: i for i, node in enumerate(training.accounts)}
-    crossing = _crossing(_ordered_links(held_out_fold, positions), training.sides)
+    crossing = _crossing(_ordered_links(held_out_fold, positions), training.sides, training.accounts, far_pairs)
     random_rng, bootstrap_rng = order_rngs(training_fold.seed, training_fold.number)
     result = {
         "training_fold": training_fold.number,
@@ -310,12 +312,13 @@ def _concentration(counts, percentages):
             "top_share": [share(int(cumulative[_budget(size, pct)]), total) for pct in percentages]}
 
 
-def concentration_report(folds, labels, layers, seed):
+def concentration_report(folds, labels, layers, seed, *, far_pairs=None):
     """Describe crossing counts in both folds, independent of all training rankings."""
     layer_pairs = {layer: set() for layer in layers}
     for fold in folds:
         for edge in fold.events:
-            if labels[edge.actor] != labels[edge.target]:
+            if labels[edge.actor] != labels[edge.target] and (
+                    far_pairs is None or (edge.actor, edge.target) in far_pairs):
                 layer_pairs[edge.layer].add((edge.actor, edge.target))
     pooled = Counter(pair for pairs in layer_pairs.values() for pair in pairs)
     scopes = {**layer_pairs, "pooled": list(pooled.elements()),
@@ -356,7 +359,7 @@ def analyze(interactions, stance, *, seed, layers=LAYERS, cohort=None, random_dr
     return analyze_folds(folds, labels, layers, random_draws=random_draws, bootstrap_draws=bootstrap_draws)
 
 
-def analyze_folds(folds, labels, layers=LAYERS, *, random_draws=500, bootstrap_draws=500):
+def analyze_folds(folds, labels, layers=LAYERS, *, random_draws=500, bootstrap_draws=500, far_pairs=None):
     return {
         "interpretation": BRIDGE_NOTE,
         "seed": folds[0].seed,
@@ -370,32 +373,70 @@ def analyze_folds(folds, labels, layers=LAYERS, *, random_draws=500, bootstrap_d
         "cohort_rule": "fixed supplied A/B cohort, or every binary-labelled account by default, including isolates",
         "bootstrap_rule": "paired account resampling with replacement, recomputing midranks and top-k membership",
         "top_k_rule": "top 5% of the eligible cohort rounded up; break score ties by seeded account hash",
-        "fold_orders": [evaluate_order(a, b, labels, random_draws=random_draws, bootstrap_draws=bootstrap_draws)
+        "fold_orders": [evaluate_order(a, b, labels, random_draws=random_draws, bootstrap_draws=bootstrap_draws,
+                                       far_pairs=far_pairs)
                         for a, b in (folds, folds[::-1])],
-        "concentration": concentration_report(folds, labels, layers, folds[0].seed),
+        "concentration": concentration_report(folds, labels, layers, folds[0].seed, far_pairs=far_pairs),
+    }
+
+
+def replicated_budgets(fold_orders):
+    return [first["removed_percent"] for first, second in zip(
+        *(row["removal_curve"] for row in fold_orders), strict=True)
+        if all(row["matched_random"]["interval95"] is not None and row["targeted_retained_share"] is not None
+               and row["targeted_retained_share"] < row["matched_random"]["interval95"][0]
+               for row in (first, second))]
+
+
+def follow_bridges(edges, cohort, far_pairs, *, random_draws=500):
+    """Measure held-out low-overlap links using only overlap and training degrees."""
+    folds = split_folds((edge for layer in LAYERS for edge in edges[layer]), SEED)
+    accounts = dict.fromkeys(cohort)
+    orders = [evaluate_order(a, b, accounts, random_draws=random_draws, bootstrap_draws=0, far_pairs=far_pairs)
+              for a, b in (folds, folds[::-1])]
+    for order in orders:
+        order["original_low_overlap_links"] = order.pop("original_crossing_links")
+        for row in order["removal_curve"]:
+            matching = row["matched_random"]
+            matching["degree_bin_coarsening_level"] = matching.pop("coarsening_level_by_side").get("all_accounts")
+    return {
+        "interpretation": BRIDGE_NOTE, "seed": SEED, "eligible_accounts": len(cohort),
+        "link_unit": LINK_UNIT, "training_rank": "distinct low-overlap partners across layers and roles",
+        "matching_rule": "Match training in- and out-degree in a single pool, using all training links.",
+        "fold_orders": orders, "replicating_budgets_percent": replicated_budgets(orders),
     }
 
 
 def run_real(topic=None, stance=None, *, project=PROJECT_ROOT, command="python -m wtad rq3 --real"):
+    from .analysis_freeze import require_topic_decision
     from .analysis_inputs import ANALYSIS_CONFIGS, require_analysis_inputs
+    from .config import load_paths
     from .pass1_state import write_json
+    from .proximity import PRIMARY, pair_strata, require_proximity
     from .results_manifest import generation_record
 
     source = require_analysis_inputs(topic, stance, project=project, require_g2=True)
+    path, receipt = require_proximity(load_paths(project), source.topic, project,
+                                      source.provenance["pass2_manifest_sha256"])
     rows = list(source.interaction_rows())
     stance_rows = source.stance_rows()
     eligible, _, _ = prepare_inputs(rows, stance_rows)
     cohort = cohort_variants(eligible)["common"][LAYERS[0]]
-    result = analyze(rows, stance_rows, seed=SEED, cohort=cohort)
-    curves = [row["removal_curve"] for row in result["fold_orders"]]
-    result["replicating_budgets_percent"] = [
-        first["removed_percent"] for first, second in zip(*curves, strict=True)
-        if all(row["matched_random"]["interval95"] is not None and row["targeted_retained_share"] is not None
-               and row["targeted_retained_share"] < row["matched_random"]["interval95"][0]
-               for row in (first, second))
-    ]
-    output = project / "results/rq3.json"
+    folds, labels = prepare_folds(rows, stance_rows, seed=SEED, cohort=cohort)
+    far = {pair for pair, (stratum,) in pair_strata(path, (PRIMARY,)).items() if stratum == "far"}
+    result = analyze_folds(folds, labels)
+    variant = analyze_folds(folds, labels, far_pairs=far)
+    variant["crossing_link_filter"] = "at or below the common-followee median in the blinded size-matched reference bin"
+    for scope in (result, variant):
+        scope["replicating_budgets_percent"] = replicated_budgets(scope["fold_orders"])
+    result["low_overlap_crossing"] = variant
+    result["primary_estimand"] = "low_overlap_crossing"
+    output = project / "results" / f"rq3_{source.topic}.json"
     output.parent.mkdir(exist_ok=True)
-    write_json(output, {"synthetic": False, "topic": source.topic, "generation": generation_record(
-        project, command, config_names=ANALYSIS_CONFIGS, **source.provenance), **result})
-    print(f"results/rq3.json ({source.topic})")
+    payload = {"synthetic": False, "topic": source.topic, "generation": generation_record(
+        project, command, config_names=ANALYSIS_CONFIGS, **source.provenance,
+        proximity_sha256=receipt["pairs_sha256"]), **result}
+    write_json(output, payload)
+    if source.topic == require_topic_decision((project / "analysis_plan.md").read_text(encoding="utf-8-sig")):
+        write_json(output.with_name("rq3.json"), payload)
+    print(f"results/{output.name} ({source.topic})")

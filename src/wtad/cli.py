@@ -1,9 +1,11 @@
 """Command-line entry points shared with the Makefile."""
 
 import argparse
+import os
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
 from .config import PROJECT_ROOT, load_paths, load_project
 
@@ -18,7 +20,9 @@ def main(argv: list[str] | None = None) -> int:
     for target in ("test", "data", *ANALYSIS_TARGETS):
         command = subcommands.add_parser(target)
         if target == "test":
-            command.add_argument("--all", action="store_true", help="Include slow tests")
+            mode = command.add_mutually_exclusive_group()
+            mode.add_argument("--all", action="store_true", help="Include slow tests")
+            mode.add_argument("--env-matrix", action="store_true", help="Run the default suite with two inherited data roots")
         elif target == "supporting":
             mode = command.add_mutually_exclusive_group()
             mode.add_argument("--s1", action="store_true", help="Run the authored weekly S1 series")
@@ -35,6 +39,9 @@ def main(argv: list[str] | None = None) -> int:
             command.add_argument("--teammate", choices=("all", "half"), required=True,
                                  help="Approved RQ2 double-coding allocation")
     subcommands.add_parser("kappa-validation", help="Simulate coder agreement bias and interval coverage")
+    subcommands.add_parser("follow-index", help="Build the private Failla v3 outgoing follow index")
+    proximity = subcommands.add_parser("proximity", help="Score retained pairs and report blinded feasibility")
+    proximity.add_argument("--topic", required=True, choices=topics)
     dry_run = subcommands.add_parser("dry-run", help="Time production stages using only random labels")
     dry_run.add_argument("--topic", choices=topics, required=True)
     dry_run.add_argument("--random-labels", action="store_true", required=True)
@@ -84,6 +91,9 @@ def main(argv: list[str] | None = None) -> int:
     sheets.add_argument("--topic", choices=topics, help="Required for held-out sampling")
     sheets.add_argument("--thresholds", type=Path, default=PROJECT_ROOT / "config/stance_thresholds.toml",
                         help="Approved threshold TOML")
+    outboxes = subcommands.add_parser("coding-outboxes", help="Build the private coder outboxes and inbox folders")
+    outboxes.add_argument("--require-initial", action="store_true",
+                          help="Require both topics' pilot, development, topicality and hand-trace templates")
     fit = subcommands.add_parser("stance-fit", help="Propose thresholds using only completed development sheets")
     fit.add_argument("--topic", choices=topics, required=True)
     predict = subcommands.add_parser("stance-predict", help="Score the eligible users with frozen development cutoffs")
@@ -101,8 +111,10 @@ def main(argv: list[str] | None = None) -> int:
     verify.add_argument("--topic", choices=topics, required=True)
     verify.add_argument("--next-batch-size", type=int, help="Maximum accounts in the next supplementary coding batch")
     gate = subcommands.add_parser("gate-g2", help="Evaluate the blinded measurement gate")
+    decision = subcommands.add_parser("g2-decision", help="Print the frozen branch from both blinded G2 receipts")
+    decision.add_argument("--date", required=True, help="Decision date (YYYY-MM-DD)")
     gate.add_argument("--topic", choices=topics, required=True)
-    gate.add_argument("--feasibility", type=Path, required=True, help="Blinded G2 feasibility JSON")
+    gate.add_argument("--feasibility", type=Path, help="Blinded G2 feasibility JSON when development reliability passes")
     gate.add_argument("--thresholds", type=Path, default=PROJECT_ROOT / "config/stance_thresholds.toml",
                       help="Approved threshold TOML used for the predictions")
     brief = subcommands.add_parser("cp1-brief", help="Write the aggregate-only CP1 handout")
@@ -155,6 +167,39 @@ def main(argv: list[str] | None = None) -> int:
         except (OSError, RuntimeError, ValueError, KeyError) as error:
             parser.exit(1, f"{args.target}: {error}\n")
         return 0
+    if args.target == "g2-decision":
+        from .analysis_freeze import G2_TOPICS, decision_lines, has_frozen_marker
+        from .private_paths import coding_paths
+        from .stance_workflow import read_gate
+
+        try:
+            contents = (PROJECT_ROOT / "analysis_plan.md").read_text(encoding="utf-8-sig")
+            if not has_frozen_marker(contents):
+                raise RuntimeError("Record the analysis-plan freeze before resolving G2.")
+            private = coding_paths(load_paths())
+            receipts = {topic: read_gate(private, topic) for topic in G2_TOPICS}
+            print("\n".join(decision_lines(receipts, args.date)))
+        except (OSError, ValueError, RuntimeError, KeyError) as error:
+            parser.exit(1, f"g2-decision: {error}\n")
+        return 0
+    if args.target in {"follow-index", "proximity"}:
+        import json
+        from duckdb import Error as DuckDBError
+
+        from .follow_index import build_index
+        from .proximity import run_proximity
+
+        try:
+            paths = load_paths()
+            if args.target == "follow-index":
+                report = build_index(paths, PROJECT_ROOT)
+            else:
+                report = run_proximity(paths, args.topic, PROJECT_ROOT)
+                report = {key: value for key, value in report.items() if key != "thresholds"}
+            print(json.dumps(report, sort_keys=True))
+        except (OSError, ValueError, RuntimeError, KeyError, DuckDBError) as error:
+            parser.exit(1, f"{args.target}: {error}\n")
+        return 0
     if args.target in {"core", "kappa-validation", "results-manifest", "check-report", "supporting"}:
         command = subprocess.list2cmdline(["python", "-m", "wtad", *invocation])
         try:
@@ -202,6 +247,14 @@ def main(argv: list[str] | None = None) -> int:
                                demo=args.demo)
         except (OSError, ValueError, KeyError, TypeError) as error:
             parser.exit(1, f"cp1-brief: {error}\n")
+    if args.target == "coding-outboxes":
+        from .coding_outboxes import run_cli
+
+        try:
+            run_cli(args.require_initial)
+        except (OSError, ValueError, RuntimeError, KeyError) as error:
+            parser.exit(1, f"coding-outboxes: {error}\n")
+        return 0
     if args.target == "topicality-eval":
         from .topicality import run_cli
 
@@ -268,7 +321,7 @@ def main(argv: list[str] | None = None) -> int:
                     from .core import run_core
 
                     run_core(args.topic, args.stance, command=command, require_g2=True, include_nulls=True,
-                             include_sensitivities=False)
+                             include_sensitivities=False, include_follow=False)
                 else:
                     from .rq3 import run_real
 
@@ -327,7 +380,20 @@ def main(argv: list[str] | None = None) -> int:
             parser.exit(1, f"{args.target}: {error}\n")
     if args.target == "test":
         selection = ["-m", ""] if args.all else []
-        return subprocess.call([sys.executable, "-m", "pytest", "-q", *selection], cwd=PROJECT_ROOT)
+        command = [sys.executable, "-m", "pytest", "-q", *selection]
+        if not args.env_matrix:
+            return subprocess.call(command, cwd=PROJECT_ROOT)
+        with TemporaryDirectory(prefix="wtad-env-matrix-") as scratch:
+            release = Path(scratch) / "release"
+            for directory in ("Failla_Rossetti_v3", "conover2011", "derived"):
+                (release / directory).mkdir(parents=True)
+            statuses = []
+            for label, root in (("nonexistent", Path(scratch) / "missing"), ("release layout", release)):
+                print(f"WTAD_DATA_ROOT ({label}) = {root}", flush=True)
+                status = subprocess.call(command, cwd=PROJECT_ROOT, env=os.environ | {"WTAD_DATA_ROOT": str(root)})
+                statuses.append(status)
+                print(f"WTAD_DATA_ROOT ({label}) exit={status}", flush=True)
+            return next((status for status in statuses if status), 0)
     if args.target == "data":
         try:
             load_project()

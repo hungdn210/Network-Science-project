@@ -15,7 +15,8 @@ from .config import DataPaths
 from .pass1_state import read_json, write_json
 from .pass2_sheets import write_csv
 from .pass2_text import TOPICS
-from .stance_eval import CODERS, DEV_RELIABILITY_STAGE, LABELS, evaluate_labels
+from .coding_roster import CODERS, assignments, inbox, load_roster, sheet_name
+from .stance_eval import DEV_RELIABILITY_STAGE, LABELS, evaluate_labels
 from .stance_model import METHOD
 from .stance_sheets import SHEET_FIELDS, directories, sample_keys
 
@@ -90,14 +91,18 @@ def make_outputs(paths, size=580):
     return truth, statements
 
 
-def complete(paths, stage, topic, coder, label):
+def complete(paths, stage, topic, coder, label, *, roster=None):
+    person = assignments(stage, load_roster() if roster is None else roster)[coder]
+    name = sheet_name(person, stage, topic)
     sheets, _ = directories(paths, stage, topic)
     keys = {row["display_id"]: row for row in sample_keys(paths, stage, topic, coder)}
-    with (sheets / f"{coder}.csv").open(encoding="utf-8-sig", newline="") as stream:
+    with (sheets / name).open(encoding="utf-8-sig", newline="") as stream:
         rows = list(csv.DictReader(stream))
     for row in rows:
         row["label"] = label(keys[row["display_id"]])
-    write_csv(sheets / f"{coder}.completed.csv", SHEET_FIELDS, rows[::-1])
+    folder = inbox(paths, person)
+    folder.mkdir(parents=True, exist_ok=True)
+    write_csv(folder / name, SHEET_FIELDS, rows[::-1])
 
 
 def run_synthetic():

@@ -72,6 +72,18 @@ def dyadic_covariance(endpoints, scores, bread, *, finite_sample=True):
     return covariance
 
 
+def dyadic_intervals(endpoints, scores, estimates):
+    """Use delta-method influence scores already scaled by their denominators."""
+    nodes = np.unique(endpoints).size
+    if nodes < 2:
+        return [None] * len(estimates)
+    covariance = dyadic_covariance(endpoints, scores, np.eye(len(estimates)))
+    critical = t.ppf(.975, nodes - 1)
+    return [[float(value - critical * sqrt(variance)), float(value + critical * sqrt(variance))]
+            if isfinite(variance) and variance >= 0 else None
+            for value, variance in zip(estimates, covariance.diagonal(), strict=True)]
+
+
 @dataclass(frozen=True)
 class PooledFit:
     shares: np.ndarray

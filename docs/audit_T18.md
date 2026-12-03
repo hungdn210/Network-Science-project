@@ -2,6 +2,8 @@
 
 **As of Tuesday 1 December 2026. G2 is pending.** Harry's account runs commands that read the owner-only inputs. Codex develops and tests on synthetic fixtures. Claude generated the development sheets on main. Independent development returns, approved cutoffs, predictions and a feasibility receipt are still required. Even with on-time returns, sparse categories, infeasible nested folds or a failed feasibility criterion can leave neither topic qualified.
 
+The workload tables preserve the 1 December audit. Use the current coder assignments and deadlines for the handoff. [December checklist](../checkpoints/HARRY_TODO_1-8_DEC.md)
+
 ## Findings
 
 Line numbers identify the original statements when available. Evidence IDs link to the commands and outputs in the [T18 report](task_reports/T18.md).

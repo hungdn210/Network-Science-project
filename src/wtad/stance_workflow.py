@@ -12,15 +12,16 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from .analysis_freeze import has_frozen_marker
+from .coding_roster import CODERS, LEGACY, assignments, check_assignment, load_roster
 from .config import PROJECT_ROOT, load_paths, load_project
 from .pass1_state import file_sha256, read_json, run_lock, write_json
 from .pass2_sheets import write_csv
 from .pass2_text import TOPICS
 from .private_paths import coding_paths
-from .stance_eval import CODERS, DEV_RELIABILITY_STAGE, LABELS, gate_g2, gate_input, validation_report
+from .stance_eval import DEV_RELIABILITY_STAGE, LABELS, gate_g2, gate_input, validation_report
 from .stance_model import METHOD, POST_SEPARATOR, Thresholds, develop_classifier, fit_classifier, predict_users
-from .stance_sheets import (EvidenceSource, Settings, completed_labels, directories, pilot_sample, publish_sample,
-                            sample_keys, seed_for, split_development, user_sample)
+from .stance_sheets import (EvidenceSource, Settings, check_reissue, completed_labels, directories, pilot_sample,
+                            publish_sample, ready_sample, sample_keys, seed_for, split_development, user_sample)
 
 STANCE_SCHEMA = pa.schema([("user", pa.int64()), ("side", pa.string()), ("confidence", pa.float64()),
                            ("evidence_ids", pa.list_(pa.int64()))])
@@ -40,7 +41,7 @@ def _stage_users(paths, stage, digest):
 
 
 def _development_samples(paths, topic, source_digest=None):
-    """Load the Harry sheets, including a linked reliability subset when present."""
+    """Load the coder A keys, including a linked reliability subset when present."""
     _, directory = directories(paths, "dev", topic)
     sample = read_json(directory / "sample.json")
     source_digest = sample["pass2_manifest_sha256"] if source_digest is None else source_digest
@@ -55,21 +56,27 @@ def _development_samples(paths, topic, source_digest=None):
         samples.append((DEV_RELIABILITY_STAGE, subset))
     users = [int(row["user"]) for _, keys in samples for row in keys]
     if len(users) != len(set(users)):
-        raise ValueError("Development users must appear on exactly one Harry sheet")
+        raise ValueError("Development users must appear on exactly one coder A sheet")
     return samples
 
 
-def _development_labels(paths, topic, source_digest=None):
+def _development_labels(paths, topic, source_digest=None, *, roster=None):
+    roster = load_roster() if roster is None else roster
     keyed = {}
     for stage, keys in _development_samples(paths, topic, source_digest):
+        _, directory = directories(paths, stage, topic)
+        names = assignments(stage, roster)
+        check_assignment(read_json(directory / "sample.json"), names)
+        receipt = directory / "evaluation_receipt.json"
+        if receipt.is_file():
+            check_assignment(read_json(receipt), names)
         if not keys:
             continue
-        _, directory = directories(paths, stage, topic)
         snapshot = directory / "pre_adjudication.csv"
         if stage == DEV_RELIABILITY_STAGE and snapshot.is_file():
             labels = {row["display_id"]: a for row, (a, _) in zip(keys, _read_snapshot(snapshot, keys), strict=True)}
         else:
-            labels = completed_labels(paths, stage, topic, CODERS[0], keys)
+            labels = completed_labels(paths, stage, topic, CODERS[0], keys, roster)
         keyed.update((int(row["user"]), (row, labels[row["display_id"]])) for row in keys)
     return keyed
 
@@ -162,10 +169,20 @@ def _predict(paths, topic, source, settings, config_path, users):
     return predictions, thresholds
 
 
-def _make_sample(paths, topic, stage, source, settings, config_path):
+def _make_sample(paths, topic, stage, source, settings, config_path, roster):
     _, keys = directories(paths, stage, topic)
-    if (keys / "sample.json").exists():
-        raise ValueError(f"Stance sheets already exist for {stage} {topic}")
+    names = assignments(stage, roster)
+    digest = source.manifest_digest
+    ready = ready_sample(paths, stage, topic, names, digest)
+    if ready and stage == "dev":
+        _, subset_keys = directories(paths, DEV_RELIABILITY_STAGE, topic)
+        ready = (ready_sample(paths, DEV_RELIABILITY_STAGE, topic, assignments(DEV_RELIABILITY_STAGE, roster), digest)
+                 and read_json(keys / "sample.json").get("reliability_sample_sha256")
+                 == file_sha256(subset_keys / "sample.json"))
+    if ready:
+        print(f"{topic} {stage}: existing named sheets")
+        return
+    check_reissue(paths, stage, topic, names)
     predictions = None
     if stage == "pilot":
         rows, summary = pilot_sample(source, topic, settings, PROJECT_ROOT)
@@ -182,7 +199,6 @@ def _make_sample(paths, topic, stage, source, settings, config_path):
         if predictions is not None:
             summary["classifier"] = {"method": METHOD, "b_max": thresholds.b_max, "a_min": thresholds.a_min}
             summary["prediction_binding"] = read_json(_model_directory(paths, topic) / "predictions.json")
-    coders = CODERS[:1] if stage == "dev" else CODERS
     if stage == "dev":
         size = load_project()["thresholds"]["minimum_development_reliability_users"]
         if type(size) is not int or size < 60:
@@ -191,20 +207,23 @@ def _make_sample(paths, topic, stage, source, settings, config_path):
         rows, subset = split_development(rows, size, seed)
         _, reliability = directories(paths, DEV_RELIABILITY_STAGE, topic)
         with run_lock(reliability):
+            reliability_names = assignments(DEV_RELIABILITY_STAGE, roster)
+            check_reissue(paths, DEV_RELIABILITY_STAGE, topic, reliability_names)
             frame_size = len(rows) + len(subset)
             publish_sample(paths, topic, DEV_RELIABILITY_STAGE, source.manifest_digest, subset,
                            {"seed": seed, "development_frame_users": frame_size,
-                            "posts_shown": sum(len(row["evidence_ids"]) for row in subset)}, CODERS, settings.seed)
+                            "posts_shown": sum(len(row["evidence_ids"]) for row in subset)}, reliability_names,
+                           settings.seed)
             manifest = reliability / "sample.json"
             summary["reliability_sample_sha256"] = file_sha256(manifest)
             print(f"{topic} {DEV_RELIABILITY_STAGE}: {len(subset)} rows per coder")
             print(manifest)
-    publish_sample(paths, topic, stage, source.manifest_digest, rows, summary, coders, settings.seed)
+    publish_sample(paths, topic, stage, source.manifest_digest, rows, summary, names, settings.seed)
     print(f"{topic} {stage}: {len(rows)} rows per coder")
     print(keys / "sample.json")
 
 
-def _paired_labels(paths, stage, topic, keys):
+def _paired_labels(paths, stage, topic, keys, roster):
     # Pilot statements are identified by post. Both other stages pair by user.
     def item(row):
         return json.loads(row["evidence_ids"])[0] if stage == "pilot" else int(row["user"])
@@ -218,34 +237,47 @@ def _paired_labels(paths, stage, topic, keys):
         fields += ("probability_a", "side")
     if any(any(row[field] != other[item(row)][field] for field in fields) for row in first):
         raise ValueError("The two coder keys disagree about a sampled item")
-    labels = [completed_labels(paths, stage, topic, coder, key) for coder, key in zip(CODERS, keys, strict=True)]
+    labels = [completed_labels(paths, stage, topic, coder, key, roster)
+              for coder, key in zip(CODERS, keys, strict=True)]
     return [(labels[0][row["display_id"]], labels[1][other[item(row)]["display_id"]]) for row in first]
 
 
 def _read_snapshot(snapshot, first):
     with snapshot.open(encoding="utf-8-sig", newline="") as stream:
-        rows = list(csv.DictReader(stream))
+        reader = csv.DictReader(stream)
+        rows = list(reader)
+    roles = tuple(LEGACY.values()) if set(reader.fieldnames or ()) == {"display_id", *LEGACY.values()} else CODERS
     if ([row["display_id"] for row in rows] != [row["display_id"] for row in first]
-            or any(row[coder] not in LABELS for row in rows for coder in CODERS)):
+            or any(row.get(coder) not in LABELS for row in rows for coder in roles)):
         raise ValueError("The pre-adjudication snapshot differs from the sample keys or label set")
-    return [(row[CODERS[0]], row[CODERS[1]]) for row in rows]
+    return [(row[roles[0]], row[roles[1]]) for row in rows]
 
 
-def _preserved_labels(paths, stage, topic, keys, snapshot):
+def _preserved_labels(paths, stage, topic, keys, snapshot, roster):
     first = keys[0]
+    names = assignments(stage, roster)
+    manifest = snapshot.parent / "sample.json"
+    check_assignment(read_json(manifest), names)
+    receipt = snapshot.parent / "evaluation_receipt.json"
+    if receipt.is_file():
+        check_assignment(read_json(receipt), names)
     if snapshot.is_file():
-        return _read_snapshot(snapshot, first)
-    pairs = _paired_labels(paths, stage, topic, keys)
-    with TemporaryDirectory(dir=snapshot.parent) as scratch:
-        staged = Path(scratch) / snapshot.name
-        write_csv(staged, ("display_id", *CODERS), [
-            {"display_id": row["display_id"], **dict(zip(CODERS, pair, strict=True))}
-            for row, pair in zip(first, pairs, strict=True)])
-        staged.replace(snapshot)
+        pairs = _read_snapshot(snapshot, first)
+    else:
+        pairs = _paired_labels(paths, stage, topic, keys, roster)
+        with TemporaryDirectory(dir=snapshot.parent) as scratch:
+            staged = Path(scratch) / snapshot.name
+            write_csv(staged, ("display_id", *CODERS), [
+                {"display_id": row["display_id"], **dict(zip(CODERS, pair, strict=True))}
+                for row, pair in zip(first, pairs, strict=True)])
+            staged.replace(snapshot)
+    write_json(receipt, {"stage": stage, "topic": topic, "coder_names": names,
+                         "labels_sha256": file_sha256(snapshot), "sample_sha256": file_sha256(manifest)})
     return pairs
 
 
-def evaluate_sheets(paths, topic, stage, settings):
+def evaluate_sheets(paths, topic, stage, settings, *, roster=None):
+    roster = load_roster() if roster is None else roster
     if stage == "dev":
         stage = DEV_RELIABILITY_STAGE
         if len(_development_samples(paths, topic)) != 2:
@@ -254,6 +286,12 @@ def evaluate_sheets(paths, topic, stage, settings):
     manifest = directory / "sample.json"
     if not manifest.is_file():
         raise ValueError(f"Missing stance sample manifest: {manifest}")
+    with run_lock(directory):
+        report = _evaluate_sample(paths, topic, stage, settings, roster, directory)
+    return report
+
+
+def _evaluate_sample(paths, topic, stage, settings, roster, directory):
     keys = [sample_keys(paths, stage, topic, coder) for coder in CODERS]
     first = keys[0]
     design = None
@@ -262,16 +300,15 @@ def evaluate_sheets(paths, topic, stage, settings):
         design = {"strata": [row["stratum"] for row in first],
                   "probabilities": [float(row["inclusion_probability"]) for row in first]}
         predictions = [row["side"] for row in first]
-    with run_lock(directory):
-        pairs = _preserved_labels(paths, stage, topic, keys, directory / "pre_adjudication.csv")
-        report = validation_report(*zip(*pairs, strict=True), topic=topic, stage=stage, draws=settings.bootstrap_draws,
-                                   seed=settings.seed, design=design, predictions=predictions)
-        adjudication = directory / "adjudication.csv"
-        if not adjudication.exists():
-            write_csv(adjudication, ("display_id", *CODERS, "adjudicated_label"), [
-                {"display_id": row["display_id"], CODERS[0]: a, CODERS[1]: b, "adjudicated_label": ""}
-                for row, (a, b) in zip(first, pairs, strict=True) if a != b])
-        write_json(directory / "evaluation.json", report)
+    pairs = _preserved_labels(paths, stage, topic, keys, directory / "pre_adjudication.csv", roster)
+    report = validation_report(*zip(*pairs, strict=True), topic=topic, stage=stage, draws=settings.bootstrap_draws,
+                               seed=settings.seed, design=design, predictions=predictions)
+    adjudication = directory / "adjudication.csv"
+    if not adjudication.exists():
+        write_csv(adjudication, ("display_id", *CODERS, "adjudicated_label"), [
+            {"display_id": row["display_id"], CODERS[0]: a, CODERS[1]: b, "adjudicated_label": ""}
+            for row, (a, b) in zip(first, pairs, strict=True) if a != b])
+    write_json(directory / "evaluation.json", report)
     agreement = report["agreement"]["unweighted"]
     if stage == DEV_RELIABILITY_STAGE:
         agreement = report["agreement"]["collapsed"]["unweighted"]
@@ -286,31 +323,66 @@ def _label_digest(keyed):
     return sha256(json.dumps(keyed, sort_keys=True).encode()).hexdigest()
 
 
+def read_gate(paths, topic):
+    roster = load_roster()
+    _, directory = directories(paths, DEV_RELIABILITY_STAGE, topic)
+    for filename in ("sample.json", "evaluation_receipt.json"):
+        receipt = directory / filename
+        if receipt.is_file():
+            check_assignment(read_json(receipt), roster[DEV_RELIABILITY_STAGE])
+    gate_receipt = directory / "gate_g2_receipt.json"
+    if gate_receipt.is_file():
+        record = read_json(gate_receipt)
+        check_assignment(record, roster[DEV_RELIABILITY_STAGE])
+        if record.get("training_coder_names", roster["dev_training"]) != roster["dev_training"]:
+            raise ValueError("The training coder assignment differs from the saved G2 decision")
+    return read_json(directory / "gate_g2.json")
+
+
 def evaluate_gate(paths, topic, feasibility, settings, *, source=None, thresholds=None):
+    roster = load_roster()
     _, directory = directories(paths, DEV_RELIABILITY_STAGE, topic)
     if not (directory / "pre_adjudication.csv").is_file():
         raise ValueError("Archive the two development returns with stance-eval --stage dev before running G2")
+    rules = load_project()["thresholds"]
+    if source is not None and (rules["status"] != "frozen"
+            or not has_frozen_marker((PROJECT_ROOT / "analysis_plan.md").read_text(encoding="utf-8-sig"))):
+        raise ValueError("Freeze the analysis plan and G2 decision rules before issuing a verdict")
+    if feasibility is None:
+        from .stance_eval import development_reliability
+
+        report = evaluate_sheets(paths, topic, "dev", settings, roster=roster)
+        criterion = development_reliability(gate_input(report, None), rules)
+        if criterion["pass"]:
+            raise ValueError("Development reliability passed. Supply --feasibility to complete G2.")
+        result = {"topic": topic, "qualifies": False, "threshold_status": rules["status"],
+                  "criteria": {"development_reliability": criterion}}
+        with run_lock(directory):
+            write_json(directory / "gate_g2.json", result)
+            write_json(directory / "gate_g2_receipt.json", {"coder_names": roster[DEV_RELIABILITY_STAGE]})
+        print(directory / "gate_g2.json")
+        return result
     fit = _model_directory(paths, topic) / "development.json"
     if not fit.is_file():
         raise ValueError("Generate the grouped development predictions with stance-fit before running G2")
     development = read_json(fit)
     if (development.get("topic") != topic or "grouped_oof_precision" not in development
-            or development.get("development_labels_sha256") != _label_digest(_development_labels(paths, topic))):
+            or development.get("development_labels_sha256") != _label_digest(
+                _development_labels(paths, topic, roster=roster))):
         raise ValueError("Rerun stance-fit on the original development labels before running G2")
     if source is not None:
         from .g2_feasibility import read_feasibility
 
-        if (load_project()["thresholds"]["status"] != "frozen"
-                or not has_frozen_marker((PROJECT_ROOT / "analysis_plan.md").read_text(encoding="utf-8-sig"))):
-            raise ValueError("Freeze the analysis plan and G2 decision rules before issuing a verdict")
         _approved_thresholds(topic, thresholds)
         data = read_feasibility(feasibility, source, _model_directory(paths, topic), topic, thresholds)
     else:
         data = read_json(feasibility)
-    report = evaluate_sheets(paths, topic, "dev", settings)
+    report = evaluate_sheets(paths, topic, "dev", settings, roster=roster)
     result = gate_g2(gate_input(report, development["grouped_oof_precision"]), data)
     with run_lock(directory):
         write_json(directory / "gate_g2.json", result)
+        write_json(directory / "gate_g2_receipt.json", {"coder_names": roster[DEV_RELIABILITY_STAGE],
+                                                       "training_coder_names": roster["dev_training"]})
     print(directory / "gate_g2.json")
     return result
 
@@ -327,8 +399,9 @@ def run_cli(args):
     if any(path.resolve().is_relative_to(PROJECT_ROOT) for path in private_directories):
         raise ValueError("Set WTAD_DATA_ROOT to a private location outside the repository")
     settings = Settings.load()
+    roster = load_roster()
     if args.target == "stance-eval":
-        evaluate_sheets(paths, args.topic, args.stage, settings)
+        evaluate_sheets(paths, args.topic, args.stage, settings, roster=roster)
     elif args.target == "gate-g2":
         evaluate_gate(paths, args.topic, args.feasibility, settings, source=source_paths, thresholds=args.thresholds)
     elif args.target == "g2-feasibility":
@@ -360,4 +433,4 @@ def run_cli(args):
                     else:
                         _, keys = directories(paths, args.stage, topic)
                         with run_lock(keys):
-                            _make_sample(paths, topic, args.stage, source, settings, args.thresholds)
+                            _make_sample(paths, topic, args.stage, source, settings, args.thresholds, roster)

@@ -136,7 +136,8 @@ def develop_classifier(rows, *, seed, outer_folds, calibration_folds, bootstrap_
         "binary_training_users": {side: int((labels == side).sum()) for side in SIDES},
         "oof_binary_brier": float(np.mean((scores[binary] - (labels[binary] == "A"))**2)),
         "oof_at_development_selected_thresholds": evaluate_labels(
-            labels, thresholds.classify(scores), draws=bootstrap_draws, seed=seed),
+            labels, thresholds.classify(scores), draws=bootstrap_draws, seed=seed,
+            coder_roles=("coder_A", "classifier")),
     }
     return thresholds, report
 

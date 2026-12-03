@@ -64,17 +64,17 @@ The evidence comes from authored posts that were reserved for this purpose. The 
 
 The development set is used to fit the text model and choose thresholds. Cases that do not clear the thresholds can remain unassigned. We archive those thresholds before proceeding with the planned held-out evaluation. Display [development coverage and its denominator] once available. The eligible accounts form a specific study population and the thresholds affect which part of it can enter the mixing comparison.
 
-Teammate 1 will explain the independent second coding, what agreement tells us about the judgments, and how the held-out set checks the classifier.
+Nicola will explain how the two coders worked independently, what agreement tells us about their judgments, and how the held-out set checks the classifier.
 
-## Slide 5 · Independent second coding
+## Slide 5 · Independent stance coding
 
-**7:00–8:25 · Teammate 1**  
+**7:00–8:25 · Nicola**  
 **Message** · Paired human judgments measure the reliability of the stance rubric.  
 **Visual** · Exhibit 1 reliability panel with the aggregate confusion table and paired denominator.
 
 **Speaker notes**
 
-I independently coded [the completed development subset or held-out set, as applicable]. The sheets showed the reserved evidence in a separate order for each coder. We used the same proposition and rubric. The workflow kept the coders' returns separate, so each person finished their judgments before seeing the other's. We saved the original returns before discussing disagreements. Those original paired judgments are the basis for this agreement table.
+I coded [the completed development subset or held-out set, as applicable] as coder A. Claudio coded the same cases independently as coder B. The sheets showed the reserved evidence in a separate order for each coder. We used the same proposition and rubric. The workflow kept the coders' returns separate, so each person finished their judgments before seeing the other's. We saved the original returns before discussing disagreements. Those original paired judgments are the basis for this agreement table.
 
 Read the diagonal as cases on which we agreed. Elsewhere the table shows which distinctions caused disagreements. We report [the paired count] and [raw agreement with its interval] alongside the prespecified collapsed categories. That makes it possible to see whether disagreements are mainly about which side an account takes or about whether there is enough evidence for a side.
 
@@ -82,7 +82,7 @@ If both coders meet the category-count rule, point to [Cohen's kappa and its pai
 
 ## Slide 6 · Does the classifier generalise?
 
-**8:25–10:00 · Teammate 1**  
+**8:25–10:00 · Nicola**  
 **Message** · Held-out precision, recall and coverage answer different questions about the classifier.  
 **Visual** · Exhibit 1 validation panel. Use `[held-out aggregate JSON and checked values]`.
 
@@ -148,27 +148,27 @@ We split the network relations into two complementary folds. In the training fol
 
 The horizontal axis gives the share of eligible accounts removed. The vertical axis shows the surviving crossing links divided by the original crossing links in the evaluation fold. The denominator stays fixed as the removal budget increases. Follow [the targeted removal curve and its value at the displayed budget]. Then compare it with [the matched random reference band] and [the high-degree rule]. Matching uses training-side and degree information because high activity can make an account appear important in several different rankings.
 
-Show [whether the pattern holds in both fold orders], including any difference that affects interpretation. If a curve or band is undefined at a budget, state the applicable denominator or reason. Describe what the observed gap implies for the architecture of the held-out network under this hypothetical removal. The exercise concerns the surviving recorded links. Its interpretation depends on the observed cohort, the measured stance boundary and the split. Teammate 2 will now return to the messages and show what the coding adds.
+Show [whether the pattern holds in both fold orders], including any difference that affects interpretation. If a curve or band is undefined at a budget, state the applicable denominator or reason. Describe what the observed gap implies for the architecture of the held-out network under this hypothetical removal. The exercise concerns the surviving recorded links. Its interpretation depends on the observed cohort, the measured stance boundary and the split. Claudio will now return to the messages and show what the coding adds.
 
 ## Slide 11 · What did the crossing messages convey?
 
-**16:30–18:05 · Teammate 2**  
+**16:30–18:05 · Claudio**  
 **Message** · The coded event sample distinguishes message position from hostility and available context.  
 **Visual** · Exhibit 6. Use `figures/rq2.png`, plus interval and missing-context entries in `results/rq2.json`.
 
 **Speaker notes**
 
-I independently coded [the approved sample or subset] of replies and quotes. The sample includes both directions of crossing and within-side references. We used the reacting message and the immediate target where context was recovered. We coded what the reacting message communicated, and we marked hostility and whether context was sufficient as separate judgments. We saved the independent decisions before discussing them.
+Nicola coded the full sample of replies and quotes as coder A. I coded [the approved full sample or subset] independently as coder B. The sample includes both directions of crossing and within-side references. We used the reacting message and the immediate target where context was recovered. We coded what the reacting message communicated, and we marked hostility and whether context was sufficient as separate judgments. We saved the independent decisions before discussing them.
 
 The estimates apply to eligible events. Each sampling cell has a recorded selection probability and events receive weights that let the pooled proportions represent the full eligible frame. Draw attention to [the category estimate, its interval and its eligible denominator] for [the layer and direction on this slide]. Compare it with [the relevant within-side reference or cross-minus-within estimate]. State [the double-coded count and reliability result] and [the missing-context count or share with its denominator].
 
 We can now distinguish a recorded reply or quote from the language the coder judged in that sample. Give [one aggregate takeaway supported by the weighted estimates]. If the interval or missing context makes the comparison uncertain, state that at the result rather than moving it to the end of the talk. I also checked the workflow independently, and the next slide shows that check.
 
-## Slide 12 · Can a teammate rebuild the numbers?
+## Slide 12 · Can the numbers be rebuilt?
 
-**18:05–19:00 · Teammate 2**  
+**18:05–19:00 · Claudio**  
 **Message** · An independent run traces displayed numbers through locked code and frozen inputs.  
-**Visual** · Rebuild check card. Insert `[actual OS, revision, commands, discrepancy disposition and report-check output]` from the teammate log.
+**Visual** · Rebuild check card. Insert `[actual OS, revision, commands, discrepancy disposition and report-check output]` from Claudio's clean-machine log.
 
 **Speaker notes**
 
@@ -184,10 +184,10 @@ I started with [the actual clean checkout or extracted archives] and recorded [t
 
 The main network result is [the checked layer contrast and same-post conclusion]. It applies to the eligible accounts and recorded interactions in this archive. The held-out bridge comparison adds [the supported takeaway about the ranking]. Together they describe the structure of the observed interactions.
 
-**Teammate 1 · 19:20–19:40**
+**Nicola · 19:20–19:40**
 
 The stance evaluation tells us [the checked conclusion about agreement, precision or coverage]. It establishes which parts of the sample can support a binary comparison and where evidence remained ambiguous. That uncertainty carries into how we interpret the differences between the networks.
 
-**Teammate 2 · 19:40–20:00**
+**Claudio · 19:40–20:00**
 
 The conversation sample shows [the checked conclusion about the meaning of crossing, in its frame]. The independent rebuild reached [the documented disposition]. The submitted artifacts let a reader trace the claims back through the sampling and validation steps to the stated denominators.

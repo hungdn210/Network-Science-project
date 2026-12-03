@@ -35,8 +35,10 @@ def figures(project=PROJECT_ROOT):
 
 def run_all(topic=None, stance=None, *, teammate, project=PROJECT_ROOT):
     from .analysis_inputs import require_analysis_inputs
+    from .coding_roster import load_roster
     from .core import run_core
-    from .rq2 import directories, evaluate, generate_sheets
+    from .proximity import require_proximity
+    from .rq2 import coding_return, directories, evaluate, generate_sheets
     from .rq3 import run_real
 
     primary = approved_topic(project)
@@ -45,14 +47,18 @@ def run_all(topic=None, stance=None, *, teammate, project=PROJECT_ROOT):
     inputs = require_analysis_inputs(primary, stance, project=project, require_g2=True)
     source = load_paths(project)
     coding = coding_paths(source, project)
-    sheets, keys = directories(coding, primary)
-    generate_sheets(coding, primary, inputs.stance, teammate, inputs.provenance["plan_sha256"], source=source)
+    roster = load_roster(project)
+    _, keys = directories(coding, primary)
+    inputs.stance_rows()
+    proximity, _ = require_proximity(source, primary, project, inputs.provenance["pass2_manifest_sha256"])
+    generate_sheets(coding, primary, inputs.stance, teammate, inputs.provenance["plan_sha256"], source=source,
+                    proximity=proximity, users=inputs.users, minimum=inputs.min_evidence, roster=roster)
     if not (keys / "pre_adjudication.json").is_file() and not all(
-            (sheets / f"{coder}.completed.csv").is_file() for coder in ("harry", "teammate")):
-        raise RuntimeError(f"Complete both RQ2 coding returns in {sheets}, then rerun all with the same allocation.")
+            coding_return(coding, primary, role, person, required=False) for role, person in roster["rq2"].items()):
+        raise RuntimeError(f"Complete both RQ2 coding returns in {coding.derived / 'inbox'}, then rerun all with the same allocation.")
     run_core(primary, inputs.stance, project=project, require_g2=True, include_nulls=True)
     run_real(primary, inputs.stance, project=project)
-    result = evaluate(coding, primary)
+    result = evaluate(coding, primary, roster=roster)
     write_json(project / "results/rq2.json", result | {"synthetic": False, "generation": generation_record(
         project, "python -m wtad all", **inputs.provenance, sample_sha256=file_sha256(keys / "sample.json"))})
     figures(project)

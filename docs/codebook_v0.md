@@ -32,4 +32,4 @@ Every example below is synthetic and was written for this codebook.
 | insufficient | (Synthetic) “Gaza again. Well, that's just brilliant.” | (Synthetic) “Ukraine. That tells you everything, doesn't it?” |
 | insufficient | (Synthetic) “Local Desk: Officials Discuss Gaza Ceasefire” pasted with no comment. | (Synthetic) “They said ‘stop sending arms to Ukraine’” with no personal reaction or context. |
 
-Use one label per row. Harry and the teammate complete their own sheets independently, save their first labels, and discuss disagreements only after both copies have been saved.
+Use one label per row. Complete your assigned sheet independently and submit your first labels. Discuss disagreements only after the analyst has archived both original returns. Leave the submitted labels as filed.

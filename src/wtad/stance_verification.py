@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 import duckdb
 
 from .analysis_inputs import require_analysis_inputs
+from .coding_roster import check_assignment, key_path, legacy_names, load_roster, return_path
 from .config import PROJECT_ROOT, load_paths, load_project
 from .g2_feasibility import feasible_topology, prediction_binding
 from .pass1_state import file_sha256, read_json, run_lock, write_json
@@ -35,12 +36,16 @@ def _prediction_frame(inputs, thresholds):
     return {user: labels[user] for user in cohort if labels[user] in sides}, sides, labels, binding
 
 
-def _heldout(coding, topic, digest, binding, settings):
+def _heldout(coding, topic, digest, binding, settings, names):
     _, keys = directories(coding, "heldout", topic)
     snapshot = keys / "pre_adjudication.csv"
     if not snapshot.is_file():
         raise ValueError("Archive both original held-out returns with stance-eval --stage heldout first.")
     sample = read_json(keys / "sample.json")
+    check_assignment(sample, names)
+    receipt = keys / "evaluation_receipt.json"
+    if receipt.is_file():
+        check_assignment(read_json(receipt), names)
     if "prediction_binding" in sample and sample["prediction_binding"] != binding:
         raise ValueError("Held-out sample does not match the current frozen predictions.")
     first = sample_keys(coding, "heldout", topic, CODERS[0], digest)
@@ -57,7 +62,7 @@ def _heldout(coding, topic, digest, binding, settings):
     } for side in SIDES}
     return first, pairs, precision, {
         "heldout_snapshot_sha256": file_sha256(snapshot),
-        "heldout_key_sha256": file_sha256(keys / f"{CODERS[0]}_key.csv"),
+        "heldout_key_sha256": file_sha256(key_path(keys, CODERS[0])),
     }
 
 
@@ -77,7 +82,7 @@ def _batches(coding, topic):
             if BATCH_NAME.fullmatch(stage.name) and (stage / topic / "sample.json").is_file()]
 
 
-def _write_batch(paths, coding, topic, digest, stage, eligible, binding, settings, size):
+def _write_batch(paths, coding, topic, digest, stage, eligible, binding, settings, size, names):
     users = eligible[:size]
     selected = set(users)
     with TemporaryDirectory(prefix="wtad-verification-", dir=coding.derived) as scratch:
@@ -94,7 +99,7 @@ def _write_batch(paths, coding, topic, digest, stage, eligible, binding, setting
     with run_lock(keys):
         publish_sample(coding, topic, stage, digest, rows,
                        {"prediction_binding": binding, "evidence_cap": settings.evidence_cap},
-                       CODERS, settings.seed)
+                       names, settings.seed)
     print(directories(coding, stage, topic)[0])
 
 
@@ -104,13 +109,15 @@ def run_verification(topic, next_batch_size=None, *, project=PROJECT_ROOT):
     inputs = require_analysis_inputs(topic, project=project, require_g2=True)
     paths = load_paths(project)
     coding = coding_paths(paths, project)
+    roster = load_roster(project)
+    names = roster["heldout"]
     settings = Settings.load(project)
     thresholds = load_project(project)["validation"]
     target = thresholds["minimum_verified_minority_accounts"]
     precision_floor = thresholds["minimum_held_out_minority_precision"]
     archive_digest = inputs.provenance["pass2_manifest_sha256"]
     minority, sides, labels, binding = _prediction_frame(inputs, project / "config/stance_thresholds.toml")
-    heldout, human, precision, heldout_hashes = _heldout(coding, topic, archive_digest, binding, settings)
+    heldout, human, precision, heldout_hashes = _heldout(coding, topic, archive_digest, binding, settings, names)
     if any(row["side"] != labels.get(int(row["user"]), "insufficient") for row in heldout):
         raise ValueError("Held-out predictions differ from the frozen predictions.")
     seen = {int(row["user"]) for row in heldout}
@@ -132,7 +139,9 @@ def run_verification(topic, next_batch_size=None, *, project=PROJECT_ROOT):
             if stage != f"verify_{index:04d}" or pending:
                 raise ValueError("Complete the archived verification batches in order.")
             sheets, keys = directories(coding, stage, topic)
-            if read_json(keys / "sample.json").get("prediction_binding") != binding:
+            sample = read_json(keys / "sample.json")
+            check_assignment(sample, names)
+            if sample.get("prediction_binding") != binding:
                 raise ValueError("Verification batch does not match the current frozen predictions.")
             paired_keys = [sample_keys(coding, stage, topic, coder, archive_digest) for coder in CODERS]
             users = {int(row["user"]) for row in paired_keys[0]}
@@ -141,8 +150,9 @@ def run_verification(topic, next_batch_size=None, *, project=PROJECT_ROOT):
                 raise ValueError("Verification batch differs from the seeded draw.")
             offset += n
             snapshot = keys / "pre_adjudication.csv"
-            if snapshot.is_file() or all((sheets / f"{coder}.completed.csv").is_file() for coder in CODERS):
-                pairs = _preserved_labels(coding, stage, topic, paired_keys, snapshot)
+            if snapshot.is_file() or all(return_path(coding, person, stage, topic, legacy_names(role), sheets,
+                                                     required=False, warn=False) for role, person in names.items()):
+                pairs = _preserved_labels(coding, stage, topic, paired_keys, snapshot, roster)
                 totals.update(_verified(paired_keys[0], pairs, minority))
                 snapshot_hashes[stage] = file_sha256(snapshot)
             else:
@@ -154,7 +164,7 @@ def run_verification(topic, next_batch_size=None, *, project=PROJECT_ROOT):
         if next_batch_size is not None and not count_pass and not pending and offset < len(ordered):
             pending = f"verify_{len(batches) + 1:04d}"
             _write_batch(paths, coding, topic, archive_digest, pending, ordered[offset:], binding,
-                         settings, next_batch_size)
+                         settings, next_batch_size, names)
             offset += min(next_batch_size, len(ordered) - offset)
         result = {
             "topic": topic, "predicted_minority_sides": sides, "seed": seed,

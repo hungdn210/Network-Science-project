@@ -12,12 +12,15 @@ from tempfile import TemporaryDirectory
 import duckdb
 
 from .analysis_freeze import has_frozen_marker, require_topic_decision
+from .coding_roster import (CODERS, LEGACY, check_assignment, has_labels, key_path, legacy_names, load_roster,
+                            return_path, sheet_name, supersede)
 from .config import PROJECT_ROOT, load_paths
 from .pass1_state import file_sha256, read_json, run_lock, write_json
 from .pass2_sheets import query_rows, spreadsheet_text, write_csv
 from .pass2_text import TOPICS
 from .private_paths import coding_paths
-from .stance_eval import CODERS, LABELS as STANCE_LABELS
+from .proximity import PRIMARY
+from .stance_eval import LABELS as STANCE_LABELS
 from .stance_sheets import seed_for
 
 SEED = 20261210
@@ -93,7 +96,7 @@ def authored_chunks(paths, pass2_manifest):
     return chunks
 
 
-def _prepare_frame(db, interactions, stance):
+def _prepare_frame(db, interactions, stance, proximity=None, users=None, minimum=None):
     db.execute('''CREATE TEMP TABLE sides AS
         SELECT "user", side, confidence, evidence_ids FROM read_parquet(?)''', [str(stance)])
     total, unique, invalid, binary = db.execute('''
@@ -103,38 +106,60 @@ def _prepare_frame(db, interactions, stance):
     ''', [list(STANCE_LABELS)]).fetchall()[0]
     if total != unique or invalid or not binary:
         raise ValueError("RQ2 needs a valid stance interface with unique users and at least one A/B label")
+    overlap_joins, overlap_suffix, inputs = "", "", [str(interactions)]
+    if proximity is not None:
+        db.execute('''DELETE FROM sides WHERE "user" NOT IN
+            (SELECT "user" FROM read_parquet(?) WHERE evidence_posts >= ?)''', [str(users), minimum])
+        overlap_joins = "JOIN read_parquet(?) p USING (actor, target_author)"
+        overlap_suffix = f", ':', p.{PRIMARY}"
+        inputs.append(str(proximity))
+    overlap_filter = f"AND p.{PRIMARY} IS NOT NULL" if proximity is not None else ""
     # The pass-2 export is already filtered on evidence IDs and exact-copy hashes across topics.
-    db.execute('''CREATE TEMP TABLE frame AS
+    db.execute(f'''CREATE TEMP TABLE frame AS
         SELECT i.layer, i.source_post_id, i.target_post_id, i.actor, i.target_author,
                concat(i.layer, ':', CASE WHEN a.side = t.side THEN 'within'
-                           ELSE concat(a.side, '→', t.side) END) AS cell
+                           ELSE concat(a.side, '→', t.side) END{overlap_suffix}) AS cell
         FROM read_parquet(?) i JOIN sides a ON i.actor = a."user" AND a.side IN ('A', 'B')
         JOIN sides t ON i.target_author = t."user" AND t.side IN ('A', 'B')
-        WHERE i.layer IN ('reply', 'quote')''', [str(interactions)])
+        {overlap_joins}
+        WHERE i.layer IN ('reply', 'quote') AND i.actor <> i.target_author {overlap_filter}''', inputs)
     if db.execute('''SELECT count(*) FROM frame
         HAVING count(*) <> count(DISTINCT (layer, source_post_id))
                OR count(*) FILTER (WHERE source_post_id IS NULL OR target_post_id IS NULL) > 0''').fetchall():
         raise ValueError("The retained reply/quote interface has invalid or duplicate event IDs")
 
 
-def _draw_cells(db, topic):
-    populations = dict.fromkeys(CELLS, 0) | dict(db.execute(
+def _draw_cells(db, topic, *, by_overlap=False):
+    suffixes = (":far", ":near") if by_overlap else ("",)
+    cells = tuple(base + suffix for base in CELLS for suffix in suffixes)
+    within = tuple(base + suffix for base in WITHIN_CELLS for suffix in suffixes)
+    populations = dict.fromkeys(cells, 0) | dict(db.execute(
         "SELECT cell, count(*) FROM frame GROUP BY cell").fetchall())
-    draws = {cell: min(30, populations[cell]) for cell in CROSS_CELLS}
-    draws.update({cell: min(20, populations[cell]) for cell in WITHIN_CELLS})
-    remaining = 40 - sum(draws[cell] for cell in WITHIN_CELLS)
-    for cell in WITHIN_CELLS:
+    quotas, draws = {}, {}
+    for base in CELLS:
+        cap = 20 if base in WITHIN_CELLS else 30
+        group = [base + suffix for suffix in suffixes]
+        for cell in group:
+            quotas[cell] = cap // len(group)
+            draws[cell] = min(quotas[cell], populations[cell])
+        remaining = cap - sum(draws[cell] for cell in group)
+        for cell in group:
+            extra = min(remaining, populations[cell] - draws[cell])
+            draws[cell] += extra
+            remaining -= extra
+    remaining = 40 - sum(draws[cell] for cell in within)
+    for cell in within:
         extra = min(remaining, populations[cell] - draws[cell])
         draws[cell] += extra
         remaining -= extra
     sample, summary = [], {}
-    for cell in CELLS:
+    for cell in cells:
         n, population = draws[cell], populations[cell]
         probability = n / population if population else None
         summary[cell] = {"population": population, "drawn": n, "sampling_fraction": probability,
                          "inclusion_probability": probability, "census": n == population and n > 0,
-                         "under_30": cell in CROSS_CELLS and 0 < population < 30,
-                         "under_initial_quota": 0 < population < (30 if cell in CROSS_CELLS else 20)}
+                         "under_30": cell not in within and 0 < population < 30,
+                         "under_initial_quota": 0 < population < quotas[cell]}
         if n:
             rows = query_rows(db, """SELECT * FROM frame WHERE cell = ?
                 ORDER BY sha256(concat(?, ':', source_post_id)), source_post_id LIMIT ?""",
@@ -159,7 +184,7 @@ def _add_text(db, sample, chunks):
                    actor_text_status="recovered" if actor else "missing")
 
 
-def _publish_sample(sheets, keys, sample, manifest):
+def _publish_sample(sheets, keys, sample, manifest, names):
     topic, mode = manifest["topic"], manifest["teammate_mode"]
     teammate_size = len(sample) if mode == "all" else (len(sample) + 1) // 2
     teammate_rows = Random(seed_for(SEED, topic, "double-code")).sample(range(len(sample)), teammate_size)
@@ -168,6 +193,7 @@ def _publish_sample(sheets, keys, sample, manifest):
     with TemporaryDirectory(dir=keys) as staging:
         staging = Path(staging)
         manifest["coders"] = {}
+        manifest["coder_names"] = names
         for coder, indices in zip(CODERS, (list(range(len(sample))), sorted(teammate_rows)), strict=True):
             Random(seed_for(SEED, topic, coder, "sheet order")).shuffle(indices)
             sheet_rows, key_rows = [], []
@@ -179,49 +205,67 @@ def _publish_sample(sheets, keys, sample, manifest):
                                    **{field: spreadsheet_text(IDENTIFIER.sub("[redacted]", row[field]))
                                       for field in ("actor_text", "target_text")}})
                 key_rows.append({"display_id": display, **{field: row[field] for field in KEY_FIELDS[1:]}})
-            write_csv(staging / f"{coder}.csv", SHEET_FIELDS, sheet_rows)
+            write_csv(staging / sheet_name(names[coder], "rq2", topic), SHEET_FIELDS, sheet_rows)
             write_csv(staging / f"{coder}_key.csv", KEY_FIELDS, key_rows)
             manifest["coders"][coder] = {"rows": len(indices),
                                          "keys_sha256": file_sha256(staging / f"{coder}_key.csv")}
+        supersede(sheets, [*sheets.glob(f"*__rq2__{topic}__fill_column_*.csv"),
+                           *(path for name in LEGACY.values() if (path := sheets / f"{name}.csv").is_file())],
+                  batch=staging.name)
+        supersede(keys, [*keys.glob("*_key.csv"), *keys.glob("sample.json")], batch=staging.name)
         for coder in CODERS:
-            (staging / f"{coder}.csv").replace(sheets / f"{coder}.csv")
+            name = sheet_name(names[coder], "rq2", topic)
+            (staging / name).replace(sheets / name)
             (staging / f"{coder}_key.csv").replace(keys / f"{coder}_key.csv")
     write_json(keys / "sample.json", manifest)
 
 
-def generate_sheets(paths, topic, stance, mode, plan_digest, *, source=None):
+def generate_sheets(paths, topic, stance, mode, plan_digest, *, source=None, proximity=None, users=None, minimum=None,
+                    roster=None):
     source = source or paths
+    names = (load_roster() if roster is None else roster)["rq2"]
     sheets, keys = directories(paths, topic)
     interactions, pass2_manifest, pass2_digest = retained_source(source, topic)
     design = {"topic": topic, "seed": SEED, "teammate_mode": mode, "plan_sha256": plan_digest,
               "stance_sha256": file_sha256(stance), "pass2_manifest_sha256": pass2_digest}
+    if proximity is not None:
+        design.update(overlap_stratified=True, proximity_sha256=file_sha256(proximity))
     manifest_path = keys / "sample.json"
     with run_lock(keys):
         if manifest_path.exists():
             existing = read_json(manifest_path)
             if any(existing.get(key) != value for key, value in design.items()):
                 raise ValueError("An RQ2 sample already exists for a different input or allocation")
-            for coder in CODERS:
-                _keys(keys, coder, existing)
-                if not (sheets / f"{coder}.csv").is_file():
-                    raise ValueError("Restore the original blank RQ2 sheet from private storage")
-            return existing
-        if (any((sheets / f"{coder}.completed.csv").exists() for coder in CODERS)
+            if existing.get("coder_names", names) == names:
+                for coder in CODERS:
+                    _keys(keys, coder, existing)
+                    filename = (sheet_name(names[coder], "rq2", topic) if "coder_names" in existing
+                                else f"{LEGACY[coder]}.csv")
+                    if not (sheets / filename).is_file():
+                        raise ValueError("Restore the original blank RQ2 sheet from private storage")
+                return existing
+            if any(coding_return(paths, topic, role, person, required=False)
+                   for role, person in existing["coder_names"].items()):
+                check_assignment(existing, names)
+        if (any(coding_return(paths, topic, role, person, required=False) for role, person in names.items())
+                or any(has_labels(path, VARIABLES) for path in sheets.glob(f"*__rq2__{topic}__fill_column_*.csv"))
                 or any((keys / filename).exists() for filename in ("pre_adjudication.json", "adjudication.csv",
                                                                    "evaluation.json"))):
             raise ValueError("Restore the RQ2 sample and keys for the existing labels before proceeding")
         with TemporaryDirectory(dir=keys) as spill, duckdb.connect(config={
             "threads": 4, "memory_limit": "5GB", "temp_directory": spill,
         }) as db:
-            _prepare_frame(db, interactions, stance)
-            sample, counts = _draw_cells(db, topic)
+            _prepare_frame(db, interactions, stance, proximity, users, minimum)
+            sample, counts = _draw_cells(db, topic, by_overlap=proximity is not None)
             if not sample:
                 raise ValueError(f"No retained reply or quote with two binary side labels for {topic}")
             _add_text(db, sample, authored_chunks(source, pass2_manifest))
         if file_sha256(stance) != design["stance_sha256"]:
             raise ValueError("The stance interface changed while generating RQ2 sheets")
+        if proximity is not None and file_sha256(proximity) != design["proximity_sha256"]:
+            raise ValueError("The proximity interface changed while generating RQ2 sheets")
         manifest = design | {"cells": counts, "rows": len(sample)}
-        _publish_sample(sheets, keys, sample, manifest)
+        _publish_sample(sheets, keys, sample, manifest, names)
         return manifest
 
 
@@ -237,8 +281,9 @@ def _read_csv(path, fields):
 
 
 def _keys(keys, coder, manifest):
-    path = keys / f"{coder}_key.csv"
-    expected = manifest["coders"][coder]
+    path = key_path(keys, coder)
+    records = manifest["coders"]
+    expected = records[coder] if coder in records else records[LEGACY[coder]]
     if file_sha256(path) != expected["keys_sha256"]:
         raise ValueError(f"{path.name} differs from the RQ2 sample manifest")
     rows = _read_csv(path, KEY_FIELDS)
@@ -247,9 +292,15 @@ def _keys(keys, coder, manifest):
     return rows
 
 
-def _completed(sheets, coder, keys):
-    name = f"{coder}.completed.csv"
-    rows = _read_csv(sheets / name, SHEET_FIELDS)
+def coding_return(paths, topic, coder, person, *, required=True):
+    sheets, _ = directories(paths, topic)
+    return return_path(paths, person, "rq2", topic, legacy_names(coder), sheets, fields=VARIABLES,
+                       required=required, warn=required)
+
+
+def _completed(path, keys):
+    name = path.name
+    rows = _read_csv(path, SHEET_FIELDS)
     labels = {row["display_id"]: {field: row[field].strip() for field in VARIABLES} | {"notes": row["notes"]}
               for row in rows}
     if len(rows) != len(labels) or labels.keys() != {row["display_id"] for row in keys}:
@@ -267,13 +318,13 @@ def _adjudication(keys, pairs):
     destination = keys / "adjudication.csv"
     if destination.exists():
         return
-    fields = ("harry_display_id", "teammate_display_id", *(f"{coder}_{variable}"
+    fields = ("coder_A_display_id", "coder_B_display_id", *(f"{coder}_{variable}"
               for coder in (*CODERS, "adjudicated") for variable in VARIABLES), "notes")
     rows = []
-    for harry, teammate in pairs:
-        if any(harry[field] != teammate[field] for field in VARIABLES):
-            rows.append({"harry_display_id": harry["display_id"], "teammate_display_id": teammate["display_id"],
-                         **{f"{coder}_{field}": row[field] for coder, row in zip(CODERS, (harry, teammate), strict=True)
+    for first, second in pairs:
+        if any(first[field] != second[field] for field in VARIABLES):
+            rows.append({"coder_A_display_id": first["display_id"], "coder_B_display_id": second["display_id"],
+                         **{f"{coder}_{field}": row[field] for coder, row in zip(CODERS, (first, second), strict=True)
                             for field in VARIABLES}})
     with TemporaryDirectory(dir=keys) as scratch:
         staged = Path(scratch) / destination.name
@@ -281,32 +332,43 @@ def _adjudication(keys, pairs):
         staged.replace(destination)
 
 
-def evaluate(paths, topic):
+def evaluate(paths, topic, *, roster=None):
     from .rq2_stats import statistics
 
-    sheets, keys = directories(paths, topic)
+    names = (load_roster() if roster is None else roster)["rq2"]
+    _, keys = directories(paths, topic)
     manifest_path = keys / "sample.json"
-    manifest = read_json(manifest_path)
-    digest = file_sha256(manifest_path)
     snapshot_path = keys / "pre_adjudication.json"
     report_path = keys / "evaluation.json"
     with run_lock(keys):
+        manifest = read_json(manifest_path)
+        check_assignment(manifest, names)
+        receipt = keys / "evaluation_receipt.json"
+        if receipt.is_file():
+            check_assignment(read_json(receipt), names)
+        digest = file_sha256(manifest_path)
         key_rows = {coder: _keys(keys, coder, manifest) for coder in CODERS}
         if snapshot_path.exists():
             snapshot = read_json(snapshot_path)
+            check_assignment(snapshot, names)
             if snapshot["sample_sha256"] != digest:
                 raise ValueError("The preserved RQ2 labels belong to a different sample")
         else:
             if (keys / "adjudication.csv").exists() or report_path.exists():
                 raise ValueError("Restore the archived RQ2 pre-adjudication labels before evaluating")
-            snapshot = {"sample_sha256": digest,
-                        "labels": {coder: _completed(sheets, coder, key_rows[coder]) for coder in CODERS}}
+            snapshot = {"sample_sha256": digest, "coder_names": names,
+                        "labels": {coder: _completed(coding_return(paths, topic, coder, names[coder]), key_rows[coder])
+                                   for coder in CODERS}}
             write_json(snapshot_path, snapshot)
-        first, second = ({_event(row): row | snapshot["labels"][coder][row["display_id"]] for row in key_rows[coder]}
-                         for coder in CODERS)
+        labels = snapshot["labels"]
+        by_role = {role: labels[role] if role in labels else labels[LEGACY[role]] for role in CODERS}
+        first, second = ({_event(row): row | by_role[role][row["display_id"]] for row in key_rows[role]}
+                         for role in CODERS)
         pairs = [(first[event], label) for event, label in second.items()]
         report = statistics(manifest, list(first.values()), pairs)
         write_json(report_path, report)
+        write_json(receipt, {"stage": "rq2", "topic": topic, "coder_names": names, "sample_sha256": digest,
+                             "labels_sha256": file_sha256(snapshot_path)})
         _adjudication(keys, pairs)
         return report
 
@@ -319,11 +381,15 @@ def run_cli(args):
         return
     topics = (args.topic,) if args.topic else TOPICS
     if args.target == "rq2-sheets":
+        from .analysis_inputs import require_analysis_inputs
+        from .proximity import require_proximity
+
         plan_digest = frozen_plan(PROJECT_ROOT)
         if args.stance is not None and args.topic is None:
             raise ValueError("--stance requires a single --topic")
     source = load_paths()
     paths = coding_paths(source)
+    roster = load_roster()
     if args.target == "rq2-sheets":
         stances = {topic: args.stance or stance_path(paths, topic) for topic in topics}
         if args.topic is None:
@@ -337,15 +403,21 @@ def run_cli(args):
         for topic in stances:
             require_topic_decision(plan, topic)
         for topic, stance in stances.items():
-            manifest = generate_sheets(paths, topic, stance, args.teammate, plan_digest, source=source)
+            inputs = require_analysis_inputs(topic, stance, require_g2=True)
+            inputs.stance_rows()  # Validate binary labels against reserved evidence before sampling.
+            proximity, _ = require_proximity(source, topic, PROJECT_ROOT, inputs.provenance["pass2_manifest_sha256"])
+            manifest = generate_sheets(paths, topic, inputs.stance, args.teammate, plan_digest, source=source,
+                                       proximity=proximity, users=inputs.users, minimum=inputs.min_evidence,
+                                       roster=roster)
             counts = manifest["coders"]
-            print(f"{topic}: {counts['harry']['rows']} Harry rows, {counts['teammate']['rows']} teammate rows")
+            print(f"{topic}: " + ", ".join(f"{counts.get(role, counts.get(LEGACY[role]))['rows']} {role} rows"
+                                          for role in CODERS))
     else:
         if args.topic is None:
             topics = tuple(topic for topic in topics if (directories(paths, topic)[1] / "sample.json").is_file())
             if not topics:
                 raise ValueError("No private RQ2 samples to evaluate")
         for topic in topics:
-            report = evaluate(paths, topic)
+            report = evaluate(paths, topic, roster=roster)
             print(f"{topic}: {report['paired_rows']} paired pre-adjudication rows; "
                   f"{directories(paths, topic)[1] / 'evaluation.json'}")

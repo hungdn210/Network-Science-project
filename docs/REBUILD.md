@@ -1,6 +1,6 @@
 # Rebuild the results
 
-Use a fresh checkout of the submitted revision, or extract the code archive and the synthetic fixture into the same empty directory. Obtain the private submission separately through the course submission channel. The code and fixture can be used on their own to exercise the pipeline on invented data.
+Claudio performs the independent clean-machine rebuild. Use a fresh checkout of the submitted revision, or extract the code archive and the synthetic fixture into the same empty directory. Obtain the private submission separately through the course submission channel. The code and fixture can be used on their own to exercise the pipeline on invented data.
 
 ## 1. Set up the environment
 
@@ -13,6 +13,8 @@ uv sync --locked
 uv run --locked python --version
 uv run --locked python -m wtad test
 ```
+
+Run `uv run --locked python -m wtad test --env-matrix` to check test isolation. It runs the default suite twice with temporary data roots, first with a nonexistent path and then with a directory laid out like the release. Both runs must pass. The check uses no downloaded data and leaves the invoking shell's environment intact.
 
 For the fixture, allow a few gigabytes for Python, wheels and their caches. The T20 synthetic targets took about 19 minutes in total, chiefly for the bridge simulation. For the full run, use an SSD with **at least 200 GB available** as a planning allowance for the download, assembly, extraction and Pass 2 scratch. The raw release is about 22 GB and the recorded full Pass 1 Parquet is about 30 GB. Use a machine with about **16 GB RAM** as the reference configuration. The initial full rebuild takes most of a working day before any reruns. Download time depends on the connection. Budget separately for the production nulls and sensitivity runs, which depend on the frozen topic and workload. [T20 fixture log](task_reports/T20.md#fresh-copy-log) · [T3e measurements and planning allowances](task_reports/T3e.md#full-run-after-merge) · [T4 measurements](task_reports/T4.md) · [T19 runtime projections](task_reports/T19.md#runtime-estimates)
 
@@ -77,6 +79,23 @@ uv run --locked python -m wtad pass2
 
 The prefix replay generates the historical prefix reconciliation separately. For a report reference containing only the full result, start at `pass1 --workers 4`. If the analyst needs to recreate the T3e prefix Pass 2 audit, run `pass2 --limit-members 2000 --trial-suffix tthreee` before the full Pass 2. Extraction can resume with identical inputs and configuration. Investigate any reconciliation stop before proceeding. [Data contract](data_contract.md)
 
+### Issue new coding sheets
+
+Use the [frozen coder roster](../config/coders.toml) for replay. For an initial handoff, Nicola receives the pilot, development reliability and development training sheets. Claudio receives the pilot and development reliability sheets. Harry receives the topicality sheets and hand traces from the existing full Pass 2. From main on the approved machine, point `WTAD_CODING_ROOT` to the writable private root that already contains the old stance sheets and run the following.
+
+```powershell
+uv run --locked python -m wtad stance-sheets --stage pilot
+if ($LASTEXITCODE -ne 0) { throw 'Pilot sheet generation failed' }
+uv run --locked python -m wtad stance-sheets --stage dev
+if ($LASTEXITCODE -ne 0) { throw 'Development sheet generation failed' }
+uv run --locked python -m wtad coding-outboxes --require-initial
+if ($LASTEXITCODE -ne 0) { throw 'Outbox build failed' }
+```
+
+The stance commands archive blank superseded templates and their matching keys in separate `_superseded/` folders under each stage and topic. Nicola is coder A and Claudio is coder B for held-out stance and RQ2. Run `coding-outboxes` after generating held-out, supplementary verification or RQ2 sheets to refresh the private handoff folders. Send each coder only their own `derived/outbox/<person>/` folder and have them return the original filenames under `derived/inbox/<person>/`. Keep the source templates, keys and receipts in the analyst's private workspace. Copy only aggregate `evaluation.json` files or `topicality_<topic>_evaluation.json` into published results.
+
+Legacy `harry.csv` and `teammate.csv` returns, including `.completed.csv` variants, are accepted as coder A and coder B with a warning. With the original sample and keys active, place the files in the assigned person's `derived/inbox/<person>/<stage>/<topic>/` folder or restore the original legacy stage folders. Each return must match the display IDs of its original sample.
+
 ## 4. Restore the frozen private inputs and rebuild the report
 
 The submission owner supplies `private/manifest.json` and the files it lists. These contain the frozen derived interfaces, original coding exports with text and notes removed, and the frozen API timing records. Retained Parquet and keys use pseudonyms from the pinned published archive and masked display tokens. API rows use separate keyed digests. The recipient needs no platform handles, DIDs, post text, key secrets or live API credentials. Keep the reference bundle read-only and restore its members into the private working roots. The local archive-derived text created by Pass 1 stays on the rebuild machine in its private data directory.
@@ -89,8 +108,9 @@ The inventory has a `schema_version` of `1` and a `files` object keyed by paths 
 | `derived-tables/pass2/` | Frozen full `pass2_manifest.json` plus both topics' `interactions_*.parquet` and `users_*.parquet`. After regenerating the public Pass 2 audit, restore these files together into `wtad-data/derived/pass2/` to match the hashes used by the annotations. |
 | `derived-tables/stance_keys/model/<topic>/` | Approved `stance_<topic>_tfidf_logreg.parquet` and `predictions.json`. Restore under `wtad-coding/derived/stance_keys/model/<topic>/`. |
 | `annotations/stance_keys/`, `annotations/stance_sheets/` | Original `sample.json` files, key CSVs, pre-adjudication snapshots and any required completed label CSVs. Copy these directory trees under `wtad-coding/derived/`. Preserve original column names, row order and key CSV bytes. Clear the `text` field of completed sheets before packaging. |
+| `annotations/inbox/<person>/` | Named stance or topicality returns needed to replay an evaluation. Restore under `wtad-coding/derived/inbox/<person>/`. Clear each `text` field before packaging. |
 | `annotations/rq2_keys/`, `annotations/rq2_sheets/` | `sample.json`, both coder keys, `pre_adjudication.json` with each `notes` value blank, and the original blank sheet headers. Copy these trees under `wtad-coding/derived/`. Include both coder files even if the blank sheet CSVs contain only headers. |
-| `annotations/coding_returns/` | The original Pass 2 receipt and the archived topicality key and completed CSV per reported topic, with the text field blank. Restore under `wtad-coding/derived/coding_returns/`. |
+| `annotations/coding_returns/` | The original Pass 2 receipt and the archived topicality key per topic. Include a completed CSV with the text field blank for legacy returns. Restore under `wtad-coding/derived/coding_returns/`. |
 | `api-samples/*.csv` | Frozen request-level and record-level sample rows, typically `random_baseline_requests.csv` and `random_baseline_records.csv`. Use `account_key` and `request_status` in the request table. Use `account_key`, `record_key`, `layer` and `in_window` in the records table. Optional fields are `subject_key`, `recovery_status`, `retrieved_at_utc`, `created_at_utc`, `subject_created_at_utc`, `record_time_utc`, `subject_time_utc`, `clock_difference_seconds` and `lag_seconds`. Use lowercase `yes` or `no`, `ok`, `empty` or `error`, and `recovered` or `missing` for the respective flags. Tokens must use a prefix such as `account_` followed by a 64-character lowercase hex digest. |
 
 Include any completed `verify_0001` and later verification stages with the other stance coding stages. Preserve each sample manifest, the two keys and the pre-adjudication snapshot. Clear post text from any included completed CSV as for other stance returns.
@@ -123,11 +143,13 @@ uv run --locked python scripts/api_timing_audit.py ../submission/private/api-sam
 
 `all` checks the frozen plan and topic, resumes the original RQ2 sample, and rebuilds RQ1, sensitivities, RQ3 and RQ2 in that order. It draws figures and refreshes the result manifest. With GNU Make, the equivalent is `make all ALL_ARGS="--teammate ALLOCATION"`. For pilot or development validation cited in the report, use the same aggregate copy command with the corresponding `pilot` or `dev_reliability` directory and a `pilot` or `dev` output suffix. If the final report includes S1, also run `uv run --locked python -m wtad supporting --s1 --topic TOPIC --coverage-exclusions ../wtad-coding/derived/diagnostics/release_omission_accounts.txt`. Rebuild any approved replications in separate output workspaces since the analysis targets reuse primary filenames. The [exhibit list](../report/slides/figures.md) records which result producers and exhibit renderers are ready.
 
-After archiving both original held-out returns, run `python -m wtad stance-verify --topic TOPIC` to check the verified minority count and independently weighted precision. If the count is short, add `--next-batch-size 25` to generate both blind sheets for up to 25 additional eligible users. Save the returns as `harry.completed.csv` and `teammate.completed.csv` beside their batch templates and rerun the command. Each account contributes at most once. The held-out precision denominator stays fixed across batches. The private aggregate receipt lives at `derived/stance_keys/heldout/TOPIC/verification/minority_verification.json`. Production RQ1 includes the check when the held-out snapshot and canonical predictions are available. During a tie, verify both sides.
+After archiving both original held-out returns, run `python -m wtad stance-verify --topic TOPIC` to check the verified minority count and independently weighted precision. If the count is short, add `--next-batch-size 25` to generate both blind sheets for up to 25 additional eligible users. Run `coding-outboxes` and collect both returns in the coders' inboxes under the issued names before rerunning the verification command. Each account contributes at most once. The held-out precision denominator stays fixed across batches. The private aggregate receipt lives at `derived/stance_keys/heldout/TOPIC/verification/minority_verification.json`. Production RQ1 includes the check when the held-out snapshot and canonical predictions are available. During a tie, verify both sides.
 
 ## 5. Compare the fresh outputs
 
 Keep the submitted manifest and the submitted JSON in the sibling `reference/results/` tree. Use that manifest as the baseline, even if `all` generated a local manifest. Rerun `results-manifest` after all supporting results and figures are in place.
+
+To refresh the CP1 design C feasibility figures, run `uv run --locked python -m wtad follow-index`, then run `uv run --locked python -m wtad proximity --topic TOPIC` for each topic. Each proximity run registers its public `results/proximity_feasibility_<topic>.json` in `results/MANIFEST.json`. Run `uv run --locked python -m wtad cp1-brief` to render the new counts in the handout.
 
 ```sh
 uv run --locked python -m wtad rebuild-check --manifest ../reference/results/MANIFEST.json

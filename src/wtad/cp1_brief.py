@@ -130,7 +130,43 @@ def _deciding(reports):
     return rows
 
 
-def _replication_question(reports):
+def _design_c_feasibility(results):
+    lines = ["**Design C feasibility before labelling (k = 3).**", ""]
+    for topic, label in TOPICS.items():
+        report = _load(results, f"proximity_feasibility_{topic}")
+        if report is None or report["topic"] != topic or report["primary_k"] != 3:
+            lines.append(f"- {label} is awaiting the k = 3 proximity aggregate.")
+            continue
+        cohort = report["evidence_eligible_common_cohort"]
+        matched = cohort["same_post"]["reply+repost"]
+        pooled = cohort["pairs"]["pooled"]
+        pairs, scorable = pooled["pairs"], pooled["coverage"]["scorable"]
+        post_count = matched["matched"]["posts"]
+        post_noun = "post" if post_count == 1 else "posts"
+        coverage = (f"Scorable share of directed pairs was {scorable / pairs:.2%} ({scorable:,} of {pairs:,})."
+                    if pairs else "No directed pairs were available to score.")
+        line = (
+            f"- {label} matched {post_count:,} {post_noun} across replies and reposts. "
+            f"In each layer, both strata had ≥1 reactor on "
+            f"{matched['both_strata_at_least_one']['posts']:,} of those posts and ≥2 on "
+            f"{matched['both_strata_at_least_two']['posts']:,}. {coverage}"
+        )
+        if topic == "russia_ukraine":
+            line += " Russia–Ukraine supports only pair-level and pooled decompositions."
+        lines.append(line)
+    return lines
+
+
+RESEARCH_QUESTIONS = (
+    "**RQ1.** On the same Bluesky post, do replies connect people with opposing stances more often than reposts do? "
+    "Quote is the secondary contrast.",
+    "**RQ2.** How much of that gap reflects differences in the follow overlap of the pairs each layer reaches, "
+    "and how much remains when pairs have comparable follow overlap?",
+    "**RQ3.** Do the remaining low-overlap cross-stance links concentrate on a few accounts, tested on held-out pairs?",
+)
+
+
+def _replication_coverage(reports):
     if reports is None:
         return f"Common-cohort counts {PENDING}."
     deciding = reports["deciding_number_v0"]
@@ -144,9 +180,7 @@ def _replication_question(reports):
     if israel:
         comparison = (f"{russia_topic}'s pre-labelling cohort is {100 * russia / israel:.0f}% "
                       f"the size of {israel_topic}'s")
-    return (f"{comparison} (k = {k}: {russia:,} vs {israel:,} common-cohort accounts). "
-            "If the minority side is very small, should we keep it as a replication, "
-            "narrow it to a two-layer question, or drop it?")
+    return f"{comparison} (k = {k}: {russia:,} vs {israel:,} common-cohort accounts)."
 
 
 def write_brief(results: Path, checkpoints: Path, *, demo: bool) -> int:
@@ -161,11 +195,14 @@ def write_brief(results: Path, checkpoints: Path, *, demo: bool) -> int:
     lines = [
         "# CP1 · Monday 7 December 2026 · TA check-in" + (" · DEMO" if demo else ""), "",
         *(["**DEMO — prefix only.** The coverage audit refers to the full release.", ""] if demo else []),
-        "**Question.** How often do Bluesky interactions cross stances by layer and on shared posts, "
-        "what do cross-side replies and quotes mean, and do bridge accounts recur on held-out links?",
+        *RESEARCH_QUESTIONS, "",
         "**Design.** Compare directed pairs on one labelled cohort against a fixed-degree null. Code reserved "
         "authored evidence on an immediate Gaza ceasefire or continued military assistance to Ukraine. "
         "Share only aggregates.", "",
+        "**Two estimands.** Distinct directed pairs explain the pooled gap. The same-post headline uses "
+        "Kitagawa on pooled reactors after weighting each shared post equally within each layer.",
+        "The follow snapshot is undated. The difference in crossing rates at comparable follow overlap is "
+        "descriptive. Influence, homophily and shared environment can give the same pattern (L11, pp. 20–23).", "",
         "**Data freeze.** Failla–Rossetti v3 (Zenodo 14669616), 29 November 2026. "
         "Eight files verified against publisher MD5s (21,957,105,933 bytes).",
         f"**Reconciliation.** {_reconciliation(pass1)}", "",
@@ -177,6 +214,7 @@ def write_brief(results: Path, checkpoints: Path, *, demo: bool) -> int:
         "Both means the reactor and target author meet k = 3. Actors only applies k to the reactor. "
         "Early excludes the last 14 publication days.",
         "", *_deciding(reports), "",
+        *([*_design_c_feasibility(results), ""] if not demo else []),
         f"**Full-release coverage.** {_coverage(audit)}", "",
         "**Three-edge example.** A₁ reposts B₁ four times and A₂ once. B₁ reposts B₂ once. "
         "Crossing is 1/3 directed pairs or 4/6 events.",
@@ -186,13 +224,13 @@ def write_brief(results: Path, checkpoints: Path, *, demo: bool) -> int:
         "precision, predicted common-cohort "
         "minority counts and a blinded interval-width projection. The matched-post count on the labelled "
         "cohort sets the scope of the same-post comparison.", "",
-        "**Questions for the instructors**", "",
-        "1. Do the stance propositions and any narrowing fit the registered project?",
-        "2. Is the Failla v3 dataset acceptable with an empty licence field?",
-        "3. Is our handling of political labels sufficient (pseudonymised, aggregates only, no quotations)?",
-        "4. Do you approve the API samples (public endpoints, hashed identifiers, deletion path)?",
-        "5. Does this check-in count as our first checkpoint, and which session should we use for the second?",
-        f"6. {_replication_question(reports)}",
+        f"**Blinded coverage.** {_replication_coverage(reports)}",
+        "If both topics pass G2, Israel–Palestine is primary and Russia–Ukraine is a replication. "
+        "If one passes, run design C on that topic. If neither passes, follow-only becomes primary "
+        "and uses same-post overlap contrasts and held-out low-overlap bridges.", "",
+        "**Feedback and logistics**", "",
+        "- Feedback on the two estimands, follow-overlap measurement, and how we present the limitations.",
+        "- Archive licence clarification, privacy safeguards and checkpoint logistics.",
     ]
     if pending:
         lines.insert(2, "**Pass 2 aggregates pending.** The tables below mark unavailable stages.\n")

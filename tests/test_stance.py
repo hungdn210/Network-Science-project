@@ -3,6 +3,7 @@ import pytest
 
 from wtad import stance_model
 from wtad.cli import main
+from wtad.coding_roster import load_roster, sheet_name
 from wtad.config import DataPaths, load_project
 from wtad.pass1_state import run_lock
 from wtad.stance_eval import CODERS, COLLAPSED_LABELS, DEV_RELIABILITY_STAGE, evaluate_labels, gate_g2, gate_input, validation_report
@@ -33,7 +34,7 @@ def test_weighted_stance_statistics_and_abstention_denominators():
     assert precision["wilson_95"][0] < 1 / 3 < precision["wilson_95"][1]
     assert report["by_side"]["B"]["recall"]["denominator"] == 6
     assert report["kappa_reporting"]["status"] == "suppressed_sparse"
-    assert report["kappa_reporting"]["triggering_prevalence"]["first"]["B"]["estimate"] == 2 / 4
+    assert report["kappa_reporting"]["triggering_prevalence"][CODERS[0]]["B"]["estimate"] == 2 / 4
     assert report["cohens_kappa"]["estimate"] is None
     assert report["specific_agreement"]["B"]["estimate"] == pytest.approx(4 / 8)
     assert report["raw_agreement"]["wilson_95"][0] < 4 / 12 < report["raw_agreement"]["wilson_95"][1]
@@ -72,7 +73,7 @@ def test_gate_rejects_cross_side_statistics_at_every_input_boundary():
     sparse = validation_report(labels, teammate, topic=TOPIC, stage=DEV_RELIABILITY_STAGE, draws=100, seed=4)
     agreement = sparse["agreement"]["collapsed"]["unweighted"]
     assert agreement["labels"] == list(COLLAPSED_LABELS)
-    assert agreement["kappa_reporting"]["triggering_prevalence"]["second"]["not-assignable"]["numerator"] == 9
+    assert agreement["kappa_reporting"]["triggering_prevalence"][CODERS[1]]["not-assignable"]["numerator"] == 9
     assert agreement["specific_agreement"]["not-assignable"]["estimate"] == pytest.approx(18 / 19)
     gate = gate_g2(gate_input(sparse, OOF_PRECISION), feasibility, thresholds)
     assert gate["criteria"]["development_reliability"]["kappa_status"] == "suppressed_sparse"
@@ -152,17 +153,18 @@ def test_adjudication_and_edited_returns_do_not_change_saved_statistics(tmp_path
     _, key_dir = directories(paths, "pilot", TOPIC)
     rows = [{"user": i, "evidence_ids": [i + 100], "text": "=synthetic()" if i == 0 else "Synthetic.",
              "stratum": "other", "inclusion_probability": 1.0} for i in range(6)]
+    names = load_roster()["pilot"]
     with run_lock(key_dir):
-        publish_sample(paths, TOPIC, "pilot", "synthetic", rows, {}, CODERS, 4)
+        publish_sample(paths, TOPIC, "pilot", "synthetic", rows, {}, names, 4)
     sheets, _ = directories(paths, "pilot", TOPIC)
-    assert "'=synthetic()" in (sheets / "harry.csv").read_text(encoding="utf-8-sig")
-    complete(paths, "pilot", TOPIC, "harry", lambda row: "A" if int(row["user"]) < 3 else "B")
-    complete(paths, "pilot", TOPIC, "teammate", lambda row: "A" if int(row["user"]) < 2 else "B")
+    assert "'=synthetic()" in (sheets / sheet_name(names[CODERS[0]], "pilot", TOPIC)).read_text(encoding="utf-8-sig")
+    complete(paths, "pilot", TOPIC, CODERS[0], lambda row: "A" if int(row["user"]) < 3 else "B")
+    complete(paths, "pilot", TOPIC, CODERS[1], lambda row: "A" if int(row["user"]) < 2 else "B")
     settings = Settings.load()
     before = evaluate_sheets(paths, TOPIC, "pilot", settings)
     adjudication = key_dir / "adjudication.csv"
     adjudication.write_text("separate adjudication", encoding="utf-8")
-    complete(paths, "pilot", TOPIC, "teammate", lambda row: "neutral")
+    complete(paths, "pilot", TOPIC, CODERS[1], lambda row: "neutral")
     assert evaluate_sheets(paths, TOPIC, "pilot", settings) == before
     assert adjudication.read_text(encoding="utf-8") == "separate adjudication"
 

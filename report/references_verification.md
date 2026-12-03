@@ -15,11 +15,13 @@ The table covers every entry in `references.bib`. Conference and journal years f
 | `conoverArchive` | [10.5281/zenodo.4589065](https://doi.org/10.5281/zenodo.4589065) | Title, dataset creator order, year, repository via DOI CSL metadata | VERIFIED |
 | `failla2024` | [10.1371/journal.pone.0310330](https://doi.org/10.1371/journal.pone.0310330) | Title, author order, year, journal via DOI CSL metadata | VERIFIED |
 | `faillaArchive` | [10.5281/zenodo.14669616](https://doi.org/10.5281/zenodo.14669616) | Title, creator order, year, repository via DOI CSL metadata. Release version from the accession receipt. | VERIFIED |
+| `faillaMesinaRossetti2026` | [arXiv:2610.01971v1](https://arxiv.org/abs/2610.01971v1) | Title, author order, 1 October 2026 version date, and preprint status via arXiv | VERIFIED |
 | `flaxman2016` | [10.1093/poq/nfw006](https://doi.org/10.1093/poq/nfw006) | Title, author order, year, journal via Crossref | VERIFIED |
 | `kitsak2010` | [10.1038/nphys1746](https://doi.org/10.1038/nphys1746) | Title, author order, year, journal via Crossref | VERIFIED |
-| `liChen2026` | [10.1609/icwsm.v20i1.42705](https://doi.org/10.1609/icwsm.v20i1.42705) | Title, author order, year, proceedings via Crossref | VERIFIED |
+| `kitagawa1955` | [10.1080/01621459.1955.10501299](https://doi.org/10.1080/01621459.1955.10501299) | Title, author, year, journal, volume, issue and pages via Crossref | VERIFIED |
+| `liChen2026` | [10.1609/icwsm.v20i1.42705](https://doi.org/10.1609/icwsm.v20i1.42705) | Title, author order, year, proceedings, volume, issue, pages and methods abstract via Crossref | VERIFIED |
 | `mcpherson2001` | [10.1146/annurev.soc.27.1.415](https://doi.org/10.1146/annurev.soc.27.1.415) | Title, author order, year, journal via Crossref | VERIFIED |
-| `quelle2025` | [10.1371/journal.pone.0318034](https://doi.org/10.1371/journal.pone.0318034) | Title, author order, year, journal via Crossref | VERIFIED |
+| `quelle2025` | [10.1371/journal.pone.0318034](https://doi.org/10.1371/journal.pone.0318034) | Title, author order, year, journal, volume, issue and article number via Crossref | VERIFIED |
 | `salloum2025` | [arXiv:2506.03443v1](https://arxiv.org/abs/2506.03443v1) | Title, author order, version date, repository and preprint status via arXiv | VERIFIED |
 | `shalizi2011` | [10.1177/0049124111404820](https://doi.org/10.1177/0049124111404820) | Title, author order, year, journal via DOI CSL metadata | VERIFIED |
 | `wilson1927` | [10.1080/01621459.1927.10502953](https://doi.org/10.1080/01621459.1927.10502953) | Title, author order, year, journal via DOI CSL metadata | VERIFIED |

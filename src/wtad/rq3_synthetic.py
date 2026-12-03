@@ -255,8 +255,12 @@ def draw_figures(project=PROJECT_ROOT, *, real=False):
     from matplotlib.ticker import PercentFormatter
 
     report = json.loads((project / ("results/rq3.json" if real else RESULT)).read_text(encoding="utf-8"))
-    if not real:
+    low_overlap = real and "low_overlap_crossing" in report
+    if low_overlap:
+        report = report["low_overlap_crossing"]
+    elif not real:
         report = report["planted"]
+    contact = "low-overlap crossing" if low_overlap else "crossing"
     (project / "figures").mkdir(parents=True, exist_ok=True)
     fig, axes = plt.subplots(1, 2, figsize=(9.5, 4), sharey=True, layout="constrained")
     for ax, order in zip(axes, report["fold_orders"], strict=True):
@@ -267,12 +271,13 @@ def draw_figures(project=PROJECT_ROOT, *, real=False):
         ax.fill_between(x, low, high, color="#267e8b", alpha=0.18, label="Matched random 95% envelope")
         ax.plot(x, [row["mean"] for row in random], color="#267e8b", label="Matched random mean")
         ax.plot(x, [row["high_degree_retained_share"] for row in rows], "s--", color="#60567e", label="High degree")
-        ax.plot(x, [row["targeted_retained_share"] for row in rows], "o-", color="#b5492d", label="Cross-side partners")
+        ax.plot(x, [row["targeted_retained_share"] for row in rows], "o-", color="#b5492d",
+                label="Low-overlap cross-stance partners" if low_overlap else "Cross-side partners")
         ax.set(title=f"Train {order['training_fold']} · evaluate {order['evaluation_fold']}",
                xlabel="Eligible accounts removed", xticks=x, ylim=(0, 1))
         ax.xaxis.set_major_formatter(PercentFormatter(100))
         ax.yaxis.set_major_formatter(PercentFormatter(1))
-    axes[0].set_ylabel("Held-out crossing links retained")
+    axes[0].set_ylabel(f"Held-out {contact} links retained")
     axes[1].legend(loc="lower left", fontsize=8)
     save_figure(fig, project / ("figures/rq3_removal.png" if real else REMOVAL_FIGURE), dpi=170)
     plt.close(fig)
@@ -289,10 +294,10 @@ def draw_figures(project=PROJECT_ROOT, *, real=False):
                     label=f"{label} (Gini {gini:.2f})" if gini is not None else label)
         ax.plot(x, concentration["top_accounts_in_every_layer"][role]["pooled_pair_share"], ":", color="#60567e",
                 label="Top accounts shared by every layer")
-        ax.set(title=role.capitalize(), xlabel=f"Top share of crossing {role}", ylim=(0, 1), xlim=(0, 100))
+        ax.set(title=role.capitalize(), xlabel=f"Top share of {contact} {role}", ylim=(0, 1), xlim=(0, 100))
         ax.xaxis.set_major_formatter(PercentFormatter(100))
         ax.yaxis.set_major_formatter(PercentFormatter(1))
         ax.legend(loc="lower right", fontsize=8)
-    axes[0].set_ylabel("Share of crossing pairs")
+    axes[0].set_ylabel(f"Share of {contact} pairs")
     save_figure(fig, project / ("figures/rq3_concentration.png" if real else CONCENTRATION_FIGURE), dpi=170)
     plt.close(fig)

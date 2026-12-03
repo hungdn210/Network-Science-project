@@ -6,7 +6,8 @@ import numpy as np
 from scipy.stats import hypergeom
 
 from .agreement import agreement_report, kappa_interval, paired_kappa_draws
-from .rq2 import CELLS, CROSS_CELLS, SEED, VARIABLES, WITHIN_CELLS
+from .coding_roster import CODERS
+from .rq2 import CROSS_CELLS, SEED, VARIABLES, WITHIN_CELLS
 from .stance_sheets import seed_for
 
 BOOTSTRAP_DRAWS = 2000
@@ -26,7 +27,7 @@ def agreement(pairs, topic):
             rng = np.random.default_rng(seed_for(SEED, topic, variable, "kappa"))
             return kappa_interval(matrix, paired_kappa_draws(matrix, BOOTSTRAP_DRAWS, rng))
 
-        measured = agreement_report(matrix, labels, bootstrap)
+        measured = agreement_report(matrix, labels, bootstrap, coder_roles=CODERS)
         measured["raw_agreement"].update(agreed=int(matrix.trace()), paired=len(pairs))
         result[variable] = {
             "labels": list(labels), "confusion_matrix": matrix.tolist(),
@@ -70,41 +71,52 @@ def _estimate(counts, hits, cells, *, alpha):
             "ci_95": [sum(bound[i] for bound in bounds) / population for i in (0, 1)] if population else None}
 
 
-def statistics(manifest, harry, pairs):
+def statistics(manifest, primary, pairs):
     counts = manifest["cells"]
-    by_cell = {cell: [row for row in harry if row["cell"] == cell] for cell in CELLS}
+    strata = ("far", "near") if manifest.get("overlap_stratified") else ()
+    suffixes = tuple(f":{s}" for s in strata) or ("",)
+    cross_cells = tuple(base + suffix for base in CROSS_CELLS for suffix in suffixes)
+    within_cells = tuple(base + suffix for base in WITHIN_CELLS for suffix in suffixes)
+    cells = cross_cells + within_cells
+    by_cell = {cell: [row for row in primary if row["cell"] == cell] for cell in cells}
     for cell, rows in by_cell.items():
         if (len(rows) != counts[cell]["drawn"] or any(float(row["inclusion_probability"]) !=
                 counts[cell]["inclusion_probability"] for row in rows)):
             raise ValueError("The RQ2 event keys differ from their recorded sampling design")
-    estimates = {name: {} for name in (*CELLS, "overall", "cross_side", "within_side", "cross_minus_within")}
-    groups = {cell: (cell,) for cell in CELLS} | {
-        "overall": CELLS, "cross_side": CROSS_CELLS, "within_side": WITHIN_CELLS,
+    groups = {cell: (cell,) for cell in cells} | {
+        "overall": cells, "cross_side": cross_cells, "within_side": within_cells,
     }
+    contrasts = {"cross_minus_within": ("cross_side", "within_side")}
+    for stratum in strata:
+        cross, within = f"cross_side_{stratum}", f"within_side_{stratum}"
+        groups[cross] = tuple(cell for cell in cross_cells if cell.endswith(f":{stratum}"))
+        groups[within] = tuple(cell for cell in within_cells if cell.endswith(f":{stratum}"))
+        contrasts[f"cross_minus_within_{stratum}"] = cross, within
+    estimates = {name: {} for name in (*groups, *contrasts)}
     for variable, categories in OUTCOMES.items():
         for result in estimates.values():
             result[variable] = {}
         for category in categories:
             hits = {cell: sum(row[variable] == category for row in rows) for cell, rows in by_cell.items()}
-            for group, cells in groups.items():
-                estimates[group][variable][category] = _estimate(counts, hits, cells, alpha=.05)
-            cross, within = (estimates[group][variable][category]["estimate"]
-                             for group in ("cross_side", "within_side"))
-            contrast = {"estimate": None, "ci_95": None}
-            if cross is not None and within is not None:
-                # Simultaneous coverage across the two groups. Marginal pooled intervals above have 95% coverage.
-                cx = _estimate(counts, hits, CROSS_CELLS, alpha=.025)["ci_95"]
-                wi = _estimate(counts, hits, WITHIN_CELLS, alpha=.025)["ci_95"]
-                contrast = {"estimate": cross - within, "ci_95": [cx[0] - wi[1], cx[1] - wi[0]]}
-            estimates["cross_minus_within"][variable][category] = contrast
+            for group, group_cells in groups.items():
+                estimates[group][variable][category] = _estimate(counts, hits, group_cells, alpha=.05)
+            for name, (cross_group, within_group) in contrasts.items():
+                cross = estimates[cross_group][variable][category]["estimate"]
+                within = estimates[within_group][variable][category]["estimate"]
+                contrast = {"estimate": None, "ci_95": None}
+                if cross is not None and within is not None:
+                    cx = _estimate(counts, hits, groups[cross_group], alpha=.025)["ci_95"]
+                    wi = _estimate(counts, hits, groups[within_group], alpha=.025)["ci_95"]
+                    contrast = {"estimate": cross - within, "ci_95": [cx[0] - wi[1], cx[1] - wi[0]]}
+                estimates[name][variable][category] = contrast
     return {
-        "topic": manifest["topic"], "label_stage": "pre_adjudication", "primary_coder": "harry",
-        "teammate_mode": manifest["teammate_mode"], "paired_rows": len(pairs), "sampling": counts,
+        "topic": manifest["topic"], "label_stage": "pre_adjudication", "primary_coder": "coder_A",
+        "coder_B_allocation": manifest["teammate_mode"], "paired_rows": len(pairs), "sampling": counts,
         "methods": {"agreement": "Unweighted agreement. Use paired-row BCa intervals for eligible kappa "
                                  "or Wilson intervals for raw and category-specific agreement in sparse tables.",
-                    "proportions": "Inverse-probability weighted finite-frame rates from Harry's full sample",
+                    "proportions": "Inverse-probability weighted finite-frame rates from the coder_A sample",
                     "intervals": "Exact hypergeometric cell intervals, combined with Bonferroni bounds for pools "
                                  "and cross-minus-within differences, per category"},
         "agreement": agreement(pairs, manifest["topic"]),
-        "estimates": {"by_cell": {cell: estimates.pop(cell) for cell in CELLS}, **estimates},
+        "estimates": {"by_cell": {cell: estimates.pop(cell) for cell in cells}, **estimates},
     }

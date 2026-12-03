@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import shutil
 import tarfile
@@ -12,6 +13,7 @@ from tests.fixture.generate import fixture_rows, group_rows, write_fixture
 
 @pytest.hookimpl(tryfirst=True)
 def pytest_configure(config):
+    config.addinivalue_line("markers", "inherit_wtad_env: allow inherited WTAD_* variables for this test")
     # Pytest's default directory name depends on the username, which two Windows
     # identities can share. Give each session its own directory first.
     if config.option.basetemp is None:
@@ -19,6 +21,15 @@ def pytest_configure(config):
         base.mkdir()
         config.option.basetemp = str(base / "session")
         config.add_cleanup(lambda: shutil.rmtree(base))
+
+
+@pytest.fixture(autouse=True)
+def isolate_wtad_environment(monkeypatch, request):
+    if request.node.get_closest_marker("inherit_wtad_env"):
+        return
+    for name in list(os.environ):
+        if name.startswith("WTAD_"):
+            monkeypatch.delenv(name)
 
 
 @pytest.fixture

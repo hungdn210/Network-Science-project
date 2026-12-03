@@ -4,20 +4,24 @@
 
 ## Harry
 
-We’re asking how people on Bluesky interact across a policy divide. Do they cross it more often in replies, quotes or reposts? What do people say in those cross-side replies and quotes? Do the same accounts connect the sides on links we set aside?
+- **RQ1.** On the same Bluesky post, do replies connect people with opposing stances more often than reposts do? Quote is the secondary contrast.
+- **RQ2.** How much of that gap reflects differences in the follow overlap of the pairs each layer reaches, and how much remains when pairs have comparable follow overlap?
+- **RQ3.** Do the remaining low-overlap cross-stance links concentrate on a few accounts, tested on held-out pairs?
 
 The Failla–Rossetti archive lets us link a reaction to the post it targets. The table shows what’s left after we check those links, filter the target posts and set aside material for measuring stance. Most interaction records that appeared only in the publisher’s CSV came from accounts absent from the post archive. Their stances are unknown.
 
-For the topic decision, we’ll check whether independent coders can apply the stance rules and whether we have enough accounts on each side. To get a sense of precision, we’ll keep the network and the predicted size of each side fixed, shuffle the side assignments and see how wide the interval would typically be. The topic decision is still pending.
+The blinded gate checks whether independent coders can apply the stance rules and whether the network supplies enough evidence. If both topics pass, Israel–Palestine is primary and Russia–Ukraine replicates it. If one passes, we use that topic. If neither passes, we compare follow overlap on the same post and test low-overlap bridges without stance. We freeze the design Monday evening, before Tuesday’s gate.
 
 ## Teammate on network comparisons
 
-Our main comparison uses the same group of accounts for replies, quotes and reposts. In each layer, we count a connection from the person reacting to the author. Repeated reposts by the same account to the same author count as one connection, so each directed pair contributes once per layer.
+Our headline gives every shared post equal weight in each layer, then pools the weighted reactors for the decomposition. The separate pooled estimate counts each directed pair once per layer.
 
 Our reference networks shuffle who connects to whom while keeping each account’s incoming and outgoing degrees fixed. We’ll also compare reactions to the same post, which holds its text and author fixed. The comparison describes recorded reactions, and people still choose how to respond.
+
+We compare the number of shared followees among pairs with similar list sizes and check whether heavily followed accounts drive the pattern. Kitagawa describes the observed gap and the difference in crossing rates at comparable follow overlap. The snapshot is undated. Influence, homophily and shared environments can leave the same pattern. [Lecture eleven, pages twenty to twenty-three](../../UZH_master_materials/UZH_modules/Network%20Science/materials/Session%2011/L11_Social_Networks_2026-handout.pdf)
 
 ## Teammate on stance and conversation coding
 
 We look for an account’s position on an immediate ceasefire in Gaza or continued international military assistance to Ukraine. Sympathy for Ukrainian civilians alone leaves the policy position unclear. Independent coders use posts set aside for stance, so the reactions counted in the network stay separate from the evidence used to assign sides.
 
-We’ll read sampled replies and quotes to distinguish agreement, rebuttal and questions. We’ll also rank bridge accounts on one set of links and test whether they still connect the sides on a separate set. We’d like your guidance on the policy questions, what to do if a topic has too few accounts on one side, and what safeguards the course expects for using the archive.
+We’ll read sampled replies and quotes to distinguish agreement, rebuttal and questions. We’ll rank bridge accounts by low-overlap partners on one set of links and test concentration on a separate set. We welcome feedback on how clearly the design distinguishes the two estimands and their limitations.

@@ -14,6 +14,7 @@ import pytest
 from tests.fixture.generate import _post, _quote, _reply, _repost
 from tests.test_pass1 import fixture_git, prepare
 from wtad import cli
+from wtad.coding_roster import CODERS, load_roster, sheet_name
 from wtad.config import PROJECT_ROOT, load_pass1
 from wtad.pass1 import pass1_directory, run_pass1
 from wtad.pass1_reconcile import reconcile
@@ -183,7 +184,7 @@ def test_prefix_end_to_end_with_diagnostics(project, tmp_path, monkeypatch):
         assert deciding["5"]["actors_only"]["excluding_last_14_days"] == {"reply_and_repost": 2, "all_three_layers": 2}
         sheets = destination / "coding_sheets/DEMO_prefix"
         keys = destination / "coding_keys/DEMO_prefix"
-        coding = read_csv(sheets / f"topicality_{topic}.csv")
+        coding = read_csv(sheets / sheet_name(load_roster(project)["topicality"][CODERS[0]], "topicality", topic))
         key = read_csv(keys / f"topicality_{topic}_key.csv")
         assert set(coding[0]) == {"display_id", "text", "topical_yes_no"}
         assert [r["display_id"] for r in coding] == [r["display_id"] for r in key]
@@ -203,9 +204,10 @@ def test_prefix_end_to_end_with_diagnostics(project, tmp_path, monkeypatch):
     examples = read_csv(destination / "coding_sheets/DEMO_prefix/repost_text_mismatches.csv")
     assert {row["kind"] for row in examples} == {"mention_replacement_compatible", "other_text_difference"}
     assert not (paths.derived / "coding_sheets").exists()
-    original = (sheets / "topicality_israel_palestine.csv").read_bytes()
+    template = sheets / sheet_name(load_roster(project)["topicality"][CODERS[0]], "topicality", "israel_palestine")
+    original = template.read_bytes()
     run_pass2(paths, 4, **options)
-    assert original == (sheets / "topicality_israel_palestine.csv").read_bytes()
+    assert original == template.read_bytes()
     assert not list((paths.derived / "tmp").iterdir())
 
     results = project / "results"
@@ -221,7 +223,8 @@ def test_prefix_end_to_end_with_diagnostics(project, tmp_path, monkeypatch):
     topics = read_json(results / "deciding_number_v0.json")["topics"]
     israel = topics["israel_palestine"]["by_k"]["3"]["common_cohort_accounts"]
     russia = topics["russia_ukraine"]["by_k"]["3"]["common_cohort_accounts"]
-    assert f"(k = 3: {russia} vs {israel} common-cohort accounts). If the minority side is very small" in demo
+    assert f"(k = 3: {russia} vs {israel} common-cohort accounts)." in demo
+    assert "If neither passes, follow-only becomes primary" in demo
     assert "about a third" not in demo
     assert "Private synthetic" not in demo and "@@42" not in demo
 
@@ -287,4 +290,4 @@ def test_cp1_brief_marks_missing_full_results(tmp_path, monkeypatch):
     assert "**Join validity.** **PENDING**" in brief
     assert "| Israel–Palestine | **PENDING** | **PENDING** |" in brief
     assert "G1 passed. G2 pending." in brief
-    assert "6. Common-cohort counts **PENDING**." in brief
+    assert "**Blinded coverage.** Common-cohort counts **PENDING**." in brief
