@@ -19,7 +19,8 @@ def test_default_coder_roster():
     paired = {CODERS[0]: "Nicola", CODERS[1]: "Claudio"}
     assert load_roster() == dict.fromkeys(("pilot", "dev_reliability", "heldout", "rq2"), paired) | {
         "dev_training": {CODERS[0]: "Nicola"},
-        "topicality": {CODERS[0]: "Harry"},
+        "topicality": {CODERS[0]: "Nicola"},
+        "hand_traces": {CODERS[0]: "Harry"},
     }
 
 
@@ -41,6 +42,13 @@ def _switch(path, stage, old, new):
 def test_reliability_roles_refuse_the_same_person(roster_file, stage):
     _switch(roster_file, stage, 'coder_B = "Claudio"', 'coder_B = "nicola"')
     with pytest.raises(ValueError, match=f"{stage} requires different people"):
+        load_roster(roster_file.parents[1])
+
+
+def test_roster_requires_a_hand_trace_reviewer(roster_file):
+    before, _, _ = roster_file.read_text(encoding="utf-8").partition("[hand_traces]")
+    roster_file.write_text(before, encoding="utf-8")
+    with pytest.raises(ValueError, match="must define every coding stage"):
         load_roster(roster_file.parents[1])
 
 
@@ -115,6 +123,7 @@ def test_initial_outboxes_archive_legacy_templates_and_follow_a_roster_switch(tm
                                              "enriched_draws": {"strict": 1}}
         for layer in LAYERS:
             write_csv(topicality / f"hand_trace_{topic}_{layer}.csv", ("sample",), [{"sample": "fixture"}])
+    write_csv(topicality / "repost_text_mismatches.csv", ("sample",), [{"sample": "fixture"}])
     write_json(manifest_path, manifest)
 
     assert main(["stance-sheets", "--stage", "pilot"]) == 0
@@ -126,16 +135,26 @@ def test_initial_outboxes_archive_legacy_templates_and_follow_a_roster_switch(tm
         assert archived.read_bytes() == content
     outbox = paths.derived / "outbox"
     assert {name: len(list((outbox / name).glob("*.csv"))) for name in ("claudio", "nicola", "harry")} == {
-        "claudio": 4, "nicola": 6, "harry": 8}
+        "claudio": 4, "nicola": 8, "harry": 7}
     assert not list(outbox.rglob("*_key.csv"))
+    assert {p.name for p in (outbox / "harry").glob("*.csv")} == {
+        p.name for p in topicality.glob("hand_trace_*.csv")} | {"repost_text_mismatches.csv"}
+    for topic in TOPICS:
+        assert (outbox / "nicola" / sheet_name("Nicola", "topicality", topic)).read_bytes() == (
+            topicality / f"topicality_{topic}.csv").read_bytes()
     for person in ("Claudio", "Nicola", "Harry"):
         assert inbox(paths, person).is_dir()
         readme = (outbox / person.lower() / f"README_{person.upper()}.txt").read_text(encoding="utf-8")
         assert 5 <= len(readme.splitlines()) <= 10
-        assert f"derived/inbox/{person.lower()}/" in readme
+        assert ("Send the completed CSVs back to Harry through the private channel he used. "
+                f"Harry files them in derived/inbox/{person.lower()}/.") in readme
         assert "code independently" in readme.lower() and "after submitting" in readme
+        assert ("by Saturday 12 December" in readme) == (person == "Nicola")
+        assert (outbox / person.lower() / "TEAM_GUIDE_NICOLA_CLAUDIO.md").is_file() == (person != "Harry")
     for person in ("claudio", "nicola"):
         folder = outbox / person
+        assert (folder / "TEAM_GUIDE_NICOLA_CLAUDIO.md").read_bytes() == (
+            PROJECT_ROOT / "docs/TEAM_GUIDE_NICOLA_CLAUDIO.md").read_bytes()
         assert (folder / "codebook_v0.md").read_bytes() == (PROJECT_ROOT / "docs/codebook_v0.md").read_bytes()
         readme = (folder / f"README_{person.upper()}.txt").read_text(encoding="utf-8")
         assert "Friday 4 December at 20:00" in readme and "Sunday 6 December at 22:00" in readme
@@ -144,6 +163,27 @@ def test_initial_outboxes_archive_legacy_templates_and_follow_a_roster_switch(tm
             assert (folder / sheet_name(person, "dev", topic)).is_file() == (person == "nicola")
 
     topic = TOPICS[0]
+    issued = {}
+    for stage in ("pilot", "dev_reliability", "dev"):
+        for candidate in TOPICS:
+            sheets, keys = directories(paths, stage, candidate)
+            for template in sheets.glob("*__fill_column_label.csv"):
+                folder = outbox / template.name.split("__", 1)[0].lower()
+                copy = folder / template.name
+                assert template.read_bytes() == copy.read_bytes()
+                issued.update({template: template.read_bytes(), copy: copy.read_bytes()})
+            issued.update({key: key.read_bytes() for key in (*keys.glob("*_key.csv"), keys / "sample.json")})
+    complete(paths, "dev", topic, CODERS[0], lambda _: "A")
+    return_file = inbox(paths, "Nicola") / sheet_name("Nicola", "dev", topic)
+    issued[return_file] = return_file.read_bytes()
+    # Force a handoff refresh while keeping both the returned and unreturned source sheets.
+    old_readme = outbox / "nicola" / "README_NICOLA.txt"
+    old_readme.write_text("Earlier handoff", encoding="utf-8")
+    assert main(["coding-outboxes", "--require-initial"]) == 0
+    assert all(path.read_bytes() == content for path, content in issued.items())
+    archived, = outbox.glob("_superseded/*/nicola/README_NICOLA.txt")
+    assert archived.read_text(encoding="utf-8") == "Earlier handoff"
+
     a, b = [[tuple(row["evidence_ids"] for row in sample_keys(paths, stage, topic, role))
              for stage in ("pilot", "dev_reliability")] for role in CODERS]
     assert all(set(first) == set(second) and first != second for first, second in zip(a, b, strict=True))
@@ -168,10 +208,10 @@ def test_initial_outboxes_archive_legacy_templates_and_follow_a_roster_switch(tm
     with pytest.raises(ValueError, match="roster differs"):
         stance_workflow.evaluate_sheets(paths, topic, "pilot", Settings.load(), roster=roster)
 
-    topicality_return = inbox(paths, "Harry") / sheet_name("Harry", "topicality", topic)
+    topicality_return = inbox(paths, "Nicola") / sheet_name("Nicola", "topicality", topic)
     write_csv(topicality_return, ("display_id", "text", "topical_yes_no"),
               [{"display_id": "fixture", "text": "", "topical_yes_no": "yes"}])
     report = evaluate_topic(paths, topic, source=source)
     assert report["coder_role"] == CODERS[0] and report["dictionary"]["strict"]["precision"] == 1
     assert read_json(paths.derived / f"coding_returns/topicality_{topic}_receipt.json")["coder_names"] == {
-        CODERS[0]: "Harry"}
+        CODERS[0]: "Nicola"}

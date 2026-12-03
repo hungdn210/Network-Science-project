@@ -16,6 +16,7 @@ from .pass1_state import read_json, write_json
 from .pass2_sheets import write_csv
 from .pass2_text import TOPICS
 from .coding_roster import CODERS, assignments, inbox, load_roster, sheet_name
+from .rq1 import LAYERS
 from .stance_eval import DEV_RELIABILITY_STAGE, LABELS, evaluate_labels
 from .stance_model import METHOD
 from .stance_sheets import SHEET_FIELDS, directories, sample_keys
@@ -111,6 +112,22 @@ def run_synthetic():
         paths = DataPaths(Path(temporary))
         with patch.dict("os.environ", WTAD_DATA_ROOT=str(paths.root), WTAD_CODING_ROOT=str(paths.root)):
             truth, statements = make_outputs(paths)
+            by_side = {side: [user for user, label in truth.items() if user < 10_000 and user % 17 and label == side]
+                       for side in ("A", "B")}
+            # B is smaller in the common cohort and larger over all linked accounts.
+            common = by_side["A"][:145] + by_side["B"][:125]
+            pass2 = paths.derived / "pass2"
+            edges = pass2 / f"interactions_{MAIN_TOPIC}.parquet"
+            pq.write_table(pa.Table.from_pylist([
+                {"actor": user, "target_author": common[i - 1], "target_post_id": common[i - 1] * 100, "layer": layer}
+                for layer in LAYERS for i, user in enumerate(common)
+            ] + [
+                {"actor": user, "target_author": common[0], "target_post_id": common[0] * 100, "layer": "reply"}
+                for user in by_side["B"][125:165]
+            ]), edges)
+            manifest = read_json(pass2 / "pass2_manifest.json")
+            manifest["private_output_bytes"]["interfaces"][edges.name] = edges.stat().st_size
+            write_json(pass2 / "pass2_manifest.json", manifest)
             main(["stance-sheets", "--stage", "pilot"])
             for topic in TOPICS:
                 keys = sample_keys(paths, "pilot", topic, CODERS[0])
@@ -185,6 +202,9 @@ def run_synthetic():
             second_coder.extend([label] * 8 + [next_label] * 2)
         controlled = evaluate_labels(reference, second_coder)
         assessment = heldout["classifier"][CODERS[0]]["inverse_probability_weighted"]
+        agreement = heldout["agreement"]
+        primary = agreement["primary"]
+        subset = sample["coder_b_subset"]
         planted = [truth[int(row["user"])] for row in keys]
         mapped = [label if label in ("A", "B") else "insufficient" for label in planted]
         # A balanced table with eight agreements per category gives p_o=.8 and p_e=.2.
@@ -198,8 +218,9 @@ def run_synthetic():
                 row["side"] == label for row, label in zip(keys, mapped, strict=True)),
             "classifier_weighted_coverage": assessment["coverage"]["predicted"],
             "weighted_binary_majority_baseline": assessment["majority_baseline"]["binary_reference_only"],
-            "heldout_kappa": heldout["agreement"]["unweighted"]["cohens_kappa"],
-            "heldout_collapsed_kappa": heldout["agreement"]["collapsed"]["unweighted"]["cohens_kappa"],
+            "heldout_kappa": agreement[primary]["cohens_kappa"],
+            "heldout_collapsed_kappa": agreement["collapsed"][primary]["cohens_kappa"],
+            "heldout_unweighted_kappa": agreement["unweighted"]["cohens_kappa"],
             "controlled_agreement": controlled["raw_agreement"]["estimate"],
             "controlled_kappa": controlled["cohens_kappa"], "controlled_expected_kappa": 0.75,
             "design_checks": {
@@ -208,7 +229,13 @@ def run_synthetic():
                     {row["user"] for row in dev_first} == {row["user"] for row in dev_second}
                     and [row["user"] for row in dev_first] != [row["user"] for row in dev_second]
                     and {row["display_id"] for row in dev_first}.isdisjoint(row["display_id"] for row in dev_second)),
-                "same_items_separate_orders": set(first_order) == set(second_order) and first_order != second_order,
+                "heldout_half_separate_orders": (len(second_order) == (len(first_order) + 1) // 2
+                                                  and set(second_order) < set(first_order)
+                                                  and [user for user in first_order if user in set(second_order)]
+                                                  != second_order),
+                "heldout_minority_strata_fully_paired": (
+                    subset["predicted_minority_sides"] == ["B"] and not subset["priority_overflow"]
+                    and {row["user"] for row in keys if row["side"] == "B"} <= set(second_order)),
                 "coder_display_ids_disjoint": {row["display_id"] for row in keys}.isdisjoint(
                     row["display_id"] for row in second),
                 "probabilities_match_stratum_draws": all(

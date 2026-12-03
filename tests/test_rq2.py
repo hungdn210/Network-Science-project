@@ -92,8 +92,11 @@ def test_rq2_unequal_sampling_recovers_known_weighted_population_rate():
 
 
 @pytest.mark.slow
-@pytest.mark.parametrize(("mode", "paired_rows"), [("half", 77), ("all", 154)])
+@pytest.mark.parametrize(("mode", "paired_rows"), [(None, 77), ("all", 154)])
 def test_rq2_blinding_snapshot_and_planted_agreement(tmp_path, mode, paired_rows):
+    from collections import Counter
+    from math import ceil, floor
+
     from wtad.coding_outboxes import build_outboxes
     from wtad.config import PROJECT_ROOT
     from wtad.rq2_synthetic import TOPIC, complete_sheets, fixture
@@ -108,11 +111,27 @@ def test_rq2_blinding_snapshot_and_planted_agreement(tmp_path, mode, paired_rows
         folder = paths.derived / "outbox" / person.lower()
         assert (folder / sheet_name(person, "rq2", TOPIC)).is_file()
         assert (folder / "rq2_codebook_v0.md").read_bytes() == (PROJECT_ROOT / "docs/rq2_codebook_v0.md").read_bytes()
+        assert "Friday 18 December" in (folder / f"README_{person.upper()}.txt").read_text(encoding="utf-8")
     harry, teammate = (rq2._keys(keys, coder, manifest) for coder in rq2.CODERS)
     assert len(harry) == 154 and len(teammate) == paired_rows
     teammate_events = [rq2._event(row) for row in teammate]
     teammate_set = set(teammate_events)
     assert teammate_set <= {rq2._event(row) for row in harry}
+    assert teammate_events != [rq2._event(row) for row in harry if rq2._event(row) in teammate_set]
+    share = 0.5 if mode is None else 1.0
+    overlap = manifest["coder_b_subset"]
+    assert overlap["share"] == share
+    actual = Counter(row["cell"] for row in teammate)
+    for cell, stratum in overlap["strata"].items():
+        quota = manifest["cells"][cell]["drawn"] * share
+        assert actual[cell] == stratum["drawn"] and actual[cell] in (floor(quota), ceil(quota))
+        assert stratum["inclusion_probability"] == share
+    if mode is None:
+        # Fresh IDs do not affect the seeded assignment of events or the order.
+        replay = DataPaths(tmp_path / "replay")
+        replay_manifest = rq2.generate_sheets(replay, TOPIC, stance, mode, "synthetic", source=paths)
+        replay_keys = rq2.directories(replay, TOPIC)[1]
+        assert [rq2._event(row) for row in rq2._keys(replay_keys, CODERS[1], replay_manifest)] == teammate_events
     assert {row["display_id"] for row in harry}.isdisjoint(row["display_id"] for row in teammate)
     assert teammate_events != [rq2._event(row) for row in harry if rq2._event(row) in teammate_set]
     person = manifest["coder_names"][CODERS[0]]
@@ -123,9 +142,17 @@ def test_rq2_blinding_snapshot_and_planted_agreement(tmp_path, mode, paired_rows
         rq2.evaluate(paths, TOPIC)
     assert not (keys / "pre_adjudication.json").exists()
     planted_agreement = complete_sheets(paths, truth)
-    if mode == "half":
+    if mode is None:
         second_person = manifest["coder_names"][CODERS[1]]
         folder = inbox(paths, second_person)
+        returned = folder / sheet_name(second_person, "rq2", TOPIC)
+        completed = rq2._read_csv(returned, rq2.SHEET_FIELDS)
+        outsider = next(row for row in harry if rq2._event(row) not in teammate_set)
+        write_csv(returned, rq2.SHEET_FIELDS, [completed[0] | {"display_id": outsider["display_id"]}, *completed[1:]])
+        with pytest.raises(ValueError, match="one response per display ID"):
+            rq2.evaluate(paths, TOPIC)
+        assert not (keys / "pre_adjudication.json").exists()
+        write_csv(returned, rq2.SHEET_FIELDS, completed)
         (folder / sheet_name(second_person, "rq2", TOPIC)).rename(folder / "teammate.csv")
         with pytest.warns(UserWarning, match=r"Legacy return teammate\.csv.*coder_B"):
             first = rq2.evaluate(paths, TOPIC)
@@ -152,6 +179,10 @@ def test_rq2_blinding_snapshot_and_planted_agreement(tmp_path, mode, paired_rows
                 assert recovered["specific_agreement"][label]["estimate"] == expected
     assert first["agreement"]["position"]["raw_agreement"]["agreed"] == paired_rows - paired_rows // 5
     assert first["estimates"]["overall"]["position"]["unclear"]["sample_size"] == 154
+    rate = first["estimates"]["overall"]["position"]["unclear"]
+    expected = sum(1 / float(row["inclusion_probability"]) for row in harry
+                   if truth[rq2._event(row)]["position"] == "unclear")
+    assert rate["weighted_hits"] == pytest.approx(expected)
     assert first["estimates"]["by_cell"].keys() == manifest["cells"].keys()
     snapshot = read_json(keys / "pre_adjudication.json")
     assert len(snapshot["labels"][CODERS[0]]) == 154
@@ -163,4 +194,4 @@ def test_rq2_blinding_snapshot_and_planted_agreement(tmp_path, mode, paired_rows
     assert (keys / "adjudication.csv").read_text(encoding="utf-8") == "Already adjudicated"
     assert rq2.generate_sheets(paths, TOPIC, stance, mode, "synthetic") == manifest
     with pytest.raises(ValueError, match="already exists"):
-        rq2.generate_sheets(paths, TOPIC, stance, "all" if mode == "half" else "half", "synthetic")
+        rq2.generate_sheets(paths, TOPIC, stance, "all" if mode is None else "half", "synthetic")

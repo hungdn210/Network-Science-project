@@ -58,7 +58,7 @@ Our three research questions are:
 | 2 | **Pilot** stance labels | 40 short posts (20 per topic) | 0.5 h | **Fri 4 Dec, 20:00** |
 | 3 | **Development reliability** stance labels | 120 users (60 per topic) | 3 h | **Sun 6 Dec, 22:00** |
 | 4 | Check-in meeting (each of us presents one part) | | 1 h | Mon 7 Dec |
-| 5 | **Held-out** stance labels: second coding of a random half | 100 users per topic that passes on 8 Dec | 2.5 h | Wed 16 Dec |
+| 5 | **Held-out** stance labels: second coding of half (selected by a seeded rule) | 100 users per topic that passes on 8 Dec | 2.5 h | Wed 16 Dec |
 | 6 | **RQ2 conversation** coding: second coding of a random half | 80 replies and quotes | 1.5 h | Fri 18 Dec |
 | 7 | Video: two rehearsals (Tue 5 and Thu 7 Jan) and the recording (Fri 8 Jan) | | 3 h | Fri 8 Jan |
 
@@ -67,7 +67,7 @@ Our three research questions are:
 - **This week only tasks 2–4 (Nicola) and 2–3 (Claudio) are due.** Their files are in your folder now. Harry sends the files for later tasks when they are ready.
 - If both topics pass on 8 December, the held-out task covers both topics. Nicola's task 7 then becomes about 10 h and Claudio's task 5 about 5 h.
 - **Pilot and development rows overlap on purpose.** Nicola and Claudio receive the same texts in a different order and with different IDs. This is how agreement is measured. Do not compare files with each other.
-- **The held-out and RQ2 overlap is hidden.** Claudio's held-out and RQ2 rows are a random half of Nicola's, and neither of you knows which rows are shared.
+- **The held-out and RQ2 overlap is hidden.** In each stage, a seeded rule selects Claudio's half from Nicola's rows. The sheets use different IDs and row orders and have no overlap markers.
 - **If you might miss a deadline, tell Harry as early as possible.** The Sunday 6 December deadline matters most, because Tuesday's check depends on it.
 
 ---

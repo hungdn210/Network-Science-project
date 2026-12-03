@@ -8,3 +8,4 @@ unclear_half_width = 0.10
 outer_folds = 5
 calibration_folds = 3
 bootstrap_draws = 2000
+heldout_coder_b_share = 0.5

@@ -1,5 +1,6 @@
 """CLI workflow for private stance coding, frozen thresholds and measurement gates."""
 
+from collections import Counter
 import csv
 from hashlib import sha256
 import json
@@ -12,13 +13,15 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from .analysis_freeze import has_frozen_marker
+from .analysis_inputs import parquet_rows, require_retained_interfaces
 from .coding_roster import CODERS, LEGACY, assignments, check_assignment, load_roster
 from .config import PROJECT_ROOT, load_paths, load_project
+from .g2_feasibility import feasible_topology, predicted_minority_sides
 from .pass1_state import file_sha256, read_json, run_lock, write_json
 from .pass2_sheets import write_csv
 from .pass2_text import TOPICS
 from .private_paths import coding_paths
-from .stance_eval import DEV_RELIABILITY_STAGE, LABELS, gate_g2, gate_input, validation_report
+from .stance_eval import DEV_RELIABILITY_STAGE, LABELS, SIDES, gate_g2, gate_input, validation_report
 from .stance_model import METHOD, POST_SEPARATOR, Thresholds, develop_classifier, fit_classifier, predict_users
 from .stance_sheets import (EvidenceSource, Settings, check_reissue, completed_labels, directories, pilot_sample,
                             publish_sample, ready_sample, sample_keys, seed_for, split_development, user_sample)
@@ -100,7 +103,12 @@ def _development_digest(rows, source_digest):
 
     digest = sha256(source_digest.encode())
     for name in ("config/stance.toml", "config/propositions_v0.toml", "docs/codebook_v0.md", "src/wtad/stance_model.py"):
-        digest.update(sha256((PROJECT_ROOT / name).read_bytes()).digest())
+        contents = (PROJECT_ROOT / name).read_bytes()
+        if name == "config/stance.toml":
+            # Keep previously frozen development digests valid when only the held-out allocation changes.
+            contents = b"".join(line for line in contents.splitlines(keepends=True)
+                                if line.partition(b"=")[0].strip() != b"heldout_coder_b_share")
+        digest.update(sha256(contents).digest())
     digest.update(sklearn_version.encode())
     for row in rows:
         digest.update(json.dumps(row, sort_keys=True).encode())
@@ -169,7 +177,7 @@ def _predict(paths, topic, source, settings, config_path, users):
     return predictions, thresholds
 
 
-def _make_sample(paths, topic, stage, source, settings, config_path, roster):
+def _make_sample(paths, topic, stage, source, settings, config_path, roster, *, source_paths):
     _, keys = directories(paths, stage, topic)
     names = assignments(stage, roster)
     digest = source.manifest_digest
@@ -180,6 +188,11 @@ def _make_sample(paths, topic, stage, source, settings, config_path, roster):
                  and read_json(keys / "sample.json").get("reliability_sample_sha256")
                  == file_sha256(subset_keys / "sample.json"))
     if ready:
+        if stage == "heldout":
+            subset = read_json(keys / "sample.json").get("coder_b_subset", {})
+            if (subset.get("share") != settings.heldout_coder_b_share
+                    or "predicted_minority_sides" not in subset):
+                print(f"{topic} heldout: preserving the existing allocation and its original keys")
         print(f"{topic} {stage}: existing named sheets")
         return
     check_reissue(paths, stage, topic, names)
@@ -218,53 +231,104 @@ def _make_sample(paths, topic, stage, source, settings, config_path, roster):
             summary["reliability_sample_sha256"] = file_sha256(manifest)
             print(f"{topic} {DEV_RELIABILITY_STAGE}: {len(subset)} rows per coder")
             print(manifest)
-    publish_sample(paths, topic, stage, source.manifest_digest, rows, summary, names, settings.seed)
-    print(f"{topic} {stage}: {len(rows)} rows per coder")
+    if stage == "heldout":
+        interactions, _, _, retained_digest, _ = require_retained_interfaces(source_paths, topic)
+        if retained_digest != digest:
+            raise ValueError("The retained interactions and held-out evidence must come from the same Pass 2 run")
+        binary = {user: row["side"] for user, row in predictions.items() if row["side"] in SIDES}
+        cohort, _, _ = feasible_topology(
+            parquet_rows(interactions, ("actor", "target_author", "layer", "target_post_id")), binary)
+        if not cohort:
+            raise ValueError("Held-out minority allocation requires an eligible common cohort")
+        minority_sides = predicted_minority_sides(Counter(binary[user] for user in cohort))
+        publish_sample(paths, topic, stage, digest, rows, summary, names, settings.seed,
+                       coder_b_share=settings.heldout_coder_b_share, minority_sides=minority_sides)
+        strata = read_json(keys / "sample.json")["coder_b_subset"]["strata"]
+        print(f"{topic} heldout: {len(rows)} coder_A rows, {sum(s['drawn'] for s in strata.values())} coder_B rows")
+    else:
+        publish_sample(paths, topic, stage, digest, rows, summary, names, settings.seed)
+        print(f"{topic} {stage}: {len(rows)} rows per coder")
     print(keys / "sample.json")
 
 
-def _paired_labels(paths, stage, topic, keys, roster):
+def _matched_keys(stage, keys, subset):
     # Pilot statements are identified by post. Both other stages pair by user.
     def item(row):
         return json.loads(row["evidence_ids"])[0] if stage == "pilot" else int(row["user"])
 
     first, second = keys
     other = {item(row): row for row in second}
-    if len(other) != len(second) or len(first) != len(second) or {item(row) for row in first} != set(other):
-        raise ValueError("The two coder keys do not contain the same sampled items")
+    primary = {item(row) for row in first}
+    if (len(other) != len(second) or len(primary) != len(first) or not other.keys() <= primary
+            or (subset is None and other.keys() != primary)):
+        raise ValueError("The coder keys disagree about membership in the sample")
+    matched = [other.get(item(row)) for row in first]
     fields = ("user", "evidence_ids", "stratum", "inclusion_probability")
     if stage == "heldout":
         fields += ("probability_a", "side")
-    if any(any(row[field] != other[item(row)][field] for field in fields) for row in first):
+    if any(any(row[field] != match[field] for field in fields)
+           for row, match in zip(first, matched, strict=True) if match is not None):
         raise ValueError("The two coder keys disagree about a sampled item")
+    if subset is not None:
+        population, drawn = (Counter(row["stratum"] for row in key) for key in keys)
+        strata = subset["strata"]
+        if population.keys() != strata.keys() or any(
+                population[name] != summary["population"] or drawn[name] != summary["drawn"]
+                or not 0 <= summary["inclusion_probability"] <= 1
+                or (summary["inclusion_probability"] == 0 and drawn[name] != 0)
+                for name, summary in strata.items()):
+            raise ValueError("The held-out coder keys disagree with the second coding allocation")
+    return matched
+
+
+def _paired_labels(paths, stage, topic, keys, matched, roster):
     labels = [completed_labels(paths, stage, topic, coder, key, roster)
               for coder, key in zip(CODERS, keys, strict=True)]
-    return [(labels[0][row["display_id"]], labels[1][other[item(row)]["display_id"]]) for row in first]
+    return [(labels[0][row["display_id"]], labels[1][match["display_id"]] if match is not None else None)
+            for row, match in zip(keys[0], matched, strict=True)]
 
 
-def _read_snapshot(snapshot, first):
+def _read_snapshot(snapshot, first, matched=None):
     with snapshot.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
         rows = list(reader)
     roles = tuple(LEGACY.values()) if set(reader.fieldnames or ()) == {"display_id", *LEGACY.values()} else CODERS
-    if ([row["display_id"] for row in rows] != [row["display_id"] for row in first]
-            or any(row.get(coder) not in LABELS for row in rows for coder in roles)):
+    if ([row.get("display_id") for row in rows] != [row["display_id"] for row in first]
+            or any(row.get(roles[0]) not in LABELS for row in rows)):
         raise ValueError("The pre-adjudication snapshot differs from the sample keys or label set")
-    return [(row[roles[0]], row[roles[1]]) for row in rows]
+    pairs = [(row[roles[0]], row.get(roles[1]) or None) for row in rows]
+    paired = [True] * len(first) if matched is None else [row is not None for row in matched]
+    if any((label not in LABELS if expected else label is not None)
+           for (_, label), expected in zip(pairs, paired, strict=True)):
+        raise ValueError("The pre-adjudication snapshot differs from the sample keys or label set")
+    return pairs
+
+
+def read_heldout_snapshot(paths, topic, source_digest):
+    _, directory = directories(paths, "heldout", topic)
+    subset = read_json(directory / "sample.json").get("coder_b_subset")
+    first = sample_keys(paths, "heldout", topic, CODERS[0], source_digest)
+    matched = None
+    if subset is not None:
+        second = sample_keys(paths, "heldout", topic, CODERS[1], source_digest)
+        matched = _matched_keys("heldout", (first, second), subset)
+    return first, _read_snapshot(directory / "pre_adjudication.csv", first, matched)
 
 
 def _preserved_labels(paths, stage, topic, keys, snapshot, roster):
     first = keys[0]
     names = assignments(stage, roster)
     manifest = snapshot.parent / "sample.json"
-    check_assignment(read_json(manifest), names)
+    sample = read_json(manifest)
+    check_assignment(sample, names)
+    matched = _matched_keys(stage, keys, sample.get("coder_b_subset"))
     receipt = snapshot.parent / "evaluation_receipt.json"
     if receipt.is_file():
         check_assignment(read_json(receipt), names)
     if snapshot.is_file():
-        pairs = _read_snapshot(snapshot, first)
+        pairs = _read_snapshot(snapshot, first, matched)
     else:
-        pairs = _paired_labels(paths, stage, topic, keys, roster)
+        pairs = _paired_labels(paths, stage, topic, keys, matched, roster)
         with TemporaryDirectory(dir=snapshot.parent) as scratch:
             staged = Path(scratch) / snapshot.name
             write_csv(staged, ("display_id", *CODERS), [
@@ -291,30 +355,48 @@ def evaluate_sheets(paths, topic, stage, settings, *, roster=None):
     return report
 
 
+def heldout_report(topic, first, pairs, settings, subset):
+    design = {"strata": [row["stratum"] for row in first],
+              "probabilities": [float(row["inclusion_probability"]) for row in first]}
+    probabilities_b = None if subset is None else [
+        subset["strata"][row["stratum"]]["inclusion_probability"]
+        for row, (_, second) in zip(first, pairs, strict=True) if second is not None]
+    report = validation_report(*zip(*pairs, strict=True), topic=topic, stage="heldout", draws=settings.bootstrap_draws,
+                               seed=settings.seed, design=design, predictions=[row["side"] for row in first],
+                               coder_b_probabilities=probabilities_b)
+    if subset is not None:
+        unsupported = sorted(name for name, info in subset["strata"].items() if info["inclusion_probability"] == 0)
+        if unsupported:
+            report["coder_b_zero_probability_strata"] = unsupported
+    return report
+
+
 def _evaluate_sample(paths, topic, stage, settings, roster, directory):
     keys = [sample_keys(paths, stage, topic, coder) for coder in CODERS]
     first = keys[0]
-    design = None
-    predictions = None
-    if stage == "heldout":
-        design = {"strata": [row["stratum"] for row in first],
-                  "probabilities": [float(row["inclusion_probability"]) for row in first]}
-        predictions = [row["side"] for row in first]
     pairs = _preserved_labels(paths, stage, topic, keys, directory / "pre_adjudication.csv", roster)
-    report = validation_report(*zip(*pairs, strict=True), topic=topic, stage=stage, draws=settings.bootstrap_draws,
-                               seed=settings.seed, design=design, predictions=predictions)
+    if stage == "heldout":
+        subset = read_json(directory / "sample.json").get("coder_b_subset")
+        report = heldout_report(topic, first, pairs, settings, subset)
+    else:
+        report = validation_report(*zip(*pairs, strict=True), topic=topic, stage=stage,
+                                   draws=settings.bootstrap_draws, seed=settings.seed)
     adjudication = directory / "adjudication.csv"
     if not adjudication.exists():
         write_csv(adjudication, ("display_id", *CODERS, "adjudicated_label"), [
             {"display_id": row["display_id"], CODERS[0]: a, CODERS[1]: b, "adjudicated_label": ""}
-            for row, (a, b) in zip(first, pairs, strict=True) if a != b])
+            for row, (a, b) in zip(first, pairs, strict=True) if b is not None and a != b])
     write_json(directory / "evaluation.json", report)
     agreement = report["agreement"]["unweighted"]
-    if stage == DEV_RELIABILITY_STAGE:
+    kappa_name = "kappa"
+    if stage == "heldout":
+        agreement = report["agreement"][report["agreement"]["primary"]]
+        kappa_name = "weighted kappa"
+    elif stage == DEV_RELIABILITY_STAGE:
         agreement = report["agreement"]["collapsed"]["unweighted"]
     kappa = agreement["cohens_kappa"]["estimate"]
-    summary = f"kappa={kappa}" if kappa is not None else "kappa suppressed by the category-count rule"
-    print(f"{topic} {stage}: {len(pairs)} paired labels, {summary}")
+    summary = f"{kappa_name}={kappa}" if kappa is not None else f"{kappa_name} suppressed by the category-count rule"
+    print(f"{topic} {stage}: {agreement['sample_size']} paired labels, {summary}")
     print(directory / "evaluation.json")
     return report
 
@@ -433,4 +515,5 @@ def run_cli(args):
                     else:
                         _, keys = directories(paths, args.stage, topic)
                         with run_lock(keys):
-                            _make_sample(paths, topic, args.stage, source, settings, args.thresholds, roster)
+                            _make_sample(paths, topic, args.stage, source, settings, args.thresholds, roster,
+                                         source_paths=source_paths)

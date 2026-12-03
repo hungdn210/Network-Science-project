@@ -300,13 +300,18 @@ def test_stratified_coding_is_blind_and_keeps_controls(tmp_path):
                      "context_sufficient": "yes"} for row in sample]
     keys = tmp_path / "keys"
     keys.mkdir()
-    manifest = {"topic": IP, "teammate_mode": "all", "cells": counts, "overlap_stratified": True}
+    manifest = {"topic": IP, "teammate_mode": "half", "cells": counts, "overlap_stratified": True}
     from wtad.coding_roster import CODERS, load_roster, sheet_name
 
     names = load_roster()["rq2"]
-    rq2._publish_sample(tmp_path / "sheets", keys, sample, manifest, names)
-    sheets = rq2._read_csv(tmp_path / "sheets" / sheet_name(names[CODERS[0]], "rq2", IP), rq2.SHEET_FIELDS)
-    assert len(sheets) == 4 and {"cell", PRIMARY, "actor"}.isdisjoint(sheets[0])
+    rq2._publish_sample(tmp_path / "sheets", keys, sample, manifest, names, rq2.load_coder_b_share())
+    first, second = (rq2._read_csv(tmp_path / "sheets" / sheet_name(names[coder], "rq2", IP), rq2.SHEET_FIELDS)
+                     for coder in CODERS)
+    assert len(first) == 4 and len(second) == 2
+    assert {"cell", PRIMARY, "actor"}.isdisjoint(first[0]) and {"cell", PRIMARY, "actor"}.isdisjoint(second[0])
+    overlap = manifest["coder_b_subset"]["strata"]
+    assert overlap.keys() == {row["cell"] for row in sample}
+    assert all(item["population"] == 1 and item["inclusion_probability"] == .5 for item in overlap.values())
     rates = statistics(manifest, sample, [])["estimates"]
     assert rates["cross_minus_within_far"]["position"]["other"]["estimate"] == 0
     assert len(pair_strata(files["proximity"], (PRIMARY,))) == len(pairs)

@@ -36,8 +36,7 @@ def main(argv: list[str] | None = None) -> int:
             command.add_argument("--coverage-exclusions", type=Path,
                                  help="Private list of accounts with CSV omissions")
         if target == "all":
-            command.add_argument("--teammate", choices=("all", "half"), required=True,
-                                 help="Approved RQ2 double-coding allocation")
+            command.add_argument("--teammate", choices=("all", "half"), help="Override the RQ2 allocation in config/rq2.toml")
     subcommands.add_parser("kappa-validation", help="Simulate coder agreement bias and interval coverage")
     subcommands.add_parser("follow-index", help="Build the private Failla v3 outgoing follow index")
     proximity = subcommands.add_parser("proximity", help="Score retained pairs and report blinded feasibility")
@@ -81,7 +80,7 @@ def main(argv: list[str] | None = None) -> int:
     rq2_sheets = subcommands.add_parser("rq2-sheets", help="Generate private blind RQ2 coding sheets")
     rq2_sheets.add_argument("--topic", choices=topics, help="Process only this topic (default: topics with stance files)")
     rq2_sheets.add_argument("--stance", type=Path, help="Approved stance Parquet for a single --topic")
-    rq2_sheets.add_argument("--teammate", choices=("all", "half"), default="all", help="Double-coding allocation")
+    rq2_sheets.add_argument("--teammate", choices=("all", "half"), help="Override the allocation in config/rq2.toml")
     rq2_eval = subcommands.add_parser("rq2-eval", help="Evaluate private pre-adjudication RQ2 labels")
     rq2_eval.add_argument("--topic", choices=topics, help="Process only this topic (default: topics with samples)")
     stance = subcommands.add_parser("stance", help="Run the stance workflow on invented data")

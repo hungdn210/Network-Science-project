@@ -17,8 +17,8 @@ from .pass2_tables import export_interfaces, joined_actions, post_index, raw_vie
 from .private_paths import coding_paths
 from .stance_eval import CODERS
 from .stance_model import METHOD, Thresholds, predict_users
-from .stance_sheets import EvidenceSource, Settings, directories, sample_keys
-from .stance_workflow import _frozen_model, _model_directory, _read_snapshot
+from .stance_sheets import EvidenceSource, Settings, directories
+from .stance_workflow import _frozen_model, _model_directory, read_heldout_snapshot
 
 EDGE_COLUMNS = ("actor", "target_author", "layer", "target_post_id")
 
@@ -43,14 +43,16 @@ def _held_out(coding, source, hashes, project):
     if not snapshot.is_file():
         return None
     names = load_roster(project)["heldout"]
-    check_assignment(read_json(keys / "sample.json"), names)
+    sample = read_json(keys / "sample.json")
+    check_assignment(sample, names)
     receipt = keys / "evaluation_receipt.json"
     if receipt.is_file():
         check_assignment(read_json(receipt), names)
-    first = sample_keys(coding, "heldout", source.topic, CODERS[0], source.provenance["pass2_manifest_sha256"])
-    pairs = _read_snapshot(snapshot, first)
+    first, pairs = read_heldout_snapshot(coding, source.topic, source.provenance["pass2_manifest_sha256"])
     hashes["held_out_snapshot_sha256"] = file_sha256(snapshot)
     hashes["held_out_coder_A_key_sha256"] = file_sha256(key_path(keys, CODERS[0]))
+    if "coder_b_subset" in sample:
+        hashes["held_out_coder_B_key_sha256"] = file_sha256(key_path(keys, CODERS[1]))
     return {int(row["user"]): (row["side"], first_label, second_label)
             for row, (first_label, second_label) in zip(first, pairs, strict=True)}
 

@@ -52,7 +52,7 @@ def run_all(topic=None, stance=None, *, teammate, project=PROJECT_ROOT):
     inputs.stance_rows()
     proximity, _ = require_proximity(source, primary, project, inputs.provenance["pass2_manifest_sha256"])
     generate_sheets(coding, primary, inputs.stance, teammate, inputs.provenance["plan_sha256"], source=source,
-                    proximity=proximity, users=inputs.users, minimum=inputs.min_evidence, roster=roster)
+                    proximity=proximity, users=inputs.users, minimum=inputs.min_evidence, roster=roster, project=project)
     if not (keys / "pre_adjudication.json").is_file() and not all(
             coding_return(coding, primary, role, person, required=False) for role, person in roster["rq2"].items()):
         raise RuntimeError(f"Complete both RQ2 coding returns in {coding.derived / 'inbox'}, then rerun all with the same allocation.")

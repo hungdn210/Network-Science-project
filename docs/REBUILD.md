@@ -1,6 +1,6 @@
 # Rebuild the results
 
-Claudio performs the independent clean-machine rebuild. Use a fresh checkout of the submitted revision, or extract the code archive and the synthetic fixture into the same empty directory. Obtain the private submission separately through the course submission channel. The code and fixture can be used on their own to exercise the pipeline on invented data.
+Nicola performs the independent clean-machine rebuild by Sunday 3 January. Use a fresh checkout of the submitted revision, or extract the code archive and the synthetic fixture into the same empty directory. Obtain the private submission separately through the course submission channel. The code and fixture can be used on their own to exercise the pipeline on invented data.
 
 ## 1. Set up the environment
 
@@ -81,18 +81,14 @@ The prefix replay generates the historical prefix reconciliation separately. For
 
 ### Issue new coding sheets
 
-Use the [frozen coder roster](../config/coders.toml) for replay. For an initial handoff, Nicola receives the pilot, development reliability and development training sheets. Claudio receives the pilot and development reliability sheets. Harry receives the topicality sheets and hand traces from the existing full Pass 2. From main on the approved machine, point `WTAD_CODING_ROOT` to the writable private root that already contains the old stance sheets and run the following.
+Use the [frozen coder roster](../config/coders.toml) for replay. Nicola receives the pilot, development reliability, development training and topicality sheets. Claudio receives the pilot and development reliability sheets. Harry reviews the hand traces and repost text mismatches from the existing full Pass 2. On the approved machine, point `WTAD_CODING_ROOT` to the private root containing the original sheets and refresh the outboxes for the current handoff. [T25c handoff commands](task_reports/T25c.md)
 
 ```powershell
-uv run --locked python -m wtad stance-sheets --stage pilot
-if ($LASTEXITCODE -ne 0) { throw 'Pilot sheet generation failed' }
-uv run --locked python -m wtad stance-sheets --stage dev
-if ($LASTEXITCODE -ne 0) { throw 'Development sheet generation failed' }
 uv run --locked python -m wtad coding-outboxes --require-initial
 if ($LASTEXITCODE -ne 0) { throw 'Outbox build failed' }
 ```
 
-The stance commands archive blank superseded templates and their matching keys in separate `_superseded/` folders under each stage and topic. Nicola is coder A and Claudio is coder B for held-out stance and RQ2. Run `coding-outboxes` after generating held-out, supplementary verification or RQ2 sheets to refresh the private handoff folders. Send each coder only their own `derived/outbox/<person>/` folder and have them return the original filenames under `derived/inbox/<person>/`. Keep the source templates, keys and receipts in the analyst's private workspace. Copy only aggregate `evaluation.json` files or `topicality_<topic>_evaluation.json` into published results.
+For held-out stance and RQ2, Nicola receives all sampled rows and Claudio receives an independently shuffled stratified half. Run `coding-outboxes` after generating held-out, supplementary verification or RQ2 sheets to refresh the private handoff folders. Send each coder only their own `derived/outbox/<person>/` folder and have them send the completed CSVs to Harry through the same private channel. Harry files them under their original filenames in `derived/inbox/<person>/`. Keep the source templates, keys and receipts in the analyst's private workspace. Copy only aggregate `evaluation.json` files or `topicality_<topic>_evaluation.json` into published results.
 
 Legacy `harry.csv` and `teammate.csv` returns, including `.completed.csv` variants, are accepted as coder A and coder B with a warning. With the original sample and keys active, place the files in the assigned person's `derived/inbox/<person>/<stage>/<topic>/` folder or restore the original legacy stage folders. Each return must match the display IDs of its original sample.
 
@@ -134,16 +130,16 @@ uv run --locked python -m wtad stance-eval --topic TOPIC --stage dev
 uv run --locked python -m wtad stance-eval --topic TOPIC --stage heldout
 uv run --locked python -c "from shutil import copyfile; copyfile('../wtad-coding/derived/coding_returns/topicality_TOPIC_evaluation.json', 'results/topicality_TOPIC.json')"
 uv run --locked python -c "from shutil import copyfile; copyfile('../wtad-coding/derived/stance_keys/heldout/TOPIC/evaluation.json', 'results/stance_validation_TOPIC_heldout.json')"
-uv run --locked python -m wtad all --teammate ALLOCATION
+uv run --locked python -m wtad all
 uv run --locked python scripts/download_conover.py
 uv run --locked python scripts/download_conover.py --verify-only
 uv run --locked python -m wtad supporting --s2
 uv run --locked python scripts/api_timing_audit.py ../submission/private/api-samples/random_baseline_requests.csv ../submission/private/api-samples/random_baseline_records.csv
 ```
 
-`all` checks the frozen plan and topic, resumes the original RQ2 sample, and rebuilds RQ1, sensitivities, RQ3 and RQ2 in that order. It draws figures and refreshes the result manifest. With GNU Make, the equivalent is `make all ALL_ARGS="--teammate ALLOCATION"`. For pilot or development validation cited in the report, use the same aggregate copy command with the corresponding `pilot` or `dev_reliability` directory and a `pilot` or `dev` output suffix. If the final report includes S1, also run `uv run --locked python -m wtad supporting --s1 --topic TOPIC --coverage-exclusions ../wtad-coding/derived/diagnostics/release_omission_accounts.txt`. Rebuild any approved replications in separate output workspaces since the analysis targets reuse primary filenames. The [exhibit list](../report/slides/figures.md) records which result producers and exhibit renderers are ready.
+`all` checks the frozen plan and topic, resumes the original RQ2 sample, and rebuilds RQ1, sensitivities, RQ3 and RQ2 in that order. It draws figures and refreshes the result manifest. With GNU Make, the equivalent is `make all`. The `--teammate` option can replay a previously issued `all` or `half` RQ2 sample when its original allocation differs from the configuration. For pilot or development validation cited in the report, use the same aggregate copy command with the corresponding `pilot` or `dev_reliability` directory and a `pilot` or `dev` output suffix. If the final report includes S1, also run `uv run --locked python -m wtad supporting --s1 --topic TOPIC --coverage-exclusions ../wtad-coding/derived/diagnostics/release_omission_accounts.txt`. Rebuild any approved replications in separate output workspaces since the analysis targets reuse primary filenames. The [exhibit list](../report/slides/figures.md) records which result producers and exhibit renderers are ready.
 
-After archiving both original held-out returns, run `python -m wtad stance-verify --topic TOPIC` to check the verified minority count and independently weighted precision. If the count is short, add `--next-batch-size 25` to generate both blind sheets for up to 25 additional eligible users. Run `coding-outboxes` and collect both returns in the coders' inboxes under the issued names before rerunning the verification command. Each account contributes at most once. The held-out precision denominator stays fixed across batches. The private aggregate receipt lives at `derived/stance_keys/heldout/TOPIC/verification/minority_verification.json`. Production RQ1 includes the check when the held-out snapshot and canonical predictions are available. During a tie, verify both sides.
+After archiving both original held-out returns, run `python -m wtad stance-verify --topic TOPIC` to check the verified minority count and both precision estimates. The gate uses full-sample weights for Nicola and two-phase overlap weights for Claudio. If the count is short, add `--next-batch-size 25` to generate both blind sheets for up to 25 additional eligible users. Run `coding-outboxes` and collect both returns in the coders' inboxes under the issued names before rerunning the verification command. Each account contributes at most once. The held-out precision denominator stays fixed across batches. The private aggregate receipt lives at `derived/stance_keys/heldout/TOPIC/verification/minority_verification.json`. Production RQ1 includes the check when the held-out snapshot and canonical predictions are available. During a tie, verify both sides.
 
 ## 5. Compare the fresh outputs
 

@@ -45,6 +45,7 @@ def _collect(paths, source, roster, require_initial):
                 add(person, stage, path, name)
 
     person = roster["topicality"][CODERS[0]]
+    reviewer = roster["hand_traces"][CODERS[0]]
     directory = source.derived / "coding_sheets"
     for topic in TOPICS:
         name = sheet_name(person, "topicality", topic)
@@ -61,11 +62,11 @@ def _collect(paths, source, roster, require_initial):
             name = f"hand_trace_{topic}_{layer}.csv"
             path = directory / name
             if path.is_file():
-                add(person, "hand_traces", path, name)
+                add(reviewer, "hand_traces", path, name)
             elif require_initial:
                 raise FileNotFoundError(f"Missing hand trace: {path}")
     if (path := directory / "repost_text_mismatches.csv").is_file():
-        add(person, "hand_traces", path, path.name)
+        add(reviewer, "hand_traces", path, path.name)
     if require_initial:
         for stage in ("pilot", "dev_reliability", "dev", "topicality"):
             for person in assignments(stage, roster).values():
@@ -90,20 +91,21 @@ def _instructions(person, stages):
             verb = "are" if len(development) == 2 else "is"
             deadlines.append(f"{subject} {verb} due Sunday 6 December at 22:00")
         if "heldout" in stages:
-            deadlines.append("Held-out coding is due Sunday 20 December")
+            deadlines.append("Held-out coding is due Wednesday 16 December")
         if deadlines:
             lines.append(". ".join(deadlines) + ".")
     if "topicality" in stages:
-        lines.append("Use dictionaries.md to fill topical_yes_no with yes or no on each audit row by 12 December.")
+        lines.append("Use dictionaries.md to fill topical_yes_no with yes or no on each audit row by Saturday 12 December.")
     if "hand_traces" in stages:
         lines.append("Review the hand traces against data_contract.md and keep a private note of any discrepancies.")
     if "rq2" in stages:
-        lines.append("Use rq2_codebook_v0.md. Fill position, hostility and context_sufficient by the agreed RQ2 deadline.")
+        lines.append("Use rq2_codebook_v0.md. Fill position, hostility and context_sufficient by Friday 18 December.")
         lines.append(". ".join(f"For {field} use {', '.join(values)}" for field, values in VARIABLES.items()) + ".")
     lines.extend([
         "Code independently, do not discuss your judgments, and do not change them after submitting.",
         "Keep evidence, identifiers and labels in approved private storage. Share your returns only with the analyst.",
-        f"Keep the CSV names, columns and display IDs. Return the completed CSVs to derived/inbox/{person.lower()}/.",
+        "Keep the CSV names, columns and display IDs.",
+        f"Send the completed CSVs back to Harry through the private channel he used. Harry files them in derived/inbox/{person.lower()}/.",
     ])
     return "\n".join(lines) + "\n"
 
@@ -133,6 +135,8 @@ def build_outboxes(paths, source, *, project=PROJECT_ROOT, require_initial=False
                     books.append("dictionaries.md")
                 if "hand_traces" in stages[person]:
                     books.append("data_contract.md")
+                if person != roster["hand_traces"][CODERS[0]]:
+                    books.append("TEAM_GUIDE_NICOLA_CLAUDIO.md")
                 for book in books:
                     copyfile(project / "docs" / book, folder / book)
                 (folder / f"README_{person.upper()}.txt").write_text(_instructions(person, stages[person]),

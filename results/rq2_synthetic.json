@@ -1960,20 +1960,23 @@
     "agreement": {
       "context_sufficient": {
         "cohens_kappa": {
-          "bootstrap_95": null,
-          "bootstrap_draws": 0,
+          "bootstrap_95": [
+            0.43834413967343294,
+            0.8847847194348922
+          ],
+          "bootstrap_draws": 2000,
           "bootstrap_method": "bca",
-          "defined_draws": 0,
-          "estimate": null
+          "defined_draws": 2000,
+          "estimate": 0.7033571821684093
         },
         "confusion_matrix": [
           [
-            63,
+            59,
             5
           ],
           [
             2,
-            7
+            11
           ]
         ],
         "kappa_reporting": {
@@ -1981,38 +1984,32 @@
             "coder_A": {
               "no": {
                 "denominator": 77.0,
-                "estimate": 0.11688311688311688,
-                "numerator": 9.0
+                "estimate": 0.16883116883116883,
+                "numerator": 13.0
               },
               "yes": {
                 "denominator": 77.0,
-                "estimate": 0.8831168831168831,
-                "numerator": 68.0
+                "estimate": 0.8311688311688312,
+                "numerator": 64.0
               }
             },
             "coder_B": {
               "no": {
                 "denominator": 77.0,
-                "estimate": 0.15584415584415584,
-                "numerator": 12.0
+                "estimate": 0.2077922077922078,
+                "numerator": 16.0
               },
               "yes": {
                 "denominator": 77.0,
-                "estimate": 0.8441558441558441,
-                "numerator": 65.0
+                "estimate": 0.7922077922077922,
+                "numerator": 61.0
               }
             }
           },
           "minimum_category_count_per_coder": 10,
-          "status": "suppressed_sparse",
+          "status": "reported",
           "triggering_prevalence": {
-            "coder_A": {
-              "no": {
-                "denominator": 77.0,
-                "estimate": 0.11688311688311688,
-                "numerator": 9.0
-              }
-            },
+            "coder_A": {},
             "coder_B": {}
           }
         },
@@ -2025,31 +2022,7 @@
           "denominator": 77.0,
           "estimate": 0.9090909090909091,
           "numerator": 70.0,
-          "paired": 77,
-          "wilson_95": [
-            0.8240388171888766,
-            0.9552642893982226
-          ]
-        },
-        "specific_agreement": {
-          "no": {
-            "denominator": 21.0,
-            "estimate": 0.6666666666666666,
-            "numerator": 14.0,
-            "wilson_95": [
-              0.42270301285958145,
-              0.8452709061859219
-            ]
-          },
-          "yes": {
-            "denominator": 133.0,
-            "estimate": 0.9473684210526315,
-            "numerator": 126.0,
-            "wilson_95": [
-              0.8936038890461969,
-              0.9747326441183777
-            ]
-          }
+          "paired": 77
         }
       },
       "hostility": {
@@ -2062,17 +2035,17 @@
         },
         "confusion_matrix": [
           [
-            19,
+            17,
             1,
             0
           ],
           [
             0,
-            44,
-            8
+            46,
+            7
           ],
           [
-            0,
+            1,
             0,
             5
           ]
@@ -2082,35 +2055,35 @@
             "coder_A": {
               "no": {
                 "denominator": 77.0,
-                "estimate": 0.6753246753246753,
-                "numerator": 52.0
+                "estimate": 0.6883116883116883,
+                "numerator": 53.0
               },
               "unclear": {
                 "denominator": 77.0,
-                "estimate": 0.06493506493506493,
-                "numerator": 5.0
+                "estimate": 0.07792207792207792,
+                "numerator": 6.0
               },
               "yes": {
                 "denominator": 77.0,
-                "estimate": 0.2597402597402597,
-                "numerator": 20.0
+                "estimate": 0.23376623376623376,
+                "numerator": 18.0
               }
             },
             "coder_B": {
               "no": {
                 "denominator": 77.0,
-                "estimate": 0.5844155844155844,
-                "numerator": 45.0
+                "estimate": 0.6103896103896104,
+                "numerator": 47.0
               },
               "unclear": {
                 "denominator": 77.0,
-                "estimate": 0.16883116883116883,
-                "numerator": 13.0
+                "estimate": 0.15584415584415584,
+                "numerator": 12.0
               },
               "yes": {
                 "denominator": 77.0,
-                "estimate": 0.24675324675324675,
-                "numerator": 19.0
+                "estimate": 0.23376623376623376,
+                "numerator": 18.0
               }
             }
           },
@@ -2120,8 +2093,8 @@
             "coder_A": {
               "unclear": {
                 "denominator": 77.0,
-                "estimate": 0.06493506493506493,
-                "numerator": 5.0
+                "estimate": 0.07792207792207792,
+                "numerator": 6.0
               }
             },
             "coder_B": {}
@@ -2145,12 +2118,12 @@
         },
         "specific_agreement": {
           "no": {
-            "denominator": 97.0,
-            "estimate": 0.9072164948453608,
-            "numerator": 88.0,
+            "denominator": 100.0,
+            "estimate": 0.92,
+            "numerator": 92.0,
             "wilson_95": [
-              0.8288664719860117,
-              0.9517822707235418
+              0.8465966956834373,
+              0.9599418312985528
             ]
           },
           "unclear": {
@@ -2163,12 +2136,12 @@
             ]
           },
           "yes": {
-            "denominator": 39.0,
-            "estimate": 0.9743589743589743,
-            "numerator": 38.0,
+            "denominator": 36.0,
+            "estimate": 0.9444444444444444,
+            "numerator": 34.0,
             "wilson_95": [
-              0.8661288228640079,
-              0.9955394676045551
+              0.8138020111280075,
+              0.9851020283510721
             ]
           }
         }
@@ -2183,8 +2156,8 @@
         },
         "confusion_matrix": [
           [
-            20,
-            2,
+            17,
+            3,
             0,
             0,
             0
@@ -2192,30 +2165,30 @@
           [
             0,
             23,
+            7,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
             3,
-            0,
-            0
-          ],
-          [
-            0,
-            0,
-            5,
-            5,
             0
           ],
           [
             0,
             0,
             0,
-            6,
-            4
+            11,
+            1
           ],
           [
             1,
             0,
             0,
             0,
-            8
+            6
           ]
         ],
         "kappa_reporting": {
@@ -2223,8 +2196,35 @@
             "coder_A": {
               "agreement/support": {
                 "denominator": 77.0,
-                "estimate": 0.2857142857142857,
-                "numerator": 22.0
+                "estimate": 0.2597402597402597,
+                "numerator": 20.0
+              },
+              "disagreement/rebuttal": {
+                "denominator": 77.0,
+                "estimate": 0.38961038961038963,
+                "numerator": 30.0
+              },
+              "information-seeking": {
+                "denominator": 77.0,
+                "estimate": 0.1038961038961039,
+                "numerator": 8.0
+              },
+              "other": {
+                "denominator": 77.0,
+                "estimate": 0.15584415584415584,
+                "numerator": 12.0
+              },
+              "unclear": {
+                "denominator": 77.0,
+                "estimate": 0.09090909090909091,
+                "numerator": 7.0
+              }
+            },
+            "coder_B": {
+              "agreement/support": {
+                "denominator": 77.0,
+                "estimate": 0.23376623376623376,
+                "numerator": 18.0
               },
               "disagreement/rebuttal": {
                 "denominator": 77.0,
@@ -2233,45 +2233,18 @@
               },
               "information-seeking": {
                 "denominator": 77.0,
-                "estimate": 0.12987012987012986,
-                "numerator": 10.0
-              },
-              "other": {
-                "denominator": 77.0,
-                "estimate": 0.12987012987012986,
-                "numerator": 10.0
-              },
-              "unclear": {
-                "denominator": 77.0,
-                "estimate": 0.11688311688311688,
-                "numerator": 9.0
-              }
-            },
-            "coder_B": {
-              "agreement/support": {
-                "denominator": 77.0,
-                "estimate": 0.2727272727272727,
-                "numerator": 21.0
-              },
-              "disagreement/rebuttal": {
-                "denominator": 77.0,
-                "estimate": 0.3246753246753247,
-                "numerator": 25.0
-              },
-              "information-seeking": {
-                "denominator": 77.0,
-                "estimate": 0.1038961038961039,
-                "numerator": 8.0
-              },
-              "other": {
-                "denominator": 77.0,
-                "estimate": 0.14285714285714285,
-                "numerator": 11.0
-              },
-              "unclear": {
-                "denominator": 77.0,
                 "estimate": 0.15584415584415584,
                 "numerator": 12.0
+              },
+              "other": {
+                "denominator": 77.0,
+                "estimate": 0.18181818181818182,
+                "numerator": 14.0
+              },
+              "unclear": {
+                "denominator": 77.0,
+                "estimate": 0.09090909090909091,
+                "numerator": 7.0
               }
             }
           },
@@ -2279,17 +2252,22 @@
           "status": "suppressed_sparse",
           "triggering_prevalence": {
             "coder_A": {
-              "unclear": {
-                "denominator": 77.0,
-                "estimate": 0.11688311688311688,
-                "numerator": 9.0
-              }
-            },
-            "coder_B": {
               "information-seeking": {
                 "denominator": 77.0,
                 "estimate": 0.1038961038961039,
                 "numerator": 8.0
+              },
+              "unclear": {
+                "denominator": 77.0,
+                "estimate": 0.09090909090909091,
+                "numerator": 7.0
+              }
+            },
+            "coder_B": {
+              "unclear": {
+                "denominator": 77.0,
+                "estimate": 0.09090909090909091,
+                "numerator": 7.0
               }
             }
           }
@@ -2314,48 +2292,48 @@
         },
         "specific_agreement": {
           "agreement/support": {
-            "denominator": 43.0,
-            "estimate": 0.9302325581395349,
-            "numerator": 40.0,
+            "denominator": 38.0,
+            "estimate": 0.8947368421052632,
+            "numerator": 34.0,
             "wilson_95": [
-              0.8086197627548126,
-              0.9767849956539459
+              0.7499955883422039,
+              0.9601337909808858
             ]
           },
           "disagreement/rebuttal": {
-            "denominator": 51.0,
-            "estimate": 0.9019607843137255,
+            "denominator": 56.0,
+            "estimate": 0.8214285714285714,
             "numerator": 46.0,
             "wilson_95": [
-              0.7835184403019151,
-              0.958992085605258
+              0.6899151258828712,
+              0.9048564983676993
             ]
           },
           "information-seeking": {
-            "denominator": 18.0,
-            "estimate": 0.5555555555555556,
+            "denominator": 20.0,
+            "estimate": 0.5,
             "numerator": 10.0,
             "wilson_95": [
-              0.30090479585914326,
-              0.7840253161101677
+              0.26353201516963287,
+              0.7364679848303671
             ]
           },
           "other": {
-            "denominator": 21.0,
-            "estimate": 0.5714285714285714,
-            "numerator": 12.0,
+            "denominator": 26.0,
+            "estimate": 0.8461538461538461,
+            "numerator": 22.0,
             "wilson_95": [
-              0.33089220951878096,
-              0.7823674870513827
+              0.6491010714909891,
+              0.9423727838818525
             ]
           },
           "unclear": {
-            "denominator": 21.0,
-            "estimate": 0.7619047619047619,
-            "numerator": 16.0,
+            "denominator": 14.0,
+            "estimate": 0.8571428571428571,
+            "numerator": 12.0,
             "wilson_95": [
-              0.5242345572201107,
-              0.9028488704263253
+              0.5808310022407628,
+              0.9629357312481376
             ]
           }
         }
@@ -2364,34 +2342,34 @@
     "paired_rows": 77,
     "planted_agreement": {
       "context_sufficient": {
-        "cohens_kappa": 0.6152748037116345,
+        "cohens_kappa": 0.7033571821684094,
         "confusion_matrix": [
           [
-            63,
+            59,
             5
           ],
           [
             2,
-            7
+            11
           ]
         ],
         "raw_agreement": 0.9090909090909091
       },
       "hostility": {
-        "cohens_kappa": 0.7795801526717556,
+        "cohens_kappa": 0.772189349112426,
         "confusion_matrix": [
           [
-            19,
+            17,
             1,
             0
           ],
           [
             0,
-            44,
-            8
+            46,
+            7
           ],
           [
-            0,
+            1,
             0,
             5
           ]
@@ -2399,11 +2377,11 @@
         "raw_agreement": 0.8831168831168831
       },
       "position": {
-        "cohens_kappa": 0.7444124806373092,
+        "cohens_kappa": 0.7419571045576407,
         "confusion_matrix": [
           [
-            20,
-            2,
+            17,
+            3,
             0,
             0,
             0
@@ -2411,30 +2389,30 @@
           [
             0,
             23,
+            7,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
             3,
-            0,
-            0
-          ],
-          [
-            0,
-            0,
-            5,
-            5,
             0
           ],
           [
             0,
             0,
             0,
-            6,
-            4
+            11,
+            1
           ],
           [
             1,
             0,
             0,
             0,
-            8
+            6
           ]
         ],
         "raw_agreement": 0.8051948051948052

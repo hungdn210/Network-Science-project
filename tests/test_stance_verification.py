@@ -19,7 +19,12 @@ from wtad.stance_verification import run_verification
 TOPIC = "israel_palestine"
 
 
-def test_verification_uses_the_common_cohort_and_separate_supplementary_returns(tmp_path, monkeypatch):
+@pytest.mark.parametrize("share, label_b, priority", [
+    (None, "B", False), (0.5, "B", False), (0.5, "A", False), (0.5, "B", True), (0.5, "A", True),
+])
+def test_verification_uses_the_common_cohort_and_separate_supplementary_returns(
+    tmp_path, monkeypatch, share, label_b, priority,
+):
     project = tmp_path / "project"
     shutil.copytree(PROJECT_ROOT / "config", project / "config", ignore=shutil.ignore_patterns("paths.local.toml"))
     settings = project / "config/project.toml"
@@ -64,20 +69,24 @@ def test_verification_uses_the_common_cohort_and_separate_supplementary_returns(
                          "inclusion_probability": 1.0}], {}, roster["pilot"], 42)
     _, heldout = directories(paths, "heldout", TOPIC)
     heldout.mkdir(parents=True)
+    sampled = {5: "B", 8: "B"}
+    if priority:
+        sampled.update({1: "A", 2: "A"})
     publish_sample(paths, TOPIC, "heldout", digest, [
-        {"user": user, "side": "B", "probability_a": 0.1, "evidence_ids": [user * 100], "text": "Invented",
-         "stratum": "outside:B:activity_1", "inclusion_probability": 0.5}
-        for user in (5, 8)
-    ], {}, roster["heldout"], 42)
+        {"user": user, "side": side, "probability_a": 0.1 if side == "B" else 0.9,
+         "evidence_ids": [user * 100], "text": "Invented", "stratum": f"outside:{side}:activity_1",
+         "inclusion_probability": 0.5}
+        for user, side in sampled.items()
+    ], {}, roster["heldout"], 42, coder_b_share=share, minority_sides=("B",) if priority else None)
     from wtad.stance_sheets import Settings
     from wtad.stance_workflow import evaluate_sheets
 
     evaluate = Settings.load(project)
-    for coder in CODERS:
-        complete(paths, "heldout", TOPIC, coder, lambda _: "B")
+    complete(paths, "heldout", TOPIC, CODERS[0], lambda row: row["side"])
+    complete(paths, "heldout", TOPIC, CODERS[1], lambda _: label_b)
     evaluate_sheets(paths, TOPIC, "heldout", evaluate)
     result = run_verification(TOPIC, 2, project=project)
-    assert result["heldout_verified"] == {"B": 1}
+    assert result["heldout_verified"] == {"B": int(label_b == "B")}
     assert result["pending_batch"] == "verify_0001"
     assert result["unsampled_accounts"] == 0
     for coder in CODERS:
@@ -87,7 +96,11 @@ def test_verification_uses_the_common_cohort_and_separate_supplementary_returns(
     for coder in CODERS:
         complete(paths, "verify_0001", TOPIC, coder, lambda _: "B")
     result = run_verification(TOPIC, 2, project=project)
-    assert result["passes_final_measurement"]
-    assert result["total_verified"] == {"B": 2}
+    assert result["passes_final_measurement"] == (label_b == "B")
+    assert result["precision_pass"] == (label_b == "B")
+    assert result["total_verified"] == {"B": 1 + int(label_b == "B")}
     assert result["pending_batch"] is None
-    assert all(item["sample_denominator"] == 2 for item in result["heldout_precision"]["B"].values())
+    precision_a, precision_b = (result["heldout_precision"]["B"][coder] for coder in CODERS)
+    assert precision_a["sample_denominator"] == 2
+    assert precision_b["sample_denominator"] == (1 if share and not priority else 2)
+    assert precision_a["denominator"] == precision_b["denominator"] == 4

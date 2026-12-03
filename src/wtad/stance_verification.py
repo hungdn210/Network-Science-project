@@ -11,13 +11,13 @@ import duckdb
 from .analysis_inputs import require_analysis_inputs
 from .coding_roster import check_assignment, key_path, legacy_names, load_roster, return_path
 from .config import PROJECT_ROOT, load_paths, load_project
-from .g2_feasibility import feasible_topology, prediction_binding
+from .g2_feasibility import feasible_topology, predicted_minority_sides, prediction_binding
 from .pass1_state import file_sha256, read_json, run_lock, write_json
 from .private_paths import coding_paths
-from .stance_eval import CODERS, SIDES, validation_report
+from .stance_eval import CODERS, SIDES
 from .stance_model import POST_SEPARATOR
 from .stance_sheets import EvidenceSource, Settings, directories, publish_sample, sample_keys, seed_for
-from .stance_workflow import _preserved_labels, _read_snapshot, _stage_users
+from .stance_workflow import _preserved_labels, _stage_users, heldout_report, read_heldout_snapshot
 
 
 BATCH_NAME = re.compile(r"verify_[0-9]{4}")
@@ -32,7 +32,7 @@ def _prediction_frame(inputs, thresholds):
     counts = Counter(labels[user] for user in cohort)
     if not cohort:
         raise ValueError("Minority verification requires an eligible common cohort.")
-    sides = tuple(side for side in SIDES if counts[side] == min(counts[s] for s in SIDES))
+    sides = predicted_minority_sides(counts)
     return {user: labels[user] for user in cohort if labels[user] in sides}, sides, labels, binding
 
 
@@ -48,22 +48,20 @@ def _heldout(coding, topic, digest, binding, settings, names):
         check_assignment(read_json(receipt), names)
     if "prediction_binding" in sample and sample["prediction_binding"] != binding:
         raise ValueError("Held-out sample does not match the current frozen predictions.")
-    first = sample_keys(coding, "heldout", topic, CODERS[0], digest)
-    pairs = _read_snapshot(snapshot, first)
-    report = validation_report(
-        *zip(*pairs, strict=True), topic=topic, stage="heldout", draws=settings.bootstrap_draws,
-        seed=settings.seed, predictions=[row["side"] for row in first],
-        design={"strata": [row["stratum"] for row in first],
-                "probabilities": [float(row["inclusion_probability"]) for row in first]},
-    )
+    first, pairs = read_heldout_snapshot(coding, topic, digest)
+    report = heldout_report(topic, first, pairs, settings, sample.get("coder_b_subset"))
     precision = {side: {
         coder: report["classifier"][coder]["inverse_probability_weighted"]["by_side"][side]["precision"]
         for coder in CODERS
     } for side in SIDES}
-    return first, pairs, precision, {
+    hashes = {
         "heldout_snapshot_sha256": file_sha256(snapshot),
         "heldout_key_sha256": file_sha256(key_path(keys, CODERS[0])),
+        "heldout_sample_sha256": file_sha256(keys / "sample.json"),
     }
+    if "coder_b_subset" in sample:
+        hashes["heldout_coder_B_key_sha256"] = file_sha256(key_path(keys, CODERS[1]))
+    return first, pairs, precision, hashes
 
 
 def _verified(keys, pairs, minority):

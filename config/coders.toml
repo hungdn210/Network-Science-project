@@ -18,4 +18,7 @@ coder_A = "Nicola"
 coder_B = "Claudio"
 
 [topicality]
+coder_A = "Nicola"
+
+[hand_traces]
 coder_A = "Harry"

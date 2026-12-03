@@ -8,12 +8,14 @@ from random import Random
 import re
 import secrets
 from tempfile import TemporaryDirectory
+import tomllib
 
 import duckdb
 
 from .analysis_freeze import has_frozen_marker, require_topic_decision
 from .coding_roster import (CODERS, LEGACY, check_assignment, has_labels, key_path, legacy_names, load_roster,
                             return_path, sheet_name, supersede)
+from .coding_subset import stratified_subset, valid_share
 from .config import PROJECT_ROOT, load_paths
 from .pass1_state import file_sha256, read_json, run_lock, write_json
 from .pass2_sheets import query_rows, spreadsheet_text, write_csv
@@ -47,6 +49,14 @@ def frozen_plan(project):
     if not has_frozen_marker(contents.decode("utf-8-sig")):
         raise RuntimeError("Real RQ2 requires an affirmative FROZEN marker in analysis_plan.md and stance labels.")
     return sha256(contents).hexdigest()
+
+
+def load_coder_b_share(project=PROJECT_ROOT):
+    with (project / "config/rq2.toml").open("rb") as stream:
+        share = tomllib.load(stream).get("rq2_coder_b_share")
+    if not valid_share(share):
+        raise ValueError("config/rq2.toml requires rq2_coder_b_share in (0, 1]")
+    return share
 
 
 def stance_path(paths, topic):
@@ -184,17 +194,17 @@ def _add_text(db, sample, chunks):
                    actor_text_status="recovered" if actor else "missing")
 
 
-def _publish_sample(sheets, keys, sample, manifest, names):
-    topic, mode = manifest["topic"], manifest["teammate_mode"]
-    teammate_size = len(sample) if mode == "all" else (len(sample) + 1) // 2
-    teammate_rows = Random(seed_for(SEED, topic, "double-code")).sample(range(len(sample)), teammate_size)
+def _publish_sample(sheets, keys, sample, manifest, names, share):
+    topic = manifest["topic"]
+    second, subset = stratified_subset(sample, "cell", share, seed_for(SEED, topic, "double-code"))
+    manifest["coder_b_subset"] = subset
     secret = secrets.token_bytes(32)
     sheets.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=keys) as staging:
         staging = Path(staging)
         manifest["coders"] = {}
         manifest["coder_names"] = names
-        for coder, indices in zip(CODERS, (list(range(len(sample))), sorted(teammate_rows)), strict=True):
+        for coder, indices in zip(CODERS, (list(range(len(sample))), second), strict=True):
             Random(seed_for(SEED, topic, coder, "sheet order")).shuffle(indices)
             sheet_rows, key_rows = [], []
             for i in indices:
@@ -221,12 +231,15 @@ def _publish_sample(sheets, keys, sample, manifest, names):
 
 
 def generate_sheets(paths, topic, stance, mode, plan_digest, *, source=None, proximity=None, users=None, minimum=None,
-                    roster=None):
+                    roster=None, project=PROJECT_ROOT):
     source = source or paths
-    names = (load_roster() if roster is None else roster)["rq2"]
+    names = (load_roster(project) if roster is None else roster)["rq2"]
+    explicit_shares = {"all": 1.0, "half": 0.5}
+    share = load_coder_b_share(project) if mode is None else explicit_shares[mode]
+    allocation = {1.0: "all", 0.5: "half"}.get(share, "partial")
     sheets, keys = directories(paths, topic)
     interactions, pass2_manifest, pass2_digest = retained_source(source, topic)
-    design = {"topic": topic, "seed": SEED, "teammate_mode": mode, "plan_sha256": plan_digest,
+    design = {"topic": topic, "seed": SEED, "teammate_mode": allocation, "plan_sha256": plan_digest,
               "stance_sha256": file_sha256(stance), "pass2_manifest_sha256": pass2_digest}
     if proximity is not None:
         design.update(overlap_stratified=True, proximity_sha256=file_sha256(proximity))
@@ -234,7 +247,8 @@ def generate_sheets(paths, topic, stance, mode, plan_digest, *, source=None, pro
     with run_lock(keys):
         if manifest_path.exists():
             existing = read_json(manifest_path)
-            if any(existing.get(key) != value for key, value in design.items()):
+            old_share = existing.get("coder_b_subset", {}).get("share", explicit_shares.get(existing.get("teammate_mode")))
+            if old_share != share or any(existing.get(key) != value for key, value in design.items()):
                 raise ValueError("An RQ2 sample already exists for a different input or allocation")
             if existing.get("coder_names", names) == names:
                 for coder in CODERS:
@@ -265,7 +279,7 @@ def generate_sheets(paths, topic, stance, mode, plan_digest, *, source=None, pro
         if proximity is not None and file_sha256(proximity) != design["proximity_sha256"]:
             raise ValueError("The proximity interface changed while generating RQ2 sheets")
         manifest = design | {"cells": counts, "rows": len(sample)}
-        _publish_sample(sheets, keys, sample, manifest, names)
+        _publish_sample(sheets, keys, sample, manifest, names, share)
         return manifest
 
 
@@ -364,6 +378,10 @@ def evaluate(paths, topic, *, roster=None):
         by_role = {role: labels[role] if role in labels else labels[LEGACY[role]] for role in CODERS}
         first, second = ({_event(row): row | by_role[role][row["display_id"]] for row in key_rows[role]}
                          for role in CODERS)
+        if (len(first) != len(key_rows[CODERS[0]]) or len(second) != len(key_rows[CODERS[1]])
+                or not second.keys() <= first.keys()
+                or any(second[event]["cell"] != first[event]["cell"] for event in second)):
+            raise ValueError("The RQ2 coder keys disagree about membership in the sample")
         pairs = [(first[event], label) for event, label in second.items()]
         report = statistics(manifest, list(first.values()), pairs)
         write_json(report_path, report)

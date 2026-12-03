@@ -16,8 +16,9 @@ import tomllib
 
 import duckdb
 
-from .coding_roster import (LEGACY, assignments, check_assignment, has_labels, key_path, legacy_names, private_path,
+from .coding_roster import (CODERS, LEGACY, assignments, check_assignment, has_labels, key_path, legacy_names, private_path,
                             return_path, sheet_name, supersede)
+from .coding_subset import stratified_subset, valid_share
 from .config import PROJECT_ROOT
 from .pass1_state import file_sha256, read_json, write_json
 from .pass2_sheets import spreadsheet_text, write_csv
@@ -39,6 +40,7 @@ class Settings:
     outer_folds: int
     calibration_folds: int
     bootstrap_draws: int
+    heldout_coder_b_share: float = 0.5
 
     @classmethod
     def load(cls, project=PROJECT_ROOT):
@@ -46,7 +48,8 @@ class Settings:
             settings = cls(**tomllib.load(stream))
         if (min(settings.pilot_size, settings.development_size, settings.heldout_size) < 9
                 or settings.evidence_cap < 1 or not 0 < settings.unclear_half_width < 0.5
-                or min(settings.outer_folds, settings.calibration_folds) < 2 or settings.bootstrap_draws < 1):
+                or min(settings.outer_folds, settings.calibration_folds) < 2 or settings.bootstrap_draws < 1
+                or not valid_share(settings.heldout_coder_b_share)):
             raise ValueError("Invalid stance settings")
         return settings
 
@@ -262,10 +265,20 @@ def check_reissue(paths, stage, topic, names):
         raise ValueError(f"Preserve the original returns and keys before reissuing {stage} {topic}")
 
 
-def publish_sample(paths, topic, stage, source_digest, rows, summary, names, seed):
+def publish_sample(paths, topic, stage, source_digest, rows, summary, names, seed, *, coder_b_share=None,
+                   minority_sides=None):
     sheets, keys = directories(paths, stage, topic)
     if not rows and not (stage == "dev" and "reliability_sample_sha256" in summary):
         raise ValueError(f"No eligible rows for {stage} {topic}")
+    orders = {coder: list(range(len(rows))) for coder in names}
+    if coder_b_share is not None:
+        priority = None if minority_sides is None else {row["stratum"] for row in rows if row["side"] in minority_sides}
+        selected, subset = stratified_subset(rows, "stratum", coder_b_share,
+                                             seed_for(seed, topic, stage, "coder_B subset"), priority_strata=priority)
+        if minority_sides is not None:
+            subset["predicted_minority_sides"] = minority_sides
+        orders[CODERS[1]] = selected
+        summary = summary | {"coder_b_subset": subset}
     with TemporaryDirectory(dir=keys) as scratch:
         scratch = Path(scratch)
         sheets.mkdir(parents=True, exist_ok=True)
@@ -274,7 +287,7 @@ def publish_sample(paths, topic, stage, source_digest, rows, summary, names, see
         if stage == "heldout":
             key_fields += ("probability_a", "side")
         for coder, person in names.items():
-            order = list(range(len(rows)))
+            order = orders[coder]
             Random(seed_for(seed, topic, stage, coder)).shuffle(order)
             sheet_rows, key_rows = [], []
             for i in order:
@@ -285,6 +298,8 @@ def publish_sample(paths, topic, stage, source_digest, rows, summary, names, see
                                 | {"evidence_ids": json.dumps(row["evidence_ids"])})
             write_csv(scratch / sheet_name(person, stage, topic), SHEET_FIELDS, sheet_rows)
             write_csv(scratch / f"{coder}_key.csv", key_fields, key_rows)
+        if coder_b_share is not None:
+            summary["keys_sha256"] = {coder: file_sha256(scratch / f"{coder}_key.csv") for coder in names}
         write_json(scratch / "sample.json", {"stage": stage, "topic": topic, "pass2_manifest_sha256": source_digest,
                                             "rows": len(rows), "coder_names": names, **summary})
         supersede(sheets, existing_templates(sheets, stage, topic), batch=scratch.name)
@@ -301,9 +316,15 @@ def sample_keys(paths, stage, topic, coder, source_digest=None):
     manifest = read_json(keys / "sample.json")
     if source_digest is not None and manifest["pass2_manifest_sha256"] != source_digest:
         raise ValueError("Stance sheet keys belong to a different pass-2 run")
-    with key_path(keys, coder).open(encoding="utf-8-sig", newline="") as stream:
+    path = key_path(keys, coder)
+    if "keys_sha256" in manifest and file_sha256(path) != manifest["keys_sha256"][coder]:
+        raise ValueError("Stance key differs from the sample manifest")
+    with path.open(encoding="utf-8-sig", newline="") as stream:
         rows = list(csv.DictReader(stream))
-    if len(rows) != manifest["rows"] or len({row["display_id"] for row in rows}) != len(rows):
+    expected = manifest["rows"]
+    if coder == CODERS[1] and (subset := manifest.get("coder_b_subset")) is not None:
+        expected = sum(stratum["drawn"] for stratum in subset["strata"].values())
+    if len(rows) != expected or len({row["display_id"] for row in rows}) != len(rows):
         raise ValueError("Stance key row count or display IDs differ from the sample manifest")
     return rows
 

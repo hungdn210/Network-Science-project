@@ -33,6 +33,12 @@ def feasible_topology(interactions, accounts):
     return cohort[LAYERS[0]], edges, len(matched - {None})
 
 
+def predicted_minority_sides(counts):
+    """Return the smaller side of the common cohort, or both sides on a tie."""
+    minority_count = min(counts[side] for side in SIDES)
+    return tuple(side for side in SIDES if counts[side] == minority_count)
+
+
 def projected_width(edges, cohort, minority, rng):
     accounts = {user: i for i, user in enumerate(sorted(cohort))}
     rows = [(accounts[a], accounts[b], code) for code, layer in enumerate(LAYERS)
@@ -73,12 +79,12 @@ def write_feasibility(source, model, topic, thresholds):
                   if row["side"] in SIDES}
         cohort, edges, matched = feasible_topology(inputs.interaction_rows(), labels.keys())
         counts = Counter(labels[user] for user in cohort)
-        a, b = (counts[side] for side in SIDES)
+        sides = predicted_minority_sides(counts)
         seed = load_project()["seeds"]["nulls"]
         rng = null_rng(seed, NullStream.G2_FEASIBILITY)
-        width, defined = projected_width(edges, cohort, min(a, b), rng)
-        feasibility = {"topic": topic, "predicted_minority_side": "tie" if a == b else SIDES[int(a > b)],
-                       "predicted_minority_accounts": min(a, b), "matched_target_posts": matched,
+        width, defined = projected_width(edges, cohort, counts[sides[0]], rng)
+        feasibility = {"topic": topic, "predicted_minority_side": "tie" if len(sides) == 2 else sides[0],
+                       "predicted_minority_accounts": counts[sides[0]], "matched_target_posts": matched,
                        "primary_interval_half_width_percentage_points": width}
         target = model / "g2_feasibility.json"
         write_json(target, {"feasibility": feasibility, "projection": {

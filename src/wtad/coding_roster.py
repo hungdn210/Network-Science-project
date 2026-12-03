@@ -12,7 +12,7 @@ from .config import PROJECT_ROOT
 CODERS = ("coder_A", "coder_B")
 LEGACY = dict(zip(CODERS, ("harry", "teammate"), strict=True))
 STAGES = dict.fromkeys(("pilot", "dev_reliability", "heldout", "rq2"), CODERS) | {
-    "dev_training": CODERS[:1], "topicality": CODERS[:1],
+    "dev_training": CODERS[:1], "topicality": CODERS[:1], "hand_traces": CODERS[:1],
 }
 COLUMNS = {"rq2": "position_hostility_context_sufficient", "topicality": "topical_yes_no"}
 

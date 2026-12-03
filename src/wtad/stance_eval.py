@@ -94,28 +94,42 @@ def evaluate_labels(reference, predicted, *, probabilities=None, strata=None, dr
     }
 
 
-def validation_report(first, second, *, topic, stage, draws, seed, predictions=None, design=None):
+def validation_report(first, second, *, topic, stage, draws, seed, predictions=None, design=None,
+                      coder_b_probabilities=None):
     """Compare independent coders, and score a held-out classifier against each one."""
+    paired_first, paired_second = first, second
+    paired_predictions, paired_design = predictions, design
+    if coder_b_probabilities is not None:
+        paired = np.array([label is not None for label in second])
+        paired_first, paired_second = np.asarray(first)[paired], np.asarray(second)[paired]
+        paired_predictions = np.asarray(predictions)[paired]
+        paired_design = {"strata": np.asarray(design["strata"])[paired],
+                         "probabilities": np.asarray(design["probabilities"])[paired] * coder_b_probabilities}
     report = {"topic": topic, "stage": stage, "pre_adjudication": True,
               "agreement": {"reference": CODERS[0], "second": CODERS[1],
-                            "unweighted": evaluate_labels(first, second, draws=draws, seed=seed)}}
-    if design is not None:
+                            "unweighted": evaluate_labels(paired_first, paired_second, draws=draws, seed=seed)}}
+    if paired_design is not None:
         report["agreement"]["inverse_probability_weighted"] = evaluate_labels(
-            first, second, **design, draws=draws, seed=seed)
+            paired_first, paired_second, **paired_design, draws=draws, seed=seed)
+        if stage == "heldout":
+            report["agreement"]["primary"] = "inverse_probability_weighted"
+            report["agreement"]["descriptive"] = "unweighted"
     if stage in (DEV_RELIABILITY_STAGE, "heldout"):
-        a, b = ([label if label in SIDES else COLLAPSED_LABELS[-1] for label in coder] for coder in (first, second))
+        a, b = ([label if label in SIDES else COLLAPSED_LABELS[-1] for label in coder]
+                for coder in (paired_first, paired_second))
         collapsed = {"unweighted": evaluate_labels(a, b, labels=COLLAPSED_LABELS, draws=draws, seed=seed)}
-        if design is not None:
+        if paired_design is not None:
             collapsed["inverse_probability_weighted"] = evaluate_labels(
-                a, b, **design, labels=COLLAPSED_LABELS, draws=draws, seed=seed)
+                a, b, **paired_design, labels=COLLAPSED_LABELS, draws=draws, seed=seed)
         report["agreement"]["collapsed"] = collapsed
     if predictions is not None:
         report["classifier"] = {}
-        for coder, labels in zip(CODERS, (first, second), strict=True):
+        inputs = ((first, predictions, design), (paired_second, paired_predictions, paired_design))
+        for coder, (labels, scored, weights) in zip(CODERS, inputs, strict=True):
             report["classifier"][coder] = {
-                "unweighted": evaluate_labels(labels, predictions, draws=draws, seed=seed,
+                "unweighted": evaluate_labels(labels, scored, draws=draws, seed=seed,
                                               coder_roles=(coder, "classifier")),
-                "inverse_probability_weighted": evaluate_labels(labels, predictions, **design, draws=draws, seed=seed,
+                "inverse_probability_weighted": evaluate_labels(labels, scored, **weights, draws=draws, seed=seed,
                                                                 coder_roles=(coder, "classifier")),
             }
     return report

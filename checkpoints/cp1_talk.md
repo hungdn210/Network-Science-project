@@ -1,6 +1,6 @@
 # CP1 walkthrough
 
-<!-- Harry teaches back the blinded feasibility check added in the audit, alongside the project overview. The teammates teach back the network and coding designs led by Harry. -->
+<!-- Harry presents the project overview and blinded feasibility check. Claudio and Nicola present the network and coding designs led by Harry. -->
 
 ## Harry
 
@@ -12,7 +12,7 @@ The Failla–Rossetti archive lets us link a reaction to the post it targets. Th
 
 The blinded gate checks whether independent coders can apply the stance rules and whether the network supplies enough evidence. If both topics pass, Israel–Palestine is primary and Russia–Ukraine replicates it. If one passes, we use that topic. If neither passes, we compare follow overlap on the same post and test low-overlap bridges without stance. We freeze the design Monday evening, before Tuesday’s gate.
 
-## Teammate on network comparisons
+## Claudio on network comparisons
 
 Our headline gives every shared post equal weight in each layer, then pools the weighted reactors for the decomposition. The separate pooled estimate counts each directed pair once per layer.
 
@@ -20,8 +20,8 @@ Our reference networks shuffle who connects to whom while keeping each account�
 
 We compare the number of shared followees among pairs with similar list sizes and check whether heavily followed accounts drive the pattern. Kitagawa describes the observed gap and the difference in crossing rates at comparable follow overlap. The snapshot is undated. Influence, homophily and shared environments can leave the same pattern. [Lecture eleven, pages twenty to twenty-three](../../UZH_master_materials/UZH_modules/Network%20Science/materials/Session%2011/L11_Social_Networks_2026-handout.pdf)
 
-## Teammate on stance and conversation coding
+## Nicola on stance and conversation coding
 
 We look for an account’s position on an immediate ceasefire in Gaza or continued international military assistance to Ukraine. Sympathy for Ukrainian civilians alone leaves the policy position unclear. Independent coders use posts set aside for stance, so the reactions counted in the network stay separate from the evidence used to assign sides.
 
-We’ll read sampled replies and quotes to distinguish agreement, rebuttal and questions. We’ll rank bridge accounts by low-overlap partners on one set of links and test concentration on a separate set. We welcome feedback on how clearly the design distinguishes the two estimands and their limitations.
+Claudio and I independently code the full pilot and development reliability sets. I also code development training and the descriptive topicality audit. Harry reviews the hand traces. For final stance validation and the replies and quotes we read for RQ2, I code all the sampled rows and Claudio independently codes a stratified half. We’ll rank bridge accounts by low-overlap partners on one set of links and test concentration on a separate set. We welcome feedback on how clearly the design distinguishes the two estimands and their limitations.

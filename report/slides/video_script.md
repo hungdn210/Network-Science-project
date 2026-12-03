@@ -74,7 +74,7 @@ Nicola will explain how the two coders worked independently, what agreement tell
 
 **Speaker notes**
 
-I coded [the completed development subset or held-out set, as applicable] as coder A. Claudio coded the same cases independently as coder B. The sheets showed the reserved evidence in a separate order for each coder. We used the same proposition and rubric. The workflow kept the coders' returns separate, so each person finished their judgments before seeing the other's. We saved the original returns before discussing disagreements. Those original paired judgments are the basis for this agreement table.
+I coded [the completed development reliability or held-out set, as applicable] as coder A. Claudio independently coded the full development reliability set and a stratified half of the held-out set. The sheets showed the reserved evidence in a separate order for each coder. We used the same proposition and rubric. The workflow kept the coders' returns separate, so each person finished their judgments before seeing the other's. We saved the original returns before discussing disagreements. Those original paired judgments are the basis for this agreement table.
 
 Read the diagonal as cases on which we agreed. Elsewhere the table shows which distinctions caused disagreements. We report [the paired count] and [raw agreement with its interval] alongside the prespecified collapsed categories. That makes it possible to see whether disagreements are mainly about which side an account takes or about whether there is enough evidence for a side.
 
@@ -158,7 +158,7 @@ Show [whether the pattern holds in both fold orders], including any difference t
 
 **Speaker notes**
 
-Nicola coded the full sample of replies and quotes as coder A. I coded [the approved full sample or subset] independently as coder B. The sample includes both directions of crossing and within-side references. We used the reacting message and the immediate target where context was recovered. We coded what the reacting message communicated, and we marked hostility and whether context was sufficient as separate judgments. We saved the independent decisions before discussing them.
+Nicola coded the full sample of replies and quotes as coder A. I independently coded a stratified half as coder B. The sample includes both directions of crossing and within-side references. We used the reacting message and the immediate target where context was recovered. We coded what the reacting message communicated, and we marked hostility and whether context was sufficient as separate judgments. We saved the independent decisions before discussing them.
 
 The estimates apply to eligible events. Each sampling cell has a recorded selection probability and events receive weights that let the pooled proportions represent the full eligible frame. Draw attention to [the category estimate, its interval and its eligible denominator] for [the layer and direction on this slide]. Compare it with [the relevant within-side reference or cross-minus-within estimate]. State [the double-coded count and reliability result] and [the missing-context count or share with its denominator].
 
@@ -168,7 +168,7 @@ We can now distinguish a recorded reply or quote from the language the coder jud
 
 **18:05–19:00 · Claudio**  
 **Message** · An independent run traces displayed numbers through locked code and frozen inputs.  
-**Visual** · Rebuild check card. Insert `[actual OS, revision, commands, discrepancy disposition and report-check output]` from Claudio's clean-machine log.
+**Visual** · Rebuild check card. Insert `[actual OS, revision, commands, discrepancy disposition and report-check output]` from Nicola's clean-machine log.
 
 **Speaker notes**
 
