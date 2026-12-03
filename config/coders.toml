@@ -1,0 +1,21 @@
+[pilot]
+coder_A = "Nicola"
+coder_B = "Claudio"
+
+[dev_reliability]
+coder_A = "Nicola"
+coder_B = "Claudio"
+
+[dev_training]
+coder_A = "Nicola"
+
+[heldout]
+coder_A = "Nicola"
+coder_B = "Claudio"
+
+[rq2]
+coder_A = "Nicola"
+coder_B = "Claudio"
+
+[topicality]
+coder_A = "Harry"

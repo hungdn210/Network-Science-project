@@ -1,0 +1,16 @@
+# v0, to be frozen on 6 December by Harry
+status = "v0, to be frozen on 6 December by Harry"
+
+[israel_palestine]
+proposition = "There should be an immediate ceasefire in Gaza."
+A = "Supports an immediate ceasefire in Gaza"
+B = "Opposes an immediate ceasefire in Gaza"
+pilot_a = '\b(ceasefire now|immediate ceasefire|stop (the fighting|the war) now|ceasefire today)\b'
+pilot_b = '\b(no ceasefire|against (an? )?(immediate )?ceasefire|reject (an? )?(immediate )?ceasefire|too soon for (an? )?ceasefire|keep fighting)\b'
+
+[russia_ukraine]
+proposition = "International military assistance to Ukraine should continue."
+A = "Supports continuing international military assistance to Ukraine"
+B = "Opposes continuing international military assistance to Ukraine"
+pilot_a = '\b(keep (sending|providing|arming)|continue (military aid|sending|providing)|more (weapons|military aid)|keep (the )?(arms|weapons|military aid) flowing)\b'
+pilot_b = '\b(stop (sending|providing|arming)|end (the )?(military aid|arms shipments)|no more (weapons|military aid)|cut (the )?military aid)\b'

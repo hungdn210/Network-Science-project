@@ -1,0 +1,299 @@
+{
+  "action_cleanup": {
+    "quote": {
+      "collision_actions_removed_after_self_edges": 0,
+      "exact_duplicates_removed_after_self_edges": 71426,
+      "invalid_source_ids_removed_after_self_edges": 0,
+      "raw_action_flags": {
+        "dual_action": 222091,
+        "self_edge": 1373998
+      },
+      "self_edges_flagged": 1373998,
+      "self_edges_removed_after_join": 1373753
+    },
+    "reply": {
+      "collision_actions_removed_after_self_edges": 0,
+      "exact_duplicates_removed_after_self_edges": 118995,
+      "invalid_source_ids_removed_after_self_edges": 0,
+      "raw_action_flags": {
+        "dual_action": 222091,
+        "self_edge": 10037338
+      },
+      "self_edges_flagged": 10037338,
+      "self_edges_removed_after_join": 10017240
+    },
+    "repost": {
+      "collision_actions_removed_after_self_edges": 0,
+      "exact_duplicates_removed_after_self_edges": 12529,
+      "invalid_source_ids_removed_after_self_edges": 0,
+      "raw_action_flags": {
+        "inherited_quote": 5718581,
+        "inherited_reply": 4323676
+      },
+      "self_edges_flagged": 0,
+      "self_edges_removed_after_join": 0
+    }
+  },
+  "anchor_dictionary": "strict",
+  "archive_window": [
+    "2023-02-17",
+    "2024-03-18"
+  ],
+  "coding_sheets": {
+    "israel_palestine": {
+      "enriched_draws": {
+        "broad_only": 100,
+        "strict": 100,
+        "superset_only": 100
+      },
+      "population_by_stratum": {
+        "broad_only": 236770,
+        "other": 85043862,
+        "strict": 367394,
+        "superset_only": 95824
+      },
+      "random_draws": 100,
+      "requested_per_draw": 100,
+      "total_draws": 400
+    },
+    "russia_ukraine": {
+      "enriched_draws": {
+        "broad_only": 100,
+        "strict": 100,
+        "superset_only": 100
+      },
+      "population_by_stratum": {
+        "broad_only": 204133,
+        "other": 85290259,
+        "strict": 217311,
+        "superset_only": 32147
+      },
+      "random_draws": 100,
+      "requested_per_draw": 100,
+      "total_draws": 400
+    }
+  },
+  "deciding_number_primary": "both_endpoints",
+  "deciding_number_secondary": "actors_only",
+  "dictionary_counts": {
+    "english_authored_posts": 85743850,
+    "hits": {
+      "israel_palestine": {
+        "broad": 604164,
+        "strict": 367394,
+        "superset": 697670
+      },
+      "russia_ukraine": {
+        "broad": 421444,
+        "strict": 217311,
+        "superset": 447941
+      }
+    },
+    "overlap": {
+      "broad": 53083,
+      "strict": 7013,
+      "superset": 69561
+    }
+  },
+  "elapsed_seconds": 11226.061,
+  "evidence_split": {
+    "additional_exact_text_copy_ids": 9360,
+    "excluded_authored_post_ids": 182884,
+    "reserved_post_ids": 173524
+  },
+  "input_members": 2363248,
+  "input_rows": {
+    "actions": 151653411,
+    "authored_text": 167152463,
+    "authored_text_candidates": 1532138,
+    "invalid_rows": 78,
+    "other_text": 65926513,
+    "posts": 233078977,
+    "random_text_sample": 86928,
+    "row_fingerprints": 233078977
+  },
+  "label_split_seed": 20261130,
+  "late_target_start": "2024-03-05",
+  "memory_limit_gb": 5,
+  "pass1_reuse_key": "90a2e007885ad41fe2c6e642cc902e8620dd1e6ec08b9f0e4cfde2412c8043cb",
+  "peak_process_rss_bytes": 5523746816,
+  "post_id_cleanup": {
+    "collision_ids": 7,
+    "collision_rows_removed": 14,
+    "exact_duplicate_rows_removed": 1725674,
+    "exact_repeat_rows_including_collisions": 1725674,
+    "invalid_post_id_rows": 0,
+    "repeated_ids": 1708658
+  },
+  "primary_k": 3,
+  "private_output_bytes": {
+    "coding_keys": 94965,
+    "coding_sheets": 289813,
+    "interfaces": {
+      "interactions_israel_palestine.parquet": 7339632,
+      "interactions_russia_ukraine.parquet": 2235118,
+      "users_israel_palestine.parquet": 1097519,
+      "users_russia_ukraine.parquet": 490937
+    }
+  },
+  "provenance": {
+    "file_sha256": {
+      "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+      "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+      "config/project.toml": "5af4fd588a3d6465e67d94812d08a62332e4fb2990fdce9f2ce3d92d234a5761",
+      "src/wtad/pass2.py": "44976208723e6f2c297308e071615bfe917158bba0e961a2ed0b4850b7999887",
+      "src/wtad/pass2_sheets.py": "c7672624809036440bea8caea45523f76b8fe32b18355a687fd5cb0d67229b9b",
+      "src/wtad/pass2_tables.py": "294656889c7ae32d46516723bf0e3a8ccd0b1508b4055d5ce3e808b753071921",
+      "src/wtad/pass2_text.py": "c0b80983e55368abeeb26a03f3c71117921251addf9b8afcd5eea6739942a76f"
+    },
+    "git": {
+      "branch": "main",
+      "diff_sha256": "7c5983720e5a329780c8524a3ad39cefea71ceb694b6be6f8dfb52cb3c5ada2a",
+      "dirty": true,
+      "head": null
+    },
+    "uv_lock_sha256": "828fb755faf736c670a4f3681b4b8488b36f865b83242f7f5a2fb7ed5850b73a"
+  },
+  "repost_mismatch_examples": 1,
+  "repost_text_check": {
+    "overall": {
+      "both_hashes_unavailable": 0,
+      "carried_hash_unavailable": 1,
+      "comparable_pairs": 62158477,
+      "match": 62158476,
+      "match_rate": 0.9999999839120898,
+      "mention_and_whitespace_compatible": 0,
+      "mention_replacement_compatible": 0,
+      "original_hash_unavailable": 0,
+      "other_text_difference": 1,
+      "resolved_clean_reposts": 62158478,
+      "whitespace_only": 0
+    },
+    "within_window": {
+      "both_hashes_unavailable": 0,
+      "carried_hash_unavailable": 1,
+      "comparable_pairs": 62158477,
+      "match": 62158476,
+      "match_rate": 0.9999999839120898,
+      "mention_and_whitespace_compatible": 0,
+      "mention_replacement_compatible": 0,
+      "original_hash_unavailable": 0,
+      "other_text_difference": 1,
+      "resolved_clean_reposts": 62158478,
+      "whitespace_only": 0
+    }
+  },
+  "sampled_peak_duckdb_spill_bytes": 25292537856,
+  "sampled_peak_scratch_bytes": 38343294330,
+  "scope": "full",
+  "scope_note": "full archive",
+  "seconds_by_phase": {
+    "attrition_and_feasibility": 17.953,
+    "coding_sample": 248.358,
+    "hand_trace": 2372.978,
+    "post_index": 607.456,
+    "repost_hash_check": 3950.125,
+    "target_joins": 2003.735,
+    "text_populations": 1982.345
+  },
+  "source_directory": "pass1",
+  "target_resolution": {
+    "quote": {
+      "overall": {
+        "author_mismatch": 0,
+        "collision": 9,
+        "id_absent": 68356,
+        "missing_id": 0,
+        "repost_only": 0,
+        "resolved": 6203560,
+        "resolved_rate": 0.9890998377691059,
+        "total": 6271925
+      },
+      "within_window": {
+        "author_mismatch": 0,
+        "collision": 9,
+        "id_absent": 68356,
+        "missing_id": 0,
+        "repost_only": 0,
+        "resolved": 6203560,
+        "resolved_rate": 0.9890998377691059,
+        "total": 6271925
+      }
+    },
+    "reply": {
+      "overall": {
+        "author_mismatch": 0,
+        "collision": 14,
+        "id_absent": 1023566,
+        "missing_id": 0,
+        "repost_only": 0,
+        "resolved": 81452160,
+        "resolved_rate": 0.9875893202049475,
+        "total": 82475740
+      },
+      "within_window": {
+        "author_mismatch": 0,
+        "collision": 14,
+        "id_absent": 1023566,
+        "missing_id": 0,
+        "repost_only": 0,
+        "resolved": 81452160,
+        "resolved_rate": 0.9875893202049475,
+        "total": 82475740
+      }
+    },
+    "repost": {
+      "overall": {
+        "author_mismatch": 0,
+        "collision": 135,
+        "id_absent": 734604,
+        "missing_id": 0,
+        "repost_only": 0,
+        "resolved": 62171007,
+        "resolved_rate": 0.9883200018007894,
+        "total": 62905746
+      },
+      "within_window": {
+        "author_mismatch": 0,
+        "collision": 135,
+        "id_absent": 734604,
+        "missing_id": 0,
+        "repost_only": 0,
+        "resolved": 62171007,
+        "resolved_rate": 0.9883200018007894,
+        "total": 62905746
+      }
+    }
+  },
+  "trace_rows": {
+    "israel_palestine": {
+      "quote": {
+        "dual_action_companion": 1,
+        "random_retained": 10
+      },
+      "reply": {
+        "dual_action_retained": 1,
+        "random_retained": 10
+      },
+      "repost": {
+        "inherited_reply_retained": 1,
+        "random_retained": 10
+      }
+    },
+    "russia_ukraine": {
+      "quote": {
+        "dual_action_retained": 1,
+        "random_retained": 10
+      },
+      "reply": {
+        "dual_action_companion": 1,
+        "random_retained": 10
+      },
+      "repost": {
+        "inherited_reply_retained": 1,
+        "random_retained": 10
+      }
+    }
+  },
+  "version": "v0"
+}

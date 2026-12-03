@@ -1,0 +1,2421 @@
+{
+  "bootstrap_draws_per_replication": 2000,
+  "coverage_denominator": "All replications in the relevant branch, including undefined intervals as misses. Conditional coverage among defined intervals is also reported.",
+  "cutoff_confirmation": {
+    "bootstrap_draws_per_replication": 1000,
+    "replications_per_row": 10000,
+    "rows": [
+      {
+        "paired_bca_at_minimum_category_count": {
+          "coverage": 0.9230769230769231,
+          "coverage_given_defined": 0.9230769230769231,
+          "coverage_mc_se": 0.03305145572489689,
+          "covered": 60,
+          "defined_intervals": 65,
+          "mean_width_given_defined": 0.24584512821252494,
+          "replications": 65
+        },
+        "paired_percentile_by_minimum_category_count": {
+          "0": {
+            "coverage": 0.9425,
+            "coverage_given_defined": 0.9425,
+            "coverage_mc_se": 0.002327955111251074,
+            "covered": 9425,
+            "defined_intervals": 10000,
+            "mean_width_given_defined": 0.25709517050464126,
+            "replications": 10000
+          },
+          "10": {
+            "coverage": 0.9076923076923077,
+            "coverage_given_defined": 0.9076923076923077,
+            "coverage_mc_se": 0.03590307084541777,
+            "covered": 59,
+            "defined_intervals": 65,
+            "mean_width_given_defined": 0.24554887596441063,
+            "replications": 65
+          },
+          "12": {
+            "coverage": null,
+            "coverage_given_defined": null,
+            "coverage_mc_se": null,
+            "covered": 0,
+            "defined_intervals": 0,
+            "mean_width_given_defined": null,
+            "replications": 0
+          },
+          "15": {
+            "coverage": null,
+            "coverage_given_defined": null,
+            "coverage_mc_se": null,
+            "covered": 0,
+            "defined_intervals": 0,
+            "mean_width_given_defined": null,
+            "replications": 0
+          },
+          "5": {
+            "coverage": 0.9440077009465747,
+            "coverage_given_defined": 0.9440077009465747,
+            "coverage_mc_se": 0.0029120803589027856,
+            "covered": 5884,
+            "defined_intervals": 6233,
+            "mean_width_given_defined": 0.25536231128175924,
+            "replications": 6233
+          },
+          "6": {
+            "coverage": 0.9444584066348328,
+            "coverage_given_defined": 0.9444584066348328,
+            "coverage_mc_se": 0.0036308943817559055,
+            "covered": 3758,
+            "defined_intervals": 3979,
+            "mean_width_given_defined": 0.25360857080650856,
+            "replications": 3979
+          },
+          "7": {
+            "coverage": 0.9432624113475178,
+            "coverage_given_defined": 0.9432624113475178,
+            "coverage_mc_se": 0.005030330450179849,
+            "covered": 1995,
+            "defined_intervals": 2115,
+            "mean_width_given_defined": 0.25212496280398977,
+            "replications": 2115
+          },
+          "8": {
+            "coverage": 0.9386068476977568,
+            "coverage_given_defined": 0.9386068476977568,
+            "coverage_mc_se": 0.008248217807047006,
+            "covered": 795,
+            "defined_intervals": 847,
+            "mean_width_given_defined": 0.24996500809494948,
+            "replications": 847
+          },
+          "9": {
+            "coverage": 0.9425287356321839,
+            "coverage_given_defined": 0.9425287356321839,
+            "coverage_mc_se": 0.014406298928295928,
+            "covered": 246,
+            "defined_intervals": 261,
+            "mean_width_given_defined": 0.24789494020914252,
+            "replications": 261
+          }
+        },
+        "sample_size": 80,
+        "scenario": "rq2_position"
+      },
+      {
+        "paired_bca_at_minimum_category_count": {
+          "coverage": 0.9496940856560163,
+          "coverage_given_defined": 0.9496940856560163,
+          "coverage_mc_se": 0.002548649135691142,
+          "covered": 6985,
+          "defined_intervals": 7355,
+          "mean_width_given_defined": 0.1816317353594754,
+          "replications": 7355
+        },
+        "paired_percentile_by_minimum_category_count": {
+          "0": {
+            "coverage": 0.9469,
+            "coverage_given_defined": 0.9469,
+            "coverage_mc_se": 0.0022423289232402998,
+            "covered": 9469,
+            "defined_intervals": 10000,
+            "mean_width_given_defined": 0.18201794650100098,
+            "replications": 10000
+          },
+          "10": {
+            "coverage": 0.9449354180829368,
+            "coverage_given_defined": 0.9449354180829368,
+            "coverage_mc_se": 0.0026597811161907987,
+            "covered": 6950,
+            "defined_intervals": 7355,
+            "mean_width_given_defined": 0.18144815506889683,
+            "replications": 7355
+          },
+          "12": {
+            "coverage": 0.9437869822485208,
+            "coverage_given_defined": 0.9437869822485208,
+            "coverage_mc_se": 0.0033483671594618757,
+            "covered": 4466,
+            "defined_intervals": 4732,
+            "mean_width_given_defined": 0.18090647701508972,
+            "replications": 4732
+          },
+          "15": {
+            "coverage": 0.9460292983808789,
+            "coverage_given_defined": 0.9460292983808789,
+            "coverage_mc_se": 0.00627424303511845,
+            "covered": 1227,
+            "defined_intervals": 1297,
+            "mean_width_given_defined": 0.17910751563038138,
+            "replications": 1297
+          },
+          "5": {
+            "coverage": 0.9467539003522899,
+            "coverage_given_defined": 0.9467539003522899,
+            "coverage_mc_se": 0.0022525711422466455,
+            "covered": 9406,
+            "defined_intervals": 9935,
+            "mean_width_given_defined": 0.18200336779274273,
+            "replications": 9935
+          },
+          "6": {
+            "coverage": 0.946596004891969,
+            "coverage_given_defined": 0.946596004891969,
+            "coverage_mc_se": 0.0022698148737736014,
+            "covered": 9288,
+            "defined_intervals": 9812,
+            "mean_width_given_defined": 0.18197024966840591,
+            "replications": 9812
+          },
+          "7": {
+            "coverage": 0.9461409746914872,
+            "coverage_given_defined": 0.9461409746914872,
+            "coverage_mc_se": 0.0023085155306773577,
+            "covered": 9047,
+            "defined_intervals": 9562,
+            "mean_width_given_defined": 0.1819204521455953,
+            "replications": 9562
+          },
+          "8": {
+            "coverage": 0.9456581403008014,
+            "coverage_given_defined": 0.9456581403008014,
+            "coverage_mc_se": 0.0023751934123655287,
+            "covered": 8614,
+            "defined_intervals": 9109,
+            "mean_width_given_defined": 0.18183713119471007,
+            "replications": 9109
+          },
+          "9": {
+            "coverage": 0.9454739843193157,
+            "coverage_given_defined": 0.9454739843193157,
+            "coverage_mc_se": 0.002474698032284905,
+            "covered": 7959,
+            "defined_intervals": 8418,
+            "mean_width_given_defined": 0.18167347570669906,
+            "replications": 8418
+          }
+        },
+        "sample_size": 160,
+        "scenario": "rq2_position"
+      },
+      {
+        "paired_bca_at_minimum_category_count": {
+          "coverage": 0.9285714285714286,
+          "coverage_given_defined": 0.9285714285714286,
+          "coverage_mc_se": 0.013766058737991877,
+          "covered": 325,
+          "defined_intervals": 350,
+          "mean_width_given_defined": 0.31183599293573194,
+          "replications": 350
+        },
+        "paired_percentile_by_minimum_category_count": {
+          "0": {
+            "coverage": 0.9366,
+            "coverage_given_defined": 0.9366,
+            "coverage_mc_se": 0.002436810210090232,
+            "covered": 9366,
+            "defined_intervals": 10000,
+            "mean_width_given_defined": 0.35904065182829437,
+            "replications": 10000
+          },
+          "10": {
+            "coverage": 0.8885714285714286,
+            "coverage_given_defined": 0.8885714285714286,
+            "coverage_mc_se": 0.016819397381591394,
+            "covered": 311,
+            "defined_intervals": 350,
+            "mean_width_given_defined": 0.30552478349635176,
+            "replications": 350
+          },
+          "12": {
+            "coverage": 0.8387096774193549,
+            "coverage_given_defined": 0.8387096774193549,
+            "coverage_mc_se": 0.0660585650285281,
+            "covered": 26,
+            "defined_intervals": 31,
+            "mean_width_given_defined": 0.27589260638880125,
+            "replications": 31
+          },
+          "15": {
+            "coverage": 0.0,
+            "coverage_given_defined": 0.0,
+            "coverage_mc_se": 0.0,
+            "covered": 0,
+            "defined_intervals": 1,
+            "mean_width_given_defined": 0.22618285427924745,
+            "replications": 1
+          },
+          "5": {
+            "coverage": 0.9344716870986574,
+            "coverage_given_defined": 0.9344716870986574,
+            "coverage_mc_se": 0.0029894334518035634,
+            "covered": 6403,
+            "defined_intervals": 6852,
+            "mean_width_given_defined": 0.34677687998783285,
+            "replications": 6852
+          },
+          "6": {
+            "coverage": 0.9313725490196079,
+            "coverage_given_defined": 0.9313725490196079,
+            "coverage_mc_se": 0.0035761236352462745,
+            "covered": 4655,
+            "defined_intervals": 4998,
+            "mean_width_given_defined": 0.3404416922660845,
+            "replications": 4998
+          },
+          "7": {
+            "coverage": 0.9292742927429274,
+            "coverage_given_defined": 0.9292742927429274,
+            "coverage_mc_se": 0.004495575985452554,
+            "covered": 3022,
+            "defined_intervals": 3252,
+            "mean_width_given_defined": 0.332994806429955,
+            "replications": 3252
+          },
+          "8": {
+            "coverage": 0.9170785282811642,
+            "coverage_given_defined": 0.9170785282811642,
+            "coverage_mc_se": 0.006462220765731478,
+            "covered": 1670,
+            "defined_intervals": 1821,
+            "mean_width_given_defined": 0.32290397749797545,
+            "replications": 1821
+          },
+          "9": {
+            "coverage": 0.9060402684563759,
+            "coverage_given_defined": 0.9060402684563759,
+            "coverage_mc_se": 0.009758338394602483,
+            "covered": 810,
+            "defined_intervals": 894,
+            "mean_width_given_defined": 0.31383240652138944,
+            "replications": 894
+          }
+        },
+        "sample_size": 80,
+        "scenario": "rq2_hostility"
+      },
+      {
+        "paired_bca_at_minimum_category_count": {
+          "coverage": 0.9528039241681029,
+          "coverage_given_defined": 0.9528039241681029,
+          "coverage_mc_se": 0.002441645783490834,
+          "covered": 7187,
+          "defined_intervals": 7543,
+          "mean_width_given_defined": 0.24868798153873725,
+          "replications": 7543
+        },
+        "paired_percentile_by_minimum_category_count": {
+          "0": {
+            "coverage": 0.9414,
+            "coverage_given_defined": 0.9414,
+            "coverage_mc_se": 0.0023487451969083405,
+            "covered": 9414,
+            "defined_intervals": 10000,
+            "mean_width_given_defined": 0.25153853361526174,
+            "replications": 10000
+          },
+          "10": {
+            "coverage": 0.9433912236510672,
+            "coverage_given_defined": 0.9433912236510672,
+            "coverage_mc_se": 0.0026608215279609144,
+            "covered": 7116,
+            "defined_intervals": 7543,
+            "mean_width_given_defined": 0.24693980428927315,
+            "replications": 7543
+          },
+          "12": {
+            "coverage": 0.944564152791381,
+            "coverage_given_defined": 0.944564152791381,
+            "coverage_mc_se": 0.0032026774441916753,
+            "covered": 4822,
+            "defined_intervals": 5105,
+            "mean_width_given_defined": 0.24327552030807617,
+            "replications": 5105
+          },
+          "15": {
+            "coverage": 0.9415900486749594,
+            "coverage_given_defined": 0.9415900486749594,
+            "coverage_mc_se": 0.005453883999694514,
+            "covered": 1741,
+            "defined_intervals": 1849,
+            "mean_width_given_defined": 0.23555683478270054,
+            "replications": 1849
+          },
+          "5": {
+            "coverage": 0.941620533467539,
+            "coverage_given_defined": 0.941620533467539,
+            "coverage_mc_se": 0.0023522532948526322,
+            "covered": 9355,
+            "defined_intervals": 9935,
+            "mean_width_given_defined": 0.2513299703464948,
+            "replications": 9935
+          },
+          "6": {
+            "coverage": 0.9415061652909406,
+            "coverage_given_defined": 0.9415061652909406,
+            "coverage_mc_se": 0.002369003658901778,
+            "covered": 9239,
+            "defined_intervals": 9813,
+            "mean_width_given_defined": 0.2510466666709492,
+            "replications": 9813
+          },
+          "7": {
+            "coverage": 0.9415523201005551,
+            "coverage_given_defined": 0.9415523201005551,
+            "coverage_mc_se": 0.0024008907911339506,
+            "covered": 8989,
+            "defined_intervals": 9547,
+            "mean_width_given_defined": 0.2504938609670962,
+            "replications": 9547
+          },
+          "8": {
+            "coverage": 0.9423457061278278,
+            "coverage_given_defined": 0.9423457061278278,
+            "coverage_mc_se": 0.0024426268897166734,
+            "covered": 8581,
+            "defined_intervals": 9106,
+            "mean_width_given_defined": 0.2495205708662767,
+            "replications": 9106
+          },
+          "9": {
+            "coverage": 0.9427693035355327,
+            "coverage_given_defined": 0.9427693035355327,
+            "coverage_mc_se": 0.002525858787892181,
+            "covered": 7973,
+            "defined_intervals": 8457,
+            "mean_width_given_defined": 0.24847523866753357,
+            "replications": 8457
+          }
+        },
+        "sample_size": 160,
+        "scenario": "rq2_hostility"
+      },
+      {
+        "paired_bca_at_minimum_category_count": {
+          "coverage": 0.9697378782765216,
+          "coverage_given_defined": 0.9703928852865024,
+          "coverage_mc_se": 0.0018169811157180173,
+          "covered": 8620,
+          "defined_intervals": 8883,
+          "mean_width_given_defined": 0.42205362621745596,
+          "replications": 8889
+        },
+        "paired_percentile_by_minimum_category_count": {
+          "0": {
+            "coverage": 0.9368,
+            "coverage_given_defined": 0.9368,
+            "coverage_mc_se": 0.0024332233765110844,
+            "covered": 9368,
+            "defined_intervals": 10000,
+            "mean_width_given_defined": 0.42432384531103634,
+            "replications": 10000
+          },
+          "10": {
+            "coverage": 0.9368882888963888,
+            "coverage_given_defined": 0.9368882888963888,
+            "coverage_mc_se": 0.0025791252280078615,
+            "covered": 8328,
+            "defined_intervals": 8889,
+            "mean_width_given_defined": 0.4090080912961994,
+            "replications": 8889
+          },
+          "12": {
+            "coverage": 0.9354476564692674,
+            "coverage_given_defined": 0.9354476564692674,
+            "coverage_mc_se": 0.002911004276685378,
+            "covered": 6666,
+            "defined_intervals": 7126,
+            "mean_width_given_defined": 0.39415949802519257,
+            "replications": 7126
+          },
+          "15": {
+            "coverage": 0.9297404063205418,
+            "coverage_given_defined": 0.9297404063205418,
+            "coverage_mc_se": 0.0042932562733594545,
+            "covered": 3295,
+            "defined_intervals": 3544,
+            "mean_width_given_defined": 0.3686491856645492,
+            "replications": 3544
+          },
+          "5": {
+            "coverage": 0.9367050575863796,
+            "coverage_given_defined": 0.9367050575863796,
+            "coverage_mc_se": 0.002436755205543903,
+            "covered": 9353,
+            "defined_intervals": 9985,
+            "mean_width_given_defined": 0.4236955860127828,
+            "replications": 9985
+          },
+          "6": {
+            "coverage": 0.9369477911646586,
+            "coverage_given_defined": 0.9369477911646586,
+            "coverage_mc_se": 0.002435444175702749,
+            "covered": 9332,
+            "defined_intervals": 9960,
+            "mean_width_given_defined": 0.4230292405304627,
+            "replications": 9960
+          },
+          "7": {
+            "coverage": 0.9374115267947422,
+            "coverage_given_defined": 0.9374115267947422,
+            "coverage_mc_se": 0.002435646056293105,
+            "covered": 9271,
+            "defined_intervals": 9890,
+            "mean_width_given_defined": 0.4216024919039098,
+            "replications": 9890
+          },
+          "8": {
+            "coverage": 0.9375835475578406,
+            "coverage_given_defined": 0.9375835475578406,
+            "coverage_mc_se": 0.002453068775460827,
+            "covered": 9118,
+            "defined_intervals": 9725,
+            "mean_width_given_defined": 0.4189227666861547,
+            "replications": 9725
+          },
+          "9": {
+            "coverage": 0.9375,
+            "coverage_given_defined": 0.9375,
+            "coverage_mc_se": 0.002493492166292413,
+            "covered": 8835,
+            "defined_intervals": 9424,
+            "mean_width_given_defined": 0.41508741369937907,
+            "replications": 9424
+          }
+        },
+        "sample_size": 80,
+        "scenario": "rq2_context"
+      },
+      {
+        "paired_bca_at_minimum_category_count": {
+          "coverage": 0.9555,
+          "coverage_given_defined": 0.9555,
+          "coverage_mc_se": 0.002062031765031761,
+          "covered": 9555,
+          "defined_intervals": 10000,
+          "mean_width_given_defined": 0.2992060554903322,
+          "replications": 10000
+        },
+        "paired_percentile_by_minimum_category_count": {
+          "0": {
+            "coverage": 0.9459,
+            "coverage_given_defined": 0.9459,
+            "coverage_mc_se": 0.0022621491993235114,
+            "covered": 9459,
+            "defined_intervals": 10000,
+            "mean_width_given_defined": 0.29568130612219284,
+            "replications": 10000
+          },
+          "10": {
+            "coverage": 0.9459,
+            "coverage_given_defined": 0.9459,
+            "coverage_mc_se": 0.0022621491993235114,
+            "covered": 9459,
+            "defined_intervals": 10000,
+            "mean_width_given_defined": 0.29568130612219284,
+            "replications": 10000
+          },
+          "12": {
+            "coverage": 0.9459,
+            "coverage_given_defined": 0.9459,
+            "coverage_mc_se": 0.0022621491993235114,
+            "covered": 9459,
+            "defined_intervals": 10000,
+            "mean_width_given_defined": 0.29568130612219284,
+            "replications": 10000
+          },
+          "15": {
+            "coverage": 0.9459188783174762,
+            "coverage_given_defined": 0.9459188783174762,
+            "coverage_mc_se": 0.002263475287378513,
+            "covered": 9445,
+            "defined_intervals": 9985,
+            "mean_width_given_defined": 0.29548459393433596,
+            "replications": 9985
+          },
+          "5": {
+            "coverage": 0.9459,
+            "coverage_given_defined": 0.9459,
+            "coverage_mc_se": 0.0022621491993235114,
+            "covered": 9459,
+            "defined_intervals": 10000,
+            "mean_width_given_defined": 0.29568130612219284,
+            "replications": 10000
+          },
+          "6": {
+            "coverage": 0.9459,
+            "coverage_given_defined": 0.9459,
+            "coverage_mc_se": 0.0022621491993235114,
+            "covered": 9459,
+            "defined_intervals": 10000,
+            "mean_width_given_defined": 0.29568130612219284,
+            "replications": 10000
+          },
+          "7": {
+            "coverage": 0.9459,
+            "coverage_given_defined": 0.9459,
+            "coverage_mc_se": 0.0022621491993235114,
+            "covered": 9459,
+            "defined_intervals": 10000,
+            "mean_width_given_defined": 0.29568130612219284,
+            "replications": 10000
+          },
+          "8": {
+            "coverage": 0.9459,
+            "coverage_given_defined": 0.9459,
+            "coverage_mc_se": 0.0022621491993235114,
+            "covered": 9459,
+            "defined_intervals": 10000,
+            "mean_width_given_defined": 0.29568130612219284,
+            "replications": 10000
+          },
+          "9": {
+            "coverage": 0.9459,
+            "coverage_given_defined": 0.9459,
+            "coverage_mc_se": 0.0022621491993235114,
+            "covered": 9459,
+            "defined_intervals": 10000,
+            "mean_width_given_defined": 0.29568130612219284,
+            "replications": 10000
+          }
+        },
+        "sample_size": 160,
+        "scenario": "rq2_context"
+      },
+      {
+        "paired_bca_at_minimum_category_count": {
+          "coverage": null,
+          "coverage_given_defined": null,
+          "coverage_mc_se": null,
+          "covered": 0,
+          "defined_intervals": 0,
+          "mean_width_given_defined": null,
+          "replications": 0
+        },
+        "paired_percentile_by_minimum_category_count": {
+          "0": {
+            "coverage": 0.179,
+            "coverage_given_defined": 0.2716236722306525,
+            "coverage_mc_se": 0.0038335231837045144,
+            "covered": 1790,
+            "defined_intervals": 6590,
+            "mean_width_given_defined": 0.2730815005671564,
+            "replications": 10000
+          },
+          "10": {
+            "coverage": null,
+            "coverage_given_defined": null,
+            "coverage_mc_se": null,
+            "covered": 0,
+            "defined_intervals": 0,
+            "mean_width_given_defined": null,
+            "replications": 0
+          },
+          "12": {
+            "coverage": null,
+            "coverage_given_defined": null,
+            "coverage_mc_se": null,
+            "covered": 0,
+            "defined_intervals": 0,
+            "mean_width_given_defined": null,
+            "replications": 0
+          },
+          "15": {
+            "coverage": null,
+            "coverage_given_defined": null,
+            "coverage_mc_se": null,
+            "covered": 0,
+            "defined_intervals": 0,
+            "mean_width_given_defined": null,
+            "replications": 0
+          },
+          "5": {
+            "coverage": 0.0,
+            "coverage_given_defined": 0.0,
+            "coverage_mc_se": 0.0,
+            "covered": 0,
+            "defined_intervals": 3,
+            "mean_width_given_defined": 0.0,
+            "replications": 3
+          },
+          "6": {
+            "coverage": 0.0,
+            "coverage_given_defined": 0.0,
+            "coverage_mc_se": 0.0,
+            "covered": 0,
+            "defined_intervals": 1,
+            "mean_width_given_defined": 0.0,
+            "replications": 1
+          },
+          "7": {
+            "coverage": null,
+            "coverage_given_defined": null,
+            "coverage_mc_se": null,
+            "covered": 0,
+            "defined_intervals": 0,
+            "mean_width_given_defined": null,
+            "replications": 0
+          },
+          "8": {
+            "coverage": null,
+            "coverage_given_defined": null,
+            "coverage_mc_se": null,
+            "covered": 0,
+            "defined_intervals": 0,
+            "mean_width_given_defined": null,
+            "replications": 0
+          },
+          "9": {
+            "coverage": null,
+            "coverage_given_defined": null,
+            "coverage_mc_se": null,
+            "covered": 0,
+            "defined_intervals": 0,
+            "mean_width_given_defined": null,
+            "replications": 0
+          }
+        },
+        "sample_size": 80,
+        "scenario": "rq2_context_sparse"
+      },
+      {
+        "paired_bca_at_minimum_category_count": {
+          "coverage": null,
+          "coverage_given_defined": null,
+          "coverage_mc_se": null,
+          "covered": 0,
+          "defined_intervals": 0,
+          "mean_width_given_defined": null,
+          "replications": 0
+        },
+        "paired_percentile_by_minimum_category_count": {
+          "0": {
+            "coverage": 0.4345,
+            "coverage_given_defined": 0.4938622414185042,
+            "coverage_mc_se": 0.004956911841055881,
+            "covered": 4345,
+            "defined_intervals": 8798,
+            "mean_width_given_defined": 0.4841130242179099,
+            "replications": 10000
+          },
+          "10": {
+            "coverage": null,
+            "coverage_given_defined": null,
+            "coverage_mc_se": null,
+            "covered": 0,
+            "defined_intervals": 0,
+            "mean_width_given_defined": null,
+            "replications": 0
+          },
+          "12": {
+            "coverage": null,
+            "coverage_given_defined": null,
+            "coverage_mc_se": null,
+            "covered": 0,
+            "defined_intervals": 0,
+            "mean_width_given_defined": null,
+            "replications": 0
+          },
+          "15": {
+            "coverage": null,
+            "coverage_given_defined": null,
+            "coverage_mc_se": null,
+            "covered": 0,
+            "defined_intervals": 0,
+            "mean_width_given_defined": null,
+            "replications": 0
+          },
+          "5": {
+            "coverage": 0.7534246575342466,
+            "coverage_given_defined": 0.7534246575342466,
+            "coverage_mc_se": 0.0504467633339535,
+            "covered": 55,
+            "defined_intervals": 73,
+            "mean_width_given_defined": 0.5264349492887304,
+            "replications": 73
+          },
+          "6": {
+            "coverage": 0.8571428571428571,
+            "coverage_given_defined": 0.8571428571428571,
+            "coverage_mc_se": 0.09352195295828246,
+            "covered": 12,
+            "defined_intervals": 14,
+            "mean_width_given_defined": 0.4976819137632639,
+            "replications": 14
+          },
+          "7": {
+            "coverage": 0.6,
+            "coverage_given_defined": 0.6,
+            "coverage_mc_se": 0.21908902300206645,
+            "covered": 3,
+            "defined_intervals": 5,
+            "mean_width_given_defined": 0.39996990272897553,
+            "replications": 5
+          },
+          "8": {
+            "coverage": 1.0,
+            "coverage_given_defined": 1.0,
+            "coverage_mc_se": 0.0,
+            "covered": 1,
+            "defined_intervals": 1,
+            "mean_width_given_defined": 0.6187462686567167,
+            "replications": 1
+          },
+          "9": {
+            "coverage": null,
+            "coverage_given_defined": null,
+            "coverage_mc_se": null,
+            "covered": 0,
+            "defined_intervals": 0,
+            "mean_width_given_defined": null,
+            "replications": 0
+          }
+        },
+        "sample_size": 160,
+        "scenario": "rq2_context_sparse"
+      },
+      {
+        "paired_bca_at_minimum_category_count": {
+          "coverage": 0.9497447191911103,
+          "coverage_given_defined": 0.9497447191911103,
+          "coverage_mc_se": 0.0021859150951614105,
+          "covered": 9487,
+          "defined_intervals": 9989,
+          "mean_width_given_defined": 0.15798746283133497,
+          "replications": 9989
+        },
+        "paired_percentile_by_minimum_category_count": {
+          "0": {
+            "coverage": 0.9478,
+            "coverage_given_defined": 0.9478,
+            "coverage_mc_se": 0.0022243012385915724,
+            "covered": 9478,
+            "defined_intervals": 10000,
+            "mean_width_given_defined": 0.15786564574492948,
+            "replications": 10000
+          },
+          "10": {
+            "coverage": 0.9477425167684453,
+            "coverage_given_defined": 0.9477425167684453,
+            "coverage_mc_se": 0.002226683138069479,
+            "covered": 9467,
+            "defined_intervals": 9989,
+            "mean_width_given_defined": 0.15786122245526593,
+            "replications": 9989
+          },
+          "12": {
+            "coverage": 0.9476271696598776,
+            "coverage_given_defined": 0.9476271696598776,
+            "coverage_mc_se": 0.002231462255284193,
+            "covered": 9445,
+            "defined_intervals": 9967,
+            "mean_width_given_defined": 0.15785907532174048,
+            "replications": 9967
+          },
+          "15": {
+            "coverage": 0.947417068912396,
+            "coverage_given_defined": 0.947417068912396,
+            "coverage_mc_se": 0.0022619365219191663,
+            "covered": 9225,
+            "defined_intervals": 9737,
+            "mean_width_given_defined": 0.15783100239972603,
+            "replications": 9737
+          },
+          "5": {
+            "coverage": 0.9478,
+            "coverage_given_defined": 0.9478,
+            "coverage_mc_se": 0.0022243012385915724,
+            "covered": 9478,
+            "defined_intervals": 10000,
+            "mean_width_given_defined": 0.15786564574492948,
+            "replications": 10000
+          },
+          "6": {
+            "coverage": 0.9478,
+            "coverage_given_defined": 0.9478,
+            "coverage_mc_se": 0.0022243012385915724,
+            "covered": 9478,
+            "defined_intervals": 10000,
+            "mean_width_given_defined": 0.15786564574492948,
+            "replications": 10000
+          },
+          "7": {
+            "coverage": 0.9477947794779478,
+            "coverage_given_defined": 0.9477947794779478,
+            "coverage_mc_se": 0.0022245175645674545,
+            "covered": 9477,
+            "defined_intervals": 9999,
+            "mean_width_given_defined": 0.15786472273880764,
+            "replications": 9999
+          },
+          "8": {
+            "coverage": 0.9477947794779478,
+            "coverage_given_defined": 0.9477947794779478,
+            "coverage_mc_se": 0.0022245175645674545,
+            "covered": 9477,
+            "defined_intervals": 9999,
+            "mean_width_given_defined": 0.15786472273880764,
+            "replications": 9999
+          },
+          "9": {
+            "coverage": 0.9477895579115824,
+            "coverage_given_defined": 0.9477895579115824,
+            "coverage_mc_se": 0.00222473393257466,
+            "covered": 9476,
+            "defined_intervals": 9998,
+            "mean_width_given_defined": 0.15786415639854043,
+            "replications": 9998
+          }
+        },
+        "sample_size": 200,
+        "scenario": "stance_heldout"
+      }
+    ],
+    "seed": 20261214
+  },
+  "design": "IID paired labels, with the stance case validating the unweighted held-out agreement.",
+  "generation": {
+    "config_files": {
+      "config/project.toml": "8f24c820d4f9ae20b8644eac1a4678cc5e26019e8aca7828e2f3c2f76ab2421f"
+    },
+    "config_sha256": "e72ce9c22f4cb1eacf1ca1e700b74b2e28299033c6361ccecb7b1314bd63dc0b",
+    "generating_command": "python -m wtad kappa-validation",
+    "git": null,
+    "pass1_reuse_key": null,
+    "pass2_manifest_sha256": null,
+    "utc_time": null
+  },
+  "minimum_category_count_per_coder": 10,
+  "recommendation": "Report kappa with paired BCa bounds when both coders reach the registered count in every category. For other tables, report raw and category-specific agreement with Wilson intervals and show the triggering marginal counts and shares. Specific agreement is undefined if both coders omit the category.",
+  "replications_per_row": 1000,
+  "rows": [
+    {
+      "bias_given_defined": -0.002616050506255796,
+      "bias_mc_se": 0.0020824733767231024,
+      "defined_estimates": 1000,
+      "joint_label_probabilities": [
+        [
+          0.288415,
+          0.037555,
+          0.01813,
+          0.015539999999999997,
+          0.01036
+        ],
+        [
+          0.037555,
+          0.217935,
+          0.01421,
+          0.012179999999999998,
+          0.008119999999999999
+        ],
+        [
+          0.01813,
+          0.01421,
+          0.09786000000000002,
+          0.005880000000000001,
+          0.003920000000000001
+        ],
+        [
+          0.015539999999999997,
+          0.012179999999999998,
+          0.005880000000000001,
+          0.08304,
+          0.0033599999999999997
+        ],
+        [
+          0.01036,
+          0.008119999999999999,
+          0.003920000000000001,
+          0.0033599999999999997,
+          0.054240000000000003
+        ]
+      ],
+      "mean_kappa": 0.6473839494937442,
+      "paired_bca": {
+        "coverage": 0.953,
+        "coverage_given_defined": 0.953,
+        "coverage_mc_se": 0.00669260786241059,
+        "covered": 953,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 0.25810499305358076,
+        "replications": 1000
+      },
+      "paired_bca_at_minimum_category_count": {
+        "coverage": 1.0,
+        "coverage_given_defined": 1.0,
+        "coverage_mc_se": 0.0,
+        "covered": 4,
+        "defined_intervals": 4,
+        "mean_width_given_defined": 0.2541023537533921,
+        "replications": 4
+      },
+      "paired_percentile": {
+        "coverage": 0.947,
+        "coverage_given_defined": 0.947,
+        "coverage_mc_se": 0.007084560677981384,
+        "covered": 947,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 0.2575170085389658,
+        "replications": 1000
+      },
+      "paired_percentile_by_minimum_category_count": {
+        "0": {
+          "coverage": 0.947,
+          "coverage_given_defined": 0.947,
+          "coverage_mc_se": 0.007084560677981384,
+          "covered": 947,
+          "defined_intervals": 1000,
+          "mean_width_given_defined": 0.2575170085389658,
+          "replications": 1000
+        },
+        "10": {
+          "coverage": 1.0,
+          "coverage_given_defined": 1.0,
+          "coverage_mc_se": 0.0,
+          "covered": 4,
+          "defined_intervals": 4,
+          "mean_width_given_defined": 0.25425035135712526,
+          "replications": 4
+        },
+        "12": {
+          "coverage": null,
+          "coverage_given_defined": null,
+          "coverage_mc_se": null,
+          "covered": 0,
+          "defined_intervals": 0,
+          "mean_width_given_defined": null,
+          "replications": 0
+        },
+        "15": {
+          "coverage": null,
+          "coverage_given_defined": null,
+          "coverage_mc_se": null,
+          "covered": 0,
+          "defined_intervals": 0,
+          "mean_width_given_defined": null,
+          "replications": 0
+        },
+        "5": {
+          "coverage": 0.9449685534591195,
+          "coverage_given_defined": 0.9449685534591195,
+          "coverage_mc_se": 0.00904243893747097,
+          "covered": 601,
+          "defined_intervals": 636,
+          "mean_width_given_defined": 0.2560667595810057,
+          "replications": 636
+        },
+        "6": {
+          "coverage": 0.9506726457399103,
+          "coverage_given_defined": 0.9506726457399103,
+          "coverage_mc_se": 0.010253968539603914,
+          "covered": 424,
+          "defined_intervals": 446,
+          "mean_width_given_defined": 0.25537024006801684,
+          "replications": 446
+        },
+        "7": {
+          "coverage": 0.9453781512605042,
+          "coverage_given_defined": 0.9453781512605042,
+          "coverage_mc_se": 0.014729822030760592,
+          "covered": 225,
+          "defined_intervals": 238,
+          "mean_width_given_defined": 0.2533058777593733,
+          "replications": 238
+        },
+        "8": {
+          "coverage": 0.9313725490196079,
+          "coverage_given_defined": 0.9313725490196079,
+          "coverage_mc_se": 0.02503286544672392,
+          "covered": 95,
+          "defined_intervals": 102,
+          "mean_width_given_defined": 0.2513623987381479,
+          "replications": 102
+        },
+        "9": {
+          "coverage": 0.967741935483871,
+          "coverage_given_defined": 0.967741935483871,
+          "coverage_mc_se": 0.031733508183094485,
+          "covered": 30,
+          "defined_intervals": 31,
+          "mean_width_given_defined": 0.24920390675471066,
+          "replications": 31
+        }
+      },
+      "population_kappa": 0.65,
+      "projected_bonferroni_clopper_pearson": {
+        "coverage": 1.0,
+        "coverage_given_defined": 1.0,
+        "coverage_mc_se": 0.0,
+        "covered": 1000,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 1.1501453965689734,
+        "replications": 1000
+      },
+      "sample_size": 80,
+      "scenario": "rq2_position"
+    },
+    {
+      "bias_given_defined": -0.0017342238489911344,
+      "bias_mc_se": 0.0015165097907927634,
+      "defined_estimates": 1000,
+      "joint_label_probabilities": [
+        [
+          0.288415,
+          0.037555,
+          0.01813,
+          0.015539999999999997,
+          0.01036
+        ],
+        [
+          0.037555,
+          0.217935,
+          0.01421,
+          0.012179999999999998,
+          0.008119999999999999
+        ],
+        [
+          0.01813,
+          0.01421,
+          0.09786000000000002,
+          0.005880000000000001,
+          0.003920000000000001
+        ],
+        [
+          0.015539999999999997,
+          0.012179999999999998,
+          0.005880000000000001,
+          0.08304,
+          0.0033599999999999997
+        ],
+        [
+          0.01036,
+          0.008119999999999999,
+          0.003920000000000001,
+          0.0033599999999999997,
+          0.054240000000000003
+        ]
+      ],
+      "mean_kappa": 0.6482657761510089,
+      "paired_bca": {
+        "coverage": 0.949,
+        "coverage_given_defined": 0.949,
+        "coverage_mc_se": 0.006956938982052382,
+        "covered": 949,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 0.1829402655870237,
+        "replications": 1000
+      },
+      "paired_bca_at_minimum_category_count": {
+        "coverage": 0.9544846050870147,
+        "coverage_given_defined": 0.9544846050870147,
+        "coverage_mc_se": 0.0076261144851378125,
+        "covered": 713,
+        "defined_intervals": 747,
+        "mean_width_given_defined": 0.18254274126097345,
+        "replications": 747
+      },
+      "paired_percentile": {
+        "coverage": 0.943,
+        "coverage_given_defined": 0.943,
+        "coverage_mc_se": 0.007331507348424336,
+        "covered": 943,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 0.1827508317683993,
+        "replications": 1000
+      },
+      "paired_percentile_by_minimum_category_count": {
+        "0": {
+          "coverage": 0.943,
+          "coverage_given_defined": 0.943,
+          "coverage_mc_se": 0.007331507348424336,
+          "covered": 943,
+          "defined_intervals": 1000,
+          "mean_width_given_defined": 0.1827508317683993,
+          "replications": 1000
+        },
+        "10": {
+          "coverage": 0.9464524765729585,
+          "coverage_given_defined": 0.9464524765729585,
+          "coverage_mc_se": 0.008236805290568762,
+          "covered": 707,
+          "defined_intervals": 747,
+          "mean_width_given_defined": 0.18241684464273902,
+          "replications": 747
+        },
+        "12": {
+          "coverage": 0.9469387755102041,
+          "coverage_given_defined": 0.9469387755102041,
+          "coverage_mc_se": 0.010126317595844854,
+          "covered": 464,
+          "defined_intervals": 490,
+          "mean_width_given_defined": 0.18136203751412688,
+          "replications": 490
+        },
+        "15": {
+          "coverage": 0.951048951048951,
+          "coverage_given_defined": 0.951048951048951,
+          "coverage_mc_se": 0.018043235517931123,
+          "covered": 136,
+          "defined_intervals": 143,
+          "mean_width_given_defined": 0.17977714841242862,
+          "replications": 143
+        },
+        "5": {
+          "coverage": 0.9426559356136821,
+          "coverage_given_defined": 0.9426559356136821,
+          "coverage_mc_se": 0.007374416231438441,
+          "covered": 937,
+          "defined_intervals": 994,
+          "mean_width_given_defined": 0.18273722477814844,
+          "replications": 994
+        },
+        "6": {
+          "coverage": 0.943089430894309,
+          "coverage_given_defined": 0.943089430894309,
+          "coverage_mc_se": 0.0073854226495961685,
+          "covered": 928,
+          "defined_intervals": 984,
+          "mean_width_given_defined": 0.1827365400625045,
+          "replications": 984
+        },
+        "7": {
+          "coverage": 0.944560669456067,
+          "coverage_given_defined": 0.944560669456067,
+          "coverage_mc_se": 0.00740107783431547,
+          "covered": 903,
+          "defined_intervals": 956,
+          "mean_width_given_defined": 0.18265983434068594,
+          "replications": 956
+        },
+        "8": {
+          "coverage": 0.9427312775330396,
+          "coverage_given_defined": 0.9427312775330396,
+          "coverage_mc_se": 0.007710983634121246,
+          "covered": 856,
+          "defined_intervals": 908,
+          "mean_width_given_defined": 0.18256059336659383,
+          "replications": 908
+        },
+        "9": {
+          "coverage": 0.9415971394517283,
+          "coverage_given_defined": 0.9415971394517283,
+          "coverage_mc_se": 0.008095965418188493,
+          "covered": 790,
+          "defined_intervals": 839,
+          "mean_width_given_defined": 0.1824664688032648,
+          "replications": 839
+        }
+      },
+      "population_kappa": 0.65,
+      "projected_bonferroni_clopper_pearson": {
+        "coverage": 1.0,
+        "coverage_given_defined": 1.0,
+        "coverage_mc_se": 0.0,
+        "covered": 1000,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 0.5785625411944084,
+        "replications": 1000
+      },
+      "sample_size": 160,
+      "scenario": "rq2_position"
+    },
+    {
+      "bias_given_defined": -0.007287121776501815,
+      "bias_mc_se": 0.0029477054492502664,
+      "defined_estimates": 1000,
+      "joint_label_probabilities": [
+        [
+          0.11968,
+          0.036480000000000005,
+          0.003840000000000001
+        ],
+        [
+          0.036480000000000005,
+          0.7052799999999999,
+          0.018240000000000003
+        ],
+        [
+          0.003840000000000001,
+          0.018240000000000003,
+          0.05791999999999999
+        ]
+      ],
+      "mean_kappa": 0.6927128782234983,
+      "paired_bca": {
+        "coverage": 0.966,
+        "coverage_given_defined": 0.966,
+        "coverage_mc_se": 0.005730968504537434,
+        "covered": 966,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 0.36788299159020416,
+        "replications": 1000
+      },
+      "paired_bca_at_minimum_category_count": {
+        "coverage": 0.9411764705882353,
+        "coverage_given_defined": 0.9411764705882353,
+        "coverage_mc_se": 0.04035260826882561,
+        "covered": 32,
+        "defined_intervals": 34,
+        "mean_width_given_defined": 0.3066450514243976,
+        "replications": 34
+      },
+      "paired_percentile": {
+        "coverage": 0.944,
+        "coverage_given_defined": 0.944,
+        "coverage_mc_se": 0.007270763371201131,
+        "covered": 944,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 0.3624262608973541,
+        "replications": 1000
+      },
+      "paired_percentile_by_minimum_category_count": {
+        "0": {
+          "coverage": 0.944,
+          "coverage_given_defined": 0.944,
+          "coverage_mc_se": 0.007270763371201131,
+          "covered": 944,
+          "defined_intervals": 1000,
+          "mean_width_given_defined": 0.3624262608973541,
+          "replications": 1000
+        },
+        "10": {
+          "coverage": 0.8823529411764706,
+          "coverage_given_defined": 0.8823529411764706,
+          "coverage_mc_se": 0.055255084507513194,
+          "covered": 30,
+          "defined_intervals": 34,
+          "mean_width_given_defined": 0.30090527518756904,
+          "replications": 34
+        },
+        "12": {
+          "coverage": 0.6666666666666666,
+          "coverage_given_defined": 0.6666666666666666,
+          "coverage_mc_se": 0.2721655269759087,
+          "covered": 2,
+          "defined_intervals": 3,
+          "mean_width_given_defined": 0.29577578531284554,
+          "replications": 3
+        },
+        "15": {
+          "coverage": null,
+          "coverage_given_defined": null,
+          "coverage_mc_se": null,
+          "covered": 0,
+          "defined_intervals": 0,
+          "mean_width_given_defined": null,
+          "replications": 0
+        },
+        "5": {
+          "coverage": 0.9436201780415431,
+          "coverage_given_defined": 0.9436201780415431,
+          "coverage_mc_se": 0.008884449258490412,
+          "covered": 636,
+          "defined_intervals": 674,
+          "mean_width_given_defined": 0.3486171800466413,
+          "replications": 674
+        },
+        "6": {
+          "coverage": 0.9404517453798767,
+          "coverage_given_defined": 0.9404517453798767,
+          "coverage_mc_se": 0.01072354296395721,
+          "covered": 458,
+          "defined_intervals": 487,
+          "mean_width_given_defined": 0.3419356234287926,
+          "replications": 487
+        },
+        "7": {
+          "coverage": 0.9294871794871795,
+          "coverage_given_defined": 0.9294871794871795,
+          "coverage_mc_se": 0.014493672653086619,
+          "covered": 290,
+          "defined_intervals": 312,
+          "mean_width_given_defined": 0.33488638938787363,
+          "replications": 312
+        },
+        "8": {
+          "coverage": 0.9314285714285714,
+          "coverage_given_defined": 0.9314285714285714,
+          "coverage_mc_se": 0.01910413384660908,
+          "covered": 163,
+          "defined_intervals": 175,
+          "mean_width_given_defined": 0.32267758690484294,
+          "replications": 175
+        },
+        "9": {
+          "coverage": 0.9166666666666666,
+          "coverage_given_defined": 0.9166666666666666,
+          "coverage_mc_se": 0.030156119352322753,
+          "covered": 77,
+          "defined_intervals": 84,
+          "mean_width_given_defined": 0.3111788369132565,
+          "replications": 84
+        }
+      },
+      "population_kappa": 0.7000000000000001,
+      "projected_bonferroni_clopper_pearson": {
+        "coverage": 1.0,
+        "coverage_given_defined": 1.0,
+        "coverage_mc_se": 0.0,
+        "covered": 1000,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 1.8353613136101572,
+        "replications": 1000
+      },
+      "sample_size": 80,
+      "scenario": "rq2_hostility"
+    },
+    {
+      "bias_given_defined": -0.0013939372848222886,
+      "bias_mc_se": 0.0020296680847768193,
+      "defined_estimates": 1000,
+      "joint_label_probabilities": [
+        [
+          0.11968,
+          0.036480000000000005,
+          0.003840000000000001
+        ],
+        [
+          0.036480000000000005,
+          0.7052799999999999,
+          0.018240000000000003
+        ],
+        [
+          0.003840000000000001,
+          0.018240000000000003,
+          0.05791999999999999
+        ]
+      ],
+      "mean_kappa": 0.6986060627151778,
+      "paired_bca": {
+        "coverage": 0.955,
+        "coverage_given_defined": 0.955,
+        "coverage_mc_se": 0.00655553201502365,
+        "covered": 955,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 0.25242409838226904,
+        "replications": 1000
+      },
+      "paired_bca_at_minimum_category_count": {
+        "coverage": 0.9582790091264668,
+        "coverage_given_defined": 0.9582790091264668,
+        "coverage_mc_se": 0.007219807409305496,
+        "covered": 735,
+        "defined_intervals": 767,
+        "mean_width_given_defined": 0.24806102389066492,
+        "replications": 767
+      },
+      "paired_percentile": {
+        "coverage": 0.952,
+        "coverage_given_defined": 0.952,
+        "coverage_mc_se": 0.006759881655768837,
+        "covered": 952,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 0.25075366854037545,
+        "replications": 1000
+      },
+      "paired_percentile_by_minimum_category_count": {
+        "0": {
+          "coverage": 0.952,
+          "coverage_given_defined": 0.952,
+          "coverage_mc_se": 0.006759881655768837,
+          "covered": 952,
+          "defined_intervals": 1000,
+          "mean_width_given_defined": 0.25075366854037545,
+          "replications": 1000
+        },
+        "10": {
+          "coverage": 0.9530638852672751,
+          "coverage_given_defined": 0.9530638852672751,
+          "coverage_mc_se": 0.007636896291221327,
+          "covered": 731,
+          "defined_intervals": 767,
+          "mean_width_given_defined": 0.24647803901650742,
+          "replications": 767
+        },
+        "12": {
+          "coverage": 0.9597701149425287,
+          "coverage_given_defined": 0.9597701149425287,
+          "coverage_mc_se": 0.008600481297871988,
+          "covered": 501,
+          "defined_intervals": 522,
+          "mean_width_given_defined": 0.24295885359750966,
+          "replications": 522
+        },
+        "15": {
+          "coverage": 0.958974358974359,
+          "coverage_given_defined": 0.958974358974359,
+          "coverage_mc_se": 0.014204105185595743,
+          "covered": 187,
+          "defined_intervals": 195,
+          "mean_width_given_defined": 0.23671092378635825,
+          "replications": 195
+        },
+        "5": {
+          "coverage": 0.9527638190954774,
+          "coverage_given_defined": 0.9527638190954774,
+          "coverage_mc_se": 0.0067254055279704975,
+          "covered": 948,
+          "defined_intervals": 995,
+          "mean_width_given_defined": 0.2505767559831423,
+          "replications": 995
+        },
+        "6": {
+          "coverage": 0.9542217700915565,
+          "coverage_given_defined": 0.9542217700915565,
+          "coverage_mc_se": 0.006666185572451559,
+          "covered": 938,
+          "defined_intervals": 983,
+          "mean_width_given_defined": 0.25019149043857014,
+          "replications": 983
+        },
+        "7": {
+          "coverage": 0.9530761209593326,
+          "coverage_given_defined": 0.9530761209593326,
+          "coverage_mc_se": 0.006828910863626942,
+          "covered": 914,
+          "defined_intervals": 959,
+          "mean_width_given_defined": 0.24981849846008508,
+          "replications": 959
+        },
+        "8": {
+          "coverage": 0.9532608695652174,
+          "coverage_given_defined": 0.9532608695652174,
+          "coverage_mc_se": 0.006959087280935423,
+          "covered": 877,
+          "defined_intervals": 920,
+          "mean_width_given_defined": 0.2491047166279418,
+          "replications": 920
+        },
+        "9": {
+          "coverage": 0.9558139534883721,
+          "coverage_given_defined": 0.9558139534883721,
+          "coverage_mc_se": 0.007007773076700979,
+          "covered": 822,
+          "defined_intervals": 860,
+          "mean_width_given_defined": 0.24816926759493813,
+          "replications": 860
+        }
+      },
+      "population_kappa": 0.7000000000000001,
+      "projected_bonferroni_clopper_pearson": {
+        "coverage": 1.0,
+        "coverage_given_defined": 1.0,
+        "coverage_mc_se": 0.0,
+        "covered": 1000,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 0.9080766381360863,
+        "replications": 1000
+      },
+      "sample_size": 160,
+      "scenario": "rq2_hostility"
+    },
+    {
+      "bias_given_defined": -0.006180533347268646,
+      "bias_mc_se": 0.003467678337993198,
+      "defined_estimates": 1000,
+      "joint_label_probabilities": [
+        [
+          0.77572,
+          0.04428
+        ],
+        [
+          0.04428,
+          0.13572
+        ]
+      ],
+      "mean_kappa": 0.6938194666527315,
+      "paired_bca": {
+        "coverage": 0.96,
+        "coverage_given_defined": 0.96,
+        "coverage_mc_se": 0.00619677335393187,
+        "covered": 960,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 0.43743154276265206,
+        "replications": 1000
+      },
+      "paired_bca_at_minimum_category_count": {
+        "coverage": 0.9606741573033708,
+        "coverage_given_defined": 0.9606741573033708,
+        "coverage_mc_se": 0.006515264771912395,
+        "covered": 855,
+        "defined_intervals": 890,
+        "mean_width_given_defined": 0.4224731737395651,
+        "replications": 890
+      },
+      "paired_percentile": {
+        "coverage": 0.937,
+        "coverage_given_defined": 0.937,
+        "coverage_mc_se": 0.007683163410991592,
+        "covered": 937,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 0.4244635222464267,
+        "replications": 1000
+      },
+      "paired_percentile_by_minimum_category_count": {
+        "0": {
+          "coverage": 0.937,
+          "coverage_given_defined": 0.937,
+          "coverage_mc_se": 0.007683163410991592,
+          "covered": 937,
+          "defined_intervals": 1000,
+          "mean_width_given_defined": 0.4244635222464267,
+          "replications": 1000
+        },
+        "10": {
+          "coverage": 0.9370786516853933,
+          "coverage_given_defined": 0.9370786516853933,
+          "coverage_mc_se": 0.008139393197220833,
+          "covered": 834,
+          "defined_intervals": 890,
+          "mean_width_given_defined": 0.41011382886119996,
+          "replications": 890
+        },
+        "12": {
+          "coverage": 0.9320652173913043,
+          "coverage_given_defined": 0.9320652173913043,
+          "coverage_mc_se": 0.009275350684847925,
+          "covered": 686,
+          "defined_intervals": 736,
+          "mean_width_given_defined": 0.397407492375721,
+          "replications": 736
+        },
+        "15": {
+          "coverage": 0.9126760563380282,
+          "coverage_given_defined": 0.9126760563380282,
+          "coverage_mc_se": 0.014983415482054367,
+          "covered": 324,
+          "defined_intervals": 355,
+          "mean_width_given_defined": 0.36725123120806746,
+          "replications": 355
+        },
+        "5": {
+          "coverage": 0.93687374749499,
+          "coverage_given_defined": 0.93687374749499,
+          "coverage_mc_se": 0.007698041857938738,
+          "covered": 935,
+          "defined_intervals": 998,
+          "mean_width_given_defined": 0.42383087443524575,
+          "replications": 998
+        },
+        "6": {
+          "coverage": 0.9368104312938816,
+          "coverage_given_defined": 0.9368104312938816,
+          "coverage_mc_se": 0.0077055026719309175,
+          "covered": 934,
+          "defined_intervals": 997,
+          "mean_width_given_defined": 0.4236537069973689,
+          "replications": 997
+        },
+        "7": {
+          "coverage": 0.936491935483871,
+          "coverage_given_defined": 0.936491935483871,
+          "coverage_mc_se": 0.0077430243227596144,
+          "covered": 929,
+          "defined_intervals": 992,
+          "mean_width_given_defined": 0.42271842093477136,
+          "replications": 992
+        },
+        "8": {
+          "coverage": 0.9380165289256198,
+          "coverage_given_defined": 0.9380165289256198,
+          "coverage_mc_se": 0.007750068007429662,
+          "covered": 908,
+          "defined_intervals": 968,
+          "mean_width_given_defined": 0.41863676874462935,
+          "replications": 968
+        },
+        "9": {
+          "coverage": 0.936965811965812,
+          "coverage_given_defined": 0.936965811965812,
+          "coverage_mc_se": 0.007943502368964614,
+          "covered": 877,
+          "defined_intervals": 936,
+          "mean_width_given_defined": 0.4139567198149255,
+          "replications": 936
+        }
+      },
+      "population_kappa": 0.7000000000000002,
+      "projected_bonferroni_clopper_pearson": {
+        "coverage": 1.0,
+        "coverage_given_defined": 1.0,
+        "coverage_mc_se": 0.0,
+        "covered": 1000,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 1.922083804585353,
+        "replications": 1000
+      },
+      "sample_size": 80,
+      "scenario": "rq2_context"
+    },
+    {
+      "bias_given_defined": -0.0030398337402353093,
+      "bias_mc_se": 0.0024018690802635476,
+      "defined_estimates": 1000,
+      "joint_label_probabilities": [
+        [
+          0.77572,
+          0.04428
+        ],
+        [
+          0.04428,
+          0.13572
+        ]
+      ],
+      "mean_kappa": 0.6969601662597649,
+      "paired_bca": {
+        "coverage": 0.962,
+        "coverage_given_defined": 0.962,
+        "coverage_mc_se": 0.006046155803483734,
+        "covered": 962,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 0.29976437563043046,
+        "replications": 1000
+      },
+      "paired_bca_at_minimum_category_count": {
+        "coverage": 0.962,
+        "coverage_given_defined": 0.962,
+        "coverage_mc_se": 0.006046155803483734,
+        "covered": 962,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 0.29976437563043046,
+        "replications": 1000
+      },
+      "paired_percentile": {
+        "coverage": 0.942,
+        "coverage_given_defined": 0.942,
+        "coverage_mc_se": 0.007391616873188169,
+        "covered": 942,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 0.2961802524657157,
+        "replications": 1000
+      },
+      "paired_percentile_by_minimum_category_count": {
+        "0": {
+          "coverage": 0.942,
+          "coverage_given_defined": 0.942,
+          "coverage_mc_se": 0.007391616873188169,
+          "covered": 942,
+          "defined_intervals": 1000,
+          "mean_width_given_defined": 0.2961802524657157,
+          "replications": 1000
+        },
+        "10": {
+          "coverage": 0.942,
+          "coverage_given_defined": 0.942,
+          "coverage_mc_se": 0.007391616873188169,
+          "covered": 942,
+          "defined_intervals": 1000,
+          "mean_width_given_defined": 0.2961802524657157,
+          "replications": 1000
+        },
+        "12": {
+          "coverage": 0.9419419419419419,
+          "coverage_given_defined": 0.9419419419419419,
+          "coverage_mc_se": 0.00739878787468595,
+          "covered": 941,
+          "defined_intervals": 999,
+          "mean_width_given_defined": 0.29601336662034744,
+          "replications": 999
+        },
+        "15": {
+          "coverage": 0.9418837675350702,
+          "coverage_given_defined": 0.9418837675350702,
+          "coverage_mc_se": 0.007405972782472367,
+          "covered": 940,
+          "defined_intervals": 998,
+          "mean_width_given_defined": 0.29586470320328395,
+          "replications": 998
+        },
+        "5": {
+          "coverage": 0.942,
+          "coverage_given_defined": 0.942,
+          "coverage_mc_se": 0.007391616873188169,
+          "covered": 942,
+          "defined_intervals": 1000,
+          "mean_width_given_defined": 0.2961802524657157,
+          "replications": 1000
+        },
+        "6": {
+          "coverage": 0.942,
+          "coverage_given_defined": 0.942,
+          "coverage_mc_se": 0.007391616873188169,
+          "covered": 942,
+          "defined_intervals": 1000,
+          "mean_width_given_defined": 0.2961802524657157,
+          "replications": 1000
+        },
+        "7": {
+          "coverage": 0.942,
+          "coverage_given_defined": 0.942,
+          "coverage_mc_se": 0.007391616873188169,
+          "covered": 942,
+          "defined_intervals": 1000,
+          "mean_width_given_defined": 0.2961802524657157,
+          "replications": 1000
+        },
+        "8": {
+          "coverage": 0.942,
+          "coverage_given_defined": 0.942,
+          "coverage_mc_se": 0.007391616873188169,
+          "covered": 942,
+          "defined_intervals": 1000,
+          "mean_width_given_defined": 0.2961802524657157,
+          "replications": 1000
+        },
+        "9": {
+          "coverage": 0.942,
+          "coverage_given_defined": 0.942,
+          "coverage_mc_se": 0.007391616873188169,
+          "covered": 942,
+          "defined_intervals": 1000,
+          "mean_width_given_defined": 0.2961802524657157,
+          "replications": 1000
+        }
+      },
+      "population_kappa": 0.7000000000000002,
+      "projected_bonferroni_clopper_pearson": {
+        "coverage": 1.0,
+        "coverage_given_defined": 1.0,
+        "coverage_mc_se": 0.0,
+        "covered": 1000,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 1.1504711874688438,
+        "replications": 1000
+      },
+      "sample_size": 160,
+      "scenario": "rq2_context"
+    },
+    {
+      "bias_given_defined": -0.11683144299948778,
+      "bias_mc_se": 0.0171304649989196,
+      "defined_estimates": 665,
+      "joint_label_probabilities": [
+        [
+          0.9865349999999999,
+          0.003465
+        ],
+        [
+          0.003465,
+          0.006535000000000001
+        ]
+      ],
+      "mean_kappa": 0.5331685570005077,
+      "paired_bca": {
+        "coverage": 0.171,
+        "coverage_given_defined": 0.8181818181818182,
+        "coverage_mc_se": 0.011906258858264422,
+        "covered": 171,
+        "defined_intervals": 209,
+        "mean_width_given_defined": 0.8296886924515803,
+        "replications": 1000
+      },
+      "paired_bca_at_minimum_category_count": {
+        "coverage": null,
+        "coverage_given_defined": null,
+        "coverage_mc_se": null,
+        "covered": 0,
+        "defined_intervals": 0,
+        "mean_width_given_defined": null,
+        "replications": 0
+      },
+      "paired_percentile": {
+        "coverage": 0.171,
+        "coverage_given_defined": 0.2571428571428571,
+        "coverage_mc_se": 0.011906258858264422,
+        "covered": 171,
+        "defined_intervals": 665,
+        "mean_width_given_defined": 0.25801809001697923,
+        "replications": 1000
+      },
+      "paired_percentile_by_minimum_category_count": {
+        "0": {
+          "coverage": 0.171,
+          "coverage_given_defined": 0.2571428571428571,
+          "coverage_mc_se": 0.011906258858264422,
+          "covered": 171,
+          "defined_intervals": 665,
+          "mean_width_given_defined": 0.25801809001697923,
+          "replications": 1000
+        },
+        "10": {
+          "coverage": null,
+          "coverage_given_defined": null,
+          "coverage_mc_se": null,
+          "covered": 0,
+          "defined_intervals": 0,
+          "mean_width_given_defined": null,
+          "replications": 0
+        },
+        "12": {
+          "coverage": null,
+          "coverage_given_defined": null,
+          "coverage_mc_se": null,
+          "covered": 0,
+          "defined_intervals": 0,
+          "mean_width_given_defined": null,
+          "replications": 0
+        },
+        "15": {
+          "coverage": null,
+          "coverage_given_defined": null,
+          "coverage_mc_se": null,
+          "covered": 0,
+          "defined_intervals": 0,
+          "mean_width_given_defined": null,
+          "replications": 0
+        },
+        "5": {
+          "coverage": null,
+          "coverage_given_defined": null,
+          "coverage_mc_se": null,
+          "covered": 0,
+          "defined_intervals": 0,
+          "mean_width_given_defined": null,
+          "replications": 0
+        },
+        "6": {
+          "coverage": null,
+          "coverage_given_defined": null,
+          "coverage_mc_se": null,
+          "covered": 0,
+          "defined_intervals": 0,
+          "mean_width_given_defined": null,
+          "replications": 0
+        },
+        "7": {
+          "coverage": null,
+          "coverage_given_defined": null,
+          "coverage_mc_se": null,
+          "covered": 0,
+          "defined_intervals": 0,
+          "mean_width_given_defined": null,
+          "replications": 0
+        },
+        "8": {
+          "coverage": null,
+          "coverage_given_defined": null,
+          "coverage_mc_se": null,
+          "covered": 0,
+          "defined_intervals": 0,
+          "mean_width_given_defined": null,
+          "replications": 0
+        },
+        "9": {
+          "coverage": null,
+          "coverage_given_defined": null,
+          "coverage_mc_se": null,
+          "covered": 0,
+          "defined_intervals": 0,
+          "mean_width_given_defined": null,
+          "replications": 0
+        }
+      },
+      "population_kappa": 0.6499999999999955,
+      "projected_bonferroni_clopper_pearson": {
+        "coverage": 1.0,
+        "coverage_given_defined": 1.0,
+        "coverage_mc_se": 0.0,
+        "covered": 1000,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 1.9987905916484943,
+        "replications": 1000
+      },
+      "sample_size": 80,
+      "scenario": "rq2_context_sparse",
+      "sparse_rule_wilson": {
+        "negative_specific_agreement": {
+          "coverage": 0.972,
+          "coverage_given_defined": 0.972,
+          "coverage_mc_se": 0.005216895628628201,
+          "covered": 972,
+          "defined_intervals": 1000,
+          "mean_width_given_defined": 0.028996829269023968,
+          "population_agreement": 0.9964999999999999,
+          "replications": 1000
+        },
+        "positive_specific_agreement": {
+          "coverage": 0.661,
+          "coverage_given_defined": 0.9939849624060151,
+          "coverage_mc_se": 0.014969268519202933,
+          "covered": 661,
+          "defined_intervals": 665,
+          "mean_width_given_defined": 0.7297202607909526,
+          "population_agreement": 0.6535,
+          "replications": 1000
+        },
+        "raw_agreement": {
+          "coverage": 0.977,
+          "coverage_given_defined": 0.977,
+          "coverage_mc_se": 0.004740358636221528,
+          "covered": 977,
+          "defined_intervals": 1000,
+          "mean_width_given_defined": 0.05578109317277601,
+          "population_agreement": 0.9930699999999999,
+          "replications": 1000
+        }
+      }
+    },
+    {
+      "bias_given_defined": -0.08643779492719705,
+      "bias_mc_se": 0.013153270000756806,
+      "defined_estimates": 874,
+      "joint_label_probabilities": [
+        [
+          0.9865349999999999,
+          0.003465
+        ],
+        [
+          0.003465,
+          0.006535000000000001
+        ]
+      ],
+      "mean_kappa": 0.5635622050727984,
+      "paired_bca": {
+        "coverage": 0.406,
+        "coverage_given_defined": 0.8583509513742071,
+        "coverage_mc_se": 0.015529455882290275,
+        "covered": 406,
+        "defined_intervals": 473,
+        "mean_width_given_defined": 0.8639566736493484,
+        "replications": 1000
+      },
+      "paired_bca_at_minimum_category_count": {
+        "coverage": null,
+        "coverage_given_defined": null,
+        "coverage_mc_se": null,
+        "covered": 0,
+        "defined_intervals": 0,
+        "mean_width_given_defined": null,
+        "replications": 0
+      },
+      "paired_percentile": {
+        "coverage": 0.406,
+        "coverage_given_defined": 0.4645308924485126,
+        "coverage_mc_se": 0.015529455882290275,
+        "covered": 406,
+        "defined_intervals": 874,
+        "mean_width_given_defined": 0.4562252320705265,
+        "replications": 1000
+      },
+      "paired_percentile_by_minimum_category_count": {
+        "0": {
+          "coverage": 0.406,
+          "coverage_given_defined": 0.4645308924485126,
+          "coverage_mc_se": 0.015529455882290275,
+          "covered": 406,
+          "defined_intervals": 874,
+          "mean_width_given_defined": 0.4562252320705265,
+          "replications": 1000
+        },
+        "10": {
+          "coverage": null,
+          "coverage_given_defined": null,
+          "coverage_mc_se": null,
+          "covered": 0,
+          "defined_intervals": 0,
+          "mean_width_given_defined": null,
+          "replications": 0
+        },
+        "12": {
+          "coverage": null,
+          "coverage_given_defined": null,
+          "coverage_mc_se": null,
+          "covered": 0,
+          "defined_intervals": 0,
+          "mean_width_given_defined": null,
+          "replications": 0
+        },
+        "15": {
+          "coverage": null,
+          "coverage_given_defined": null,
+          "coverage_mc_se": null,
+          "covered": 0,
+          "defined_intervals": 0,
+          "mean_width_given_defined": null,
+          "replications": 0
+        },
+        "5": {
+          "coverage": 1.0,
+          "coverage_given_defined": 1.0,
+          "coverage_mc_se": 0.0,
+          "covered": 2,
+          "defined_intervals": 2,
+          "mean_width_given_defined": 0.6093129940115876,
+          "replications": 2
+        },
+        "6": {
+          "coverage": null,
+          "coverage_given_defined": null,
+          "coverage_mc_se": null,
+          "covered": 0,
+          "defined_intervals": 0,
+          "mean_width_given_defined": null,
+          "replications": 0
+        },
+        "7": {
+          "coverage": null,
+          "coverage_given_defined": null,
+          "coverage_mc_se": null,
+          "covered": 0,
+          "defined_intervals": 0,
+          "mean_width_given_defined": null,
+          "replications": 0
+        },
+        "8": {
+          "coverage": null,
+          "coverage_given_defined": null,
+          "coverage_mc_se": null,
+          "covered": 0,
+          "defined_intervals": 0,
+          "mean_width_given_defined": null,
+          "replications": 0
+        },
+        "9": {
+          "coverage": null,
+          "coverage_given_defined": null,
+          "coverage_mc_se": null,
+          "covered": 0,
+          "defined_intervals": 0,
+          "mean_width_given_defined": null,
+          "replications": 0
+        }
+      },
+      "population_kappa": 0.6499999999999955,
+      "projected_bonferroni_clopper_pearson": {
+        "coverage": 1.0,
+        "coverage_given_defined": 1.0,
+        "coverage_mc_se": 0.0,
+        "covered": 1000,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 1.9966241079460154,
+        "replications": 1000
+      },
+      "sample_size": 160,
+      "scenario": "rq2_context_sparse",
+      "sparse_rule_wilson": {
+        "negative_specific_agreement": {
+          "coverage": 0.979,
+          "coverage_given_defined": 0.979,
+          "coverage_mc_se": 0.00453420334788814,
+          "covered": 979,
+          "defined_intervals": 1000,
+          "mean_width_given_defined": 0.016797119060047244,
+          "population_agreement": 0.9964999999999999,
+          "replications": 1000
+        },
+        "positive_specific_agreement": {
+          "coverage": 0.864,
+          "coverage_given_defined": 0.988558352402746,
+          "coverage_mc_se": 0.010839926199010766,
+          "covered": 864,
+          "defined_intervals": 874,
+          "mean_width_given_defined": 0.6977783234960817,
+          "population_agreement": 0.6535,
+          "replications": 1000
+        },
+        "raw_agreement": {
+          "coverage": 0.979,
+          "coverage_given_defined": 0.979,
+          "coverage_mc_se": 0.00453420334788814,
+          "covered": 979,
+          "defined_intervals": 1000,
+          "mean_width_given_defined": 0.03272341387781853,
+          "population_agreement": 0.9930699999999999,
+          "replications": 1000
+        }
+      }
+    },
+    {
+      "bias_given_defined": 0.00024604875741529586,
+      "bias_mc_se": 0.0012240913150975792,
+      "defined_estimates": 1000,
+      "joint_label_probabilities": [
+        [
+          0.25261500000000003,
+          0.0231,
+          0.01386,
+          0.019635,
+          0.02079
+        ],
+        [
+          0.0231,
+          0.14400000000000002,
+          0.0084,
+          0.0119,
+          0.012599999999999998
+        ],
+        [
+          0.01386,
+          0.0084,
+          0.08304,
+          0.00714,
+          0.007559999999999999
+        ],
+        [
+          0.019635,
+          0.0119,
+          0.00714,
+          0.12061500000000001,
+          0.01071
+        ],
+        [
+          0.02079,
+          0.012599999999999998,
+          0.007559999999999999,
+          0.01071,
+          0.12833999999999998
+        ]
+      ],
+      "mean_kappa": 0.6502460487574154,
+      "paired_bca": {
+        "coverage": 0.966,
+        "coverage_given_defined": 0.966,
+        "coverage_mc_se": 0.005730968504537434,
+        "covered": 966,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 0.15826777477557472,
+        "replications": 1000
+      },
+      "paired_bca_at_minimum_category_count": {
+        "coverage": 0.966,
+        "coverage_given_defined": 0.966,
+        "coverage_mc_se": 0.005730968504537434,
+        "covered": 966,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 0.15826777477557472,
+        "replications": 1000
+      },
+      "paired_percentile": {
+        "coverage": 0.962,
+        "coverage_given_defined": 0.962,
+        "coverage_mc_se": 0.006046155803483734,
+        "covered": 962,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 0.15811923514140006,
+        "replications": 1000
+      },
+      "paired_percentile_by_minimum_category_count": {
+        "0": {
+          "coverage": 0.962,
+          "coverage_given_defined": 0.962,
+          "coverage_mc_se": 0.006046155803483734,
+          "covered": 962,
+          "defined_intervals": 1000,
+          "mean_width_given_defined": 0.15811923514140006,
+          "replications": 1000
+        },
+        "10": {
+          "coverage": 0.962,
+          "coverage_given_defined": 0.962,
+          "coverage_mc_se": 0.006046155803483734,
+          "covered": 962,
+          "defined_intervals": 1000,
+          "mean_width_given_defined": 0.15811923514140006,
+          "replications": 1000
+        },
+        "12": {
+          "coverage": 0.9618856569709128,
+          "coverage_given_defined": 0.9618856569709128,
+          "coverage_mc_se": 0.00606398843598862,
+          "covered": 959,
+          "defined_intervals": 997,
+          "mean_width_given_defined": 0.15811025175776222,
+          "replications": 997
+        },
+        "15": {
+          "coverage": 0.9610655737704918,
+          "coverage_given_defined": 0.9610655737704918,
+          "coverage_mc_se": 0.006191822400144029,
+          "covered": 938,
+          "defined_intervals": 976,
+          "mean_width_given_defined": 0.15806387989269097,
+          "replications": 976
+        },
+        "5": {
+          "coverage": 0.962,
+          "coverage_given_defined": 0.962,
+          "coverage_mc_se": 0.006046155803483734,
+          "covered": 962,
+          "defined_intervals": 1000,
+          "mean_width_given_defined": 0.15811923514140006,
+          "replications": 1000
+        },
+        "6": {
+          "coverage": 0.962,
+          "coverage_given_defined": 0.962,
+          "coverage_mc_se": 0.006046155803483734,
+          "covered": 962,
+          "defined_intervals": 1000,
+          "mean_width_given_defined": 0.15811923514140006,
+          "replications": 1000
+        },
+        "7": {
+          "coverage": 0.962,
+          "coverage_given_defined": 0.962,
+          "coverage_mc_se": 0.006046155803483734,
+          "covered": 962,
+          "defined_intervals": 1000,
+          "mean_width_given_defined": 0.15811923514140006,
+          "replications": 1000
+        },
+        "8": {
+          "coverage": 0.962,
+          "coverage_given_defined": 0.962,
+          "coverage_mc_se": 0.006046155803483734,
+          "covered": 962,
+          "defined_intervals": 1000,
+          "mean_width_given_defined": 0.15811923514140006,
+          "replications": 1000
+        },
+        "9": {
+          "coverage": 0.962,
+          "coverage_given_defined": 0.962,
+          "coverage_mc_se": 0.006046155803483734,
+          "covered": 962,
+          "defined_intervals": 1000,
+          "mean_width_given_defined": 0.15811923514140006,
+          "replications": 1000
+        }
+      },
+      "population_kappa": 0.6500000000000001,
+      "projected_bonferroni_clopper_pearson": {
+        "coverage": 1.0,
+        "coverage_given_defined": 1.0,
+        "coverage_mc_se": 0.0,
+        "covered": 1000,
+        "defined_intervals": 1000,
+        "mean_width_given_defined": 0.46007097887895454,
+        "replications": 1000
+      },
+      "sample_size": 200,
+      "scenario": "stance_heldout"
+    }
+  ],
+  "seed": 20261213,
+  "small_sample_undercoverage": {
+    "bootstrap_draws_per_eligible_row": 2000,
+    "coverage_target": 0.93,
+    "replications_per_row": 200000,
+    "rows": [
+      {
+        "confirmation_bca_m10": {
+          "coverage": 0.9230769230769231,
+          "coverage_given_defined": 0.9230769230769231,
+          "coverage_mc_se": 0.03305145572489689,
+          "covered": 60,
+          "defined_intervals": 65,
+          "mean_width_given_defined": 0.24584512821252494,
+          "replications": 65
+        },
+        "confirmation_percentile_m10": {
+          "coverage": 0.9076923076923077,
+          "coverage_given_defined": 0.9076923076923077,
+          "coverage_mc_se": 0.03590307084541777,
+          "covered": 59,
+          "defined_intervals": 65,
+          "mean_width_given_defined": 0.24554887596441063,
+          "replications": 65
+        },
+        "confirmation_percentile_m15": {
+          "coverage": null,
+          "coverage_given_defined": null,
+          "coverage_mc_se": null,
+          "covered": 0,
+          "defined_intervals": 0,
+          "mean_width_given_defined": null,
+          "replications": 0
+        },
+        "followup_bca_m10": {
+          "coverage": 0.9399641577060932,
+          "coverage_given_defined": 0.9399641577060932,
+          "coverage_mc_se": 0.007110970116529752,
+          "covered": 1049,
+          "defined_intervals": 1116,
+          "mean_width_given_defined": 0.24703595590085844,
+          "replications": 1116
+        },
+        "followup_percentile_m10": {
+          "coverage": 0.9292114695340502,
+          "coverage_given_defined": 0.9292114695340502,
+          "coverage_mc_se": 0.007677266773266656,
+          "covered": 1037,
+          "defined_intervals": 1116,
+          "mean_width_given_defined": 0.2464603199158498,
+          "replications": 1116
+        },
+        "followup_percentile_m15": {
+          "coverage": null,
+          "coverage_given_defined": null,
+          "coverage_mc_se": null,
+          "covered": 0,
+          "defined_intervals": 0,
+          "mean_width_given_defined": null,
+          "replications": 0
+        },
+        "population_kappa": 0.65,
+        "sample_size": 80,
+        "scenario": "rq2_position"
+      },
+      {
+        "confirmation_bca_m10": {
+          "coverage": 0.9285714285714286,
+          "coverage_given_defined": 0.9285714285714286,
+          "coverage_mc_se": 0.013766058737991877,
+          "covered": 325,
+          "defined_intervals": 350,
+          "mean_width_given_defined": 0.31183599293573194,
+          "replications": 350
+        },
+        "confirmation_percentile_m10": {
+          "coverage": 0.8885714285714286,
+          "coverage_given_defined": 0.8885714285714286,
+          "coverage_mc_se": 0.016819397381591394,
+          "covered": 311,
+          "defined_intervals": 350,
+          "mean_width_given_defined": 0.30552478349635176,
+          "replications": 350
+        },
+        "confirmation_percentile_m15": {
+          "coverage": 0.0,
+          "coverage_given_defined": 0.0,
+          "coverage_mc_se": 0.0,
+          "covered": 0,
+          "defined_intervals": 1,
+          "mean_width_given_defined": 0.22618285427924745,
+          "replications": 1
+        },
+        "followup_bca_m10": {
+          "coverage": 0.9500138083402375,
+          "coverage_given_defined": 0.9500138083402375,
+          "coverage_mc_se": 0.0025607119233027184,
+          "covered": 6880,
+          "defined_intervals": 7242,
+          "mean_width_given_defined": 0.3119208729237807,
+          "replications": 7242
+        },
+        "followup_percentile_m10": {
+          "coverage": 0.9233637116818558,
+          "coverage_given_defined": 0.9233637116818558,
+          "coverage_mc_se": 0.0031258949037544764,
+          "covered": 6687,
+          "defined_intervals": 7242,
+          "mean_width_given_defined": 0.3063562533033177,
+          "replications": 7242
+        },
+        "followup_percentile_m15": {
+          "coverage": 0.8333333333333334,
+          "coverage_given_defined": 0.8333333333333334,
+          "coverage_mc_se": 0.15214515486254612,
+          "covered": 5,
+          "defined_intervals": 6,
+          "mean_width_given_defined": 0.26745806902521935,
+          "replications": 6
+        },
+        "population_kappa": 0.7000000000000001,
+        "sample_size": 80,
+        "scenario": "rq2_hostility"
+      }
+    ],
+    "seed": 20261215
+  },
+  "synthetic": true
+}

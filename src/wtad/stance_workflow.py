@@ -1,0 +1,436 @@
+"""CLI workflow for private stance coding, frozen thresholds and measurement gates."""
+
+import csv
+from hashlib import sha256
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import tomllib
+
+import duckdb
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+from .analysis_freeze import has_frozen_marker
+from .coding_roster import CODERS, LEGACY, assignments, check_assignment, load_roster
+from .config import PROJECT_ROOT, load_paths, load_project
+from .pass1_state import file_sha256, read_json, run_lock, write_json
+from .pass2_sheets import write_csv
+from .pass2_text import TOPICS
+from .private_paths import coding_paths
+from .stance_eval import DEV_RELIABILITY_STAGE, LABELS, gate_g2, gate_input, validation_report
+from .stance_model import METHOD, POST_SEPARATOR, Thresholds, develop_classifier, fit_classifier, predict_users
+from .stance_sheets import (EvidenceSource, Settings, check_reissue, completed_labels, directories, pilot_sample,
+                            publish_sample, ready_sample, sample_keys, seed_for, split_development, user_sample)
+
+STANCE_SCHEMA = pa.schema([("user", pa.int64()), ("side", pa.string()), ("confidence", pa.float64()),
+                           ("evidence_ids", pa.list_(pa.int64()))])
+
+
+def _model_directory(paths, topic):
+    return paths.derived / "stance_keys" / "model" / topic
+
+
+def _stage_users(paths, stage, digest):
+    if stage == "dev":
+        return {int(row["user"]) for topic in TOPICS
+                if (directories(paths, stage, topic)[1] / "sample.json").is_file()
+                for _, keys in _development_samples(paths, topic, digest) for row in keys}
+    return {int(row["user"]) for topic in TOPICS
+            for row in sample_keys(paths, stage, topic, CODERS[0], digest)}
+
+
+def _development_samples(paths, topic, source_digest=None):
+    """Load the coder A keys, including a linked reliability subset when present."""
+    _, directory = directories(paths, "dev", topic)
+    sample = read_json(directory / "sample.json")
+    source_digest = sample["pass2_manifest_sha256"] if source_digest is None else source_digest
+    remainder = sample_keys(paths, "dev", topic, CODERS[0], source_digest)
+    samples = [("dev", remainder)]
+    expected = sample.get("reliability_sample_sha256")
+    if expected is not None:
+        _, reliability = directories(paths, DEV_RELIABILITY_STAGE, topic)
+        if file_sha256(reliability / "sample.json") != expected:
+            raise ValueError("The reliability subset does not belong to this development sample")
+        subset = sample_keys(paths, DEV_RELIABILITY_STAGE, topic, CODERS[0], source_digest)
+        samples.append((DEV_RELIABILITY_STAGE, subset))
+    users = [int(row["user"]) for _, keys in samples for row in keys]
+    if len(users) != len(set(users)):
+        raise ValueError("Development users must appear on exactly one coder A sheet")
+    return samples
+
+
+def _development_labels(paths, topic, source_digest=None, *, roster=None):
+    roster = load_roster() if roster is None else roster
+    keyed = {}
+    for stage, keys in _development_samples(paths, topic, source_digest):
+        _, directory = directories(paths, stage, topic)
+        names = assignments(stage, roster)
+        check_assignment(read_json(directory / "sample.json"), names)
+        receipt = directory / "evaluation_receipt.json"
+        if receipt.is_file():
+            check_assignment(read_json(receipt), names)
+        if not keys:
+            continue
+        snapshot = directory / "pre_adjudication.csv"
+        if stage == DEV_RELIABILITY_STAGE and snapshot.is_file():
+            labels = {row["display_id"]: a for row, (a, _) in zip(keys, _read_snapshot(snapshot, keys), strict=True)}
+        else:
+            labels = completed_labels(paths, stage, topic, CODERS[0], keys, roster)
+        keyed.update((int(row["user"]), (row, labels[row["display_id"]])) for row in keys)
+    return keyed
+
+
+def _development_data(keyed, source, settings):
+    users = [user for user in source.users() if user.user in keyed and user.count >= source.threshold]
+    rows = []
+    for user, posts in source.posts(users, cap=settings.evidence_cap):
+        key, label = keyed[user]
+        if [post for post, _ in posts] != json.loads(key["evidence_ids"]):
+            raise ValueError("Development evidence IDs changed after the sheet was generated")
+        rows.append({"user": user, "text": POST_SEPARATOR.join(text for _, text in posts),
+                     "label": label})
+    if len(rows) != len(keyed):
+        raise ValueError("Development users changed after the sheet was generated")
+    return rows
+
+
+def _development_digest(rows, source_digest):
+    from sklearn import __version__ as sklearn_version
+
+    digest = sha256(source_digest.encode())
+    for name in ("config/stance.toml", "config/propositions_v0.toml", "docs/codebook_v0.md", "src/wtad/stance_model.py"):
+        digest.update(sha256((PROJECT_ROOT / name).read_bytes()).digest())
+    digest.update(sklearn_version.encode())
+    for row in rows:
+        digest.update(json.dumps(row, sort_keys=True).encode())
+    return digest.hexdigest()
+
+
+def _fit(paths, topic, source, settings):
+    keyed = _development_labels(paths, topic, source.manifest_digest)
+    rows = _development_data(keyed, source, settings)
+    thresholds, report = develop_classifier(rows, seed=settings.seed, outer_folds=settings.outer_folds,
+                                            calibration_folds=settings.calibration_folds,
+                                            bootstrap_draws=settings.bootstrap_draws)
+    digest = _development_digest(rows, source.manifest_digest)
+    directory = _model_directory(paths, topic)
+    with run_lock(directory):
+        proposal = directory / "threshold_proposal.toml"
+        proposal.write_text(f'[{topic}]\nstatus = "proposed"\nb_max = {thresholds.b_max}\n'
+                            f'a_min = {thresholds.a_min}\ndevelopment_sha256 = "{digest}"\n', encoding="utf-8")
+        write_json(directory / "development.json", {"topic": topic, **report,
+                   "development_labels_sha256": _label_digest(keyed)})
+    print(f"{topic} development thresholds proposed: B <= {thresholds.b_max:.2f}, A >= {thresholds.a_min:.2f}")
+    print(proposal)
+
+
+def _approved_thresholds(topic, config_path):
+    with config_path.open("rb") as stream:
+        approved = tomllib.load(stream).get(topic, {})
+    if approved.get("status") != "frozen":
+        raise ValueError(f"Freeze the development thresholds for {topic} before generating predictions")
+    return approved
+
+
+def _frozen_model(paths, topic, source, settings, config_path):
+    approved = _approved_thresholds(topic, config_path)
+    rows = _development_data(_development_labels(paths, topic, source.manifest_digest), source, settings)
+    if approved.get("development_sha256") != _development_digest(rows, source.manifest_digest):
+        raise ValueError("Frozen thresholds do not match this development run and coding protocol")
+    thresholds = Thresholds(approved["b_max"], approved["a_min"])
+    return fit_classifier(rows, seed=settings.seed, calibration_folds=settings.calibration_folds), thresholds
+
+
+def _publish_predictions(paths, topic, predictions, provenance):
+    directory = _model_directory(paths, topic)
+    with run_lock(directory):
+        final = directory / f"stance_{topic}_{METHOD}.parquet"
+        temporary = final.with_suffix(".tmp")
+        pq.write_table(pa.Table.from_pylist(predictions, schema=STANCE_SCHEMA), temporary)
+        temporary.replace(final)
+        write_json(directory / "predictions.json", provenance | {"predictions_sha256": file_sha256(final)})
+    return final
+
+
+def _predict(paths, topic, source, settings, config_path, users):
+    digest = file_sha256(config_path)
+    model, thresholds = _frozen_model(paths, topic, source, settings, config_path)
+    eligible = [user for user in users if user.count >= source.threshold]
+    predictions = {row["user"]: row for row in predict_users(
+        model, thresholds, source.posts(eligible, cap=settings.evidence_cap))}
+    if digest != file_sha256(config_path):
+        raise ValueError("The approved thresholds changed while scoring the stance frame")
+    output = _publish_predictions(paths, topic, [
+        predictions.get(user.user, {"user": user.user, "side": "insufficient", "confidence": None,
+                                    "evidence_ids": []}) for user in users],
+        {"topic": topic, "pass2_manifest_sha256": source.manifest_digest, "thresholds_sha256": digest})
+    print(output)
+    return predictions, thresholds
+
+
+def _make_sample(paths, topic, stage, source, settings, config_path, roster):
+    _, keys = directories(paths, stage, topic)
+    names = assignments(stage, roster)
+    digest = source.manifest_digest
+    ready = ready_sample(paths, stage, topic, names, digest)
+    if ready and stage == "dev":
+        _, subset_keys = directories(paths, DEV_RELIABILITY_STAGE, topic)
+        ready = (ready_sample(paths, DEV_RELIABILITY_STAGE, topic, assignments(DEV_RELIABILITY_STAGE, roster), digest)
+                 and read_json(keys / "sample.json").get("reliability_sample_sha256")
+                 == file_sha256(subset_keys / "sample.json"))
+    if ready:
+        print(f"{topic} {stage}: existing named sheets")
+        return
+    check_reissue(paths, stage, topic, names)
+    predictions = None
+    if stage == "pilot":
+        rows, summary = pilot_sample(source, topic, settings, PROJECT_ROOT)
+    else:
+        users = source.users()
+        eligible = [user for user in users if user.count >= source.threshold]
+        excluded = _stage_users(paths, "pilot", source.manifest_digest)
+        if stage == "heldout":
+            excluded.update(_stage_users(paths, "dev", source.manifest_digest))
+            predictions, thresholds = _predict(paths, topic, source, settings, config_path, users)
+        rows, summary = user_sample(source, topic, stage, settings,
+                                    [user for user in eligible if user.user not in excluded], predictions)
+        summary["eligible_users_excluded_from_sampling"] = sum(user.user in excluded for user in eligible)
+        if predictions is not None:
+            summary["classifier"] = {"method": METHOD, "b_max": thresholds.b_max, "a_min": thresholds.a_min}
+            summary["prediction_binding"] = read_json(_model_directory(paths, topic) / "predictions.json")
+    if stage == "dev":
+        size = load_project()["thresholds"]["minimum_development_reliability_users"]
+        if type(size) is not int or size < 60:
+            raise ValueError("The development reliability sample requires a minimum of 60 users")
+        seed = seed_for(settings.seed, topic, DEV_RELIABILITY_STAGE)
+        rows, subset = split_development(rows, size, seed)
+        _, reliability = directories(paths, DEV_RELIABILITY_STAGE, topic)
+        with run_lock(reliability):
+            reliability_names = assignments(DEV_RELIABILITY_STAGE, roster)
+            check_reissue(paths, DEV_RELIABILITY_STAGE, topic, reliability_names)
+            frame_size = len(rows) + len(subset)
+            publish_sample(paths, topic, DEV_RELIABILITY_STAGE, source.manifest_digest, subset,
+                           {"seed": seed, "development_frame_users": frame_size,
+                            "posts_shown": sum(len(row["evidence_ids"]) for row in subset)}, reliability_names,
+                           settings.seed)
+            manifest = reliability / "sample.json"
+            summary["reliability_sample_sha256"] = file_sha256(manifest)
+            print(f"{topic} {DEV_RELIABILITY_STAGE}: {len(subset)} rows per coder")
+            print(manifest)
+    publish_sample(paths, topic, stage, source.manifest_digest, rows, summary, names, settings.seed)
+    print(f"{topic} {stage}: {len(rows)} rows per coder")
+    print(keys / "sample.json")
+
+
+def _paired_labels(paths, stage, topic, keys, roster):
+    # Pilot statements are identified by post. Both other stages pair by user.
+    def item(row):
+        return json.loads(row["evidence_ids"])[0] if stage == "pilot" else int(row["user"])
+
+    first, second = keys
+    other = {item(row): row for row in second}
+    if len(other) != len(second) or len(first) != len(second) or {item(row) for row in first} != set(other):
+        raise ValueError("The two coder keys do not contain the same sampled items")
+    fields = ("user", "evidence_ids", "stratum", "inclusion_probability")
+    if stage == "heldout":
+        fields += ("probability_a", "side")
+    if any(any(row[field] != other[item(row)][field] for field in fields) for row in first):
+        raise ValueError("The two coder keys disagree about a sampled item")
+    labels = [completed_labels(paths, stage, topic, coder, key, roster)
+              for coder, key in zip(CODERS, keys, strict=True)]
+    return [(labels[0][row["display_id"]], labels[1][other[item(row)]["display_id"]]) for row in first]
+
+
+def _read_snapshot(snapshot, first):
+    with snapshot.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream)
+        rows = list(reader)
+    roles = tuple(LEGACY.values()) if set(reader.fieldnames or ()) == {"display_id", *LEGACY.values()} else CODERS
+    if ([row["display_id"] for row in rows] != [row["display_id"] for row in first]
+            or any(row.get(coder) not in LABELS for row in rows for coder in roles)):
+        raise ValueError("The pre-adjudication snapshot differs from the sample keys or label set")
+    return [(row[roles[0]], row[roles[1]]) for row in rows]
+
+
+def _preserved_labels(paths, stage, topic, keys, snapshot, roster):
+    first = keys[0]
+    names = assignments(stage, roster)
+    manifest = snapshot.parent / "sample.json"
+    check_assignment(read_json(manifest), names)
+    receipt = snapshot.parent / "evaluation_receipt.json"
+    if receipt.is_file():
+        check_assignment(read_json(receipt), names)
+    if snapshot.is_file():
+        pairs = _read_snapshot(snapshot, first)
+    else:
+        pairs = _paired_labels(paths, stage, topic, keys, roster)
+        with TemporaryDirectory(dir=snapshot.parent) as scratch:
+            staged = Path(scratch) / snapshot.name
+            write_csv(staged, ("display_id", *CODERS), [
+                {"display_id": row["display_id"], **dict(zip(CODERS, pair, strict=True))}
+                for row, pair in zip(first, pairs, strict=True)])
+            staged.replace(snapshot)
+    write_json(receipt, {"stage": stage, "topic": topic, "coder_names": names,
+                         "labels_sha256": file_sha256(snapshot), "sample_sha256": file_sha256(manifest)})
+    return pairs
+
+
+def evaluate_sheets(paths, topic, stage, settings, *, roster=None):
+    roster = load_roster() if roster is None else roster
+    if stage == "dev":
+        stage = DEV_RELIABILITY_STAGE
+        if len(_development_samples(paths, topic)) != 2:
+            raise ValueError("G2 requires development sheets with a linked double-coded subset")
+    _, directory = directories(paths, stage, topic)
+    manifest = directory / "sample.json"
+    if not manifest.is_file():
+        raise ValueError(f"Missing stance sample manifest: {manifest}")
+    with run_lock(directory):
+        report = _evaluate_sample(paths, topic, stage, settings, roster, directory)
+    return report
+
+
+def _evaluate_sample(paths, topic, stage, settings, roster, directory):
+    keys = [sample_keys(paths, stage, topic, coder) for coder in CODERS]
+    first = keys[0]
+    design = None
+    predictions = None
+    if stage == "heldout":
+        design = {"strata": [row["stratum"] for row in first],
+                  "probabilities": [float(row["inclusion_probability"]) for row in first]}
+        predictions = [row["side"] for row in first]
+    pairs = _preserved_labels(paths, stage, topic, keys, directory / "pre_adjudication.csv", roster)
+    report = validation_report(*zip(*pairs, strict=True), topic=topic, stage=stage, draws=settings.bootstrap_draws,
+                               seed=settings.seed, design=design, predictions=predictions)
+    adjudication = directory / "adjudication.csv"
+    if not adjudication.exists():
+        write_csv(adjudication, ("display_id", *CODERS, "adjudicated_label"), [
+            {"display_id": row["display_id"], CODERS[0]: a, CODERS[1]: b, "adjudicated_label": ""}
+            for row, (a, b) in zip(first, pairs, strict=True) if a != b])
+    write_json(directory / "evaluation.json", report)
+    agreement = report["agreement"]["unweighted"]
+    if stage == DEV_RELIABILITY_STAGE:
+        agreement = report["agreement"]["collapsed"]["unweighted"]
+    kappa = agreement["cohens_kappa"]["estimate"]
+    summary = f"kappa={kappa}" if kappa is not None else "kappa suppressed by the category-count rule"
+    print(f"{topic} {stage}: {len(pairs)} paired labels, {summary}")
+    print(directory / "evaluation.json")
+    return report
+
+
+def _label_digest(keyed):
+    return sha256(json.dumps(keyed, sort_keys=True).encode()).hexdigest()
+
+
+def read_gate(paths, topic):
+    roster = load_roster()
+    _, directory = directories(paths, DEV_RELIABILITY_STAGE, topic)
+    for filename in ("sample.json", "evaluation_receipt.json"):
+        receipt = directory / filename
+        if receipt.is_file():
+            check_assignment(read_json(receipt), roster[DEV_RELIABILITY_STAGE])
+    gate_receipt = directory / "gate_g2_receipt.json"
+    if gate_receipt.is_file():
+        record = read_json(gate_receipt)
+        check_assignment(record, roster[DEV_RELIABILITY_STAGE])
+        if record.get("training_coder_names", roster["dev_training"]) != roster["dev_training"]:
+            raise ValueError("The training coder assignment differs from the saved G2 decision")
+    return read_json(directory / "gate_g2.json")
+
+
+def evaluate_gate(paths, topic, feasibility, settings, *, source=None, thresholds=None):
+    roster = load_roster()
+    _, directory = directories(paths, DEV_RELIABILITY_STAGE, topic)
+    if not (directory / "pre_adjudication.csv").is_file():
+        raise ValueError("Archive the two development returns with stance-eval --stage dev before running G2")
+    rules = load_project()["thresholds"]
+    if source is not None and (rules["status"] != "frozen"
+            or not has_frozen_marker((PROJECT_ROOT / "analysis_plan.md").read_text(encoding="utf-8-sig"))):
+        raise ValueError("Freeze the analysis plan and G2 decision rules before issuing a verdict")
+    if feasibility is None:
+        from .stance_eval import development_reliability
+
+        report = evaluate_sheets(paths, topic, "dev", settings, roster=roster)
+        criterion = development_reliability(gate_input(report, None), rules)
+        if criterion["pass"]:
+            raise ValueError("Development reliability passed. Supply --feasibility to complete G2.")
+        result = {"topic": topic, "qualifies": False, "threshold_status": rules["status"],
+                  "criteria": {"development_reliability": criterion}}
+        with run_lock(directory):
+            write_json(directory / "gate_g2.json", result)
+            write_json(directory / "gate_g2_receipt.json", {"coder_names": roster[DEV_RELIABILITY_STAGE]})
+        print(directory / "gate_g2.json")
+        return result
+    fit = _model_directory(paths, topic) / "development.json"
+    if not fit.is_file():
+        raise ValueError("Generate the grouped development predictions with stance-fit before running G2")
+    development = read_json(fit)
+    if (development.get("topic") != topic or "grouped_oof_precision" not in development
+            or development.get("development_labels_sha256") != _label_digest(
+                _development_labels(paths, topic, roster=roster))):
+        raise ValueError("Rerun stance-fit on the original development labels before running G2")
+    if source is not None:
+        from .g2_feasibility import read_feasibility
+
+        _approved_thresholds(topic, thresholds)
+        data = read_feasibility(feasibility, source, _model_directory(paths, topic), topic, thresholds)
+    else:
+        data = read_json(feasibility)
+    report = evaluate_sheets(paths, topic, "dev", settings, roster=roster)
+    result = gate_g2(gate_input(report, development["grouped_oof_precision"]), data)
+    with run_lock(directory):
+        write_json(directory / "gate_g2.json", result)
+        write_json(directory / "gate_g2_receipt.json", {"coder_names": roster[DEV_RELIABILITY_STAGE],
+                                                       "training_coder_names": roster["dev_training"]})
+    print(directory / "gate_g2.json")
+    return result
+
+
+def run_cli(args):
+    if args.target == "stance":
+        from .stance_synthetic import run_synthetic
+
+        run_synthetic()
+        return
+    source_paths = load_paths()
+    paths = coding_paths(source_paths)
+    private_directories = (paths.derived, paths.derived / "stance_sheets", paths.derived / "stance_keys")
+    if any(path.resolve().is_relative_to(PROJECT_ROOT) for path in private_directories):
+        raise ValueError("Set WTAD_DATA_ROOT to a private location outside the repository")
+    settings = Settings.load()
+    roster = load_roster()
+    if args.target == "stance-eval":
+        evaluate_sheets(paths, args.topic, args.stage, settings, roster=roster)
+    elif args.target == "gate-g2":
+        evaluate_gate(paths, args.topic, args.feasibility, settings, source=source_paths, thresholds=args.thresholds)
+    elif args.target == "g2-feasibility":
+        from .g2_feasibility import write_feasibility
+
+        write_feasibility(source_paths, _model_directory(paths, args.topic), args.topic, args.thresholds)
+    else:
+        if args.target == "stance-sheets" and args.stage == "heldout" and args.topic is None:
+            raise ValueError("--stage heldout requires --topic")
+        manifest = source_paths.derived / "pass2" / "pass2_manifest.json"
+        if not manifest.is_file():
+            raise ValueError(f"Missing pass-2 manifest: {manifest}")
+        if args.target == "stance-fit":
+            _development_labels(paths, args.topic, file_sha256(manifest))
+        elif args.target == "stance-predict" or args.stage == "heldout":
+            _approved_thresholds(args.topic, args.thresholds)
+        paths.derived.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(prefix="wtad-stance-query-", dir=paths.derived) as scratch:
+            config = {"threads": 4, "memory_limit": "5GB", "temp_directory": scratch}
+            for topic in (args.topic,) if args.topic else TOPICS:
+                with duckdb.connect(config=config) as db:
+                    source = EvidenceSource(source_paths, topic, db)
+                    if settings.evidence_cap < source.threshold:
+                        raise ValueError("The stance evidence cap must be at least the pass-2 evidence threshold")
+                    if args.target == "stance-fit":
+                        _fit(paths, topic, source, settings)
+                    elif args.target == "stance-predict":
+                        _predict(paths, topic, source, settings, args.thresholds, source.users())
+                    else:
+                        _, keys = directories(paths, args.stage, topic)
+                        with run_lock(keys):
+                            _make_sample(paths, topic, args.stage, source, settings, args.thresholds, roster)

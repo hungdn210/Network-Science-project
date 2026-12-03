@@ -1,0 +1,30 @@
+# This file is part of the pass-1 reuse key and must not change after the full run.
+# Put later study dictionaries in separate files, such as config/dictionaries_v0.toml.
+
+[israel_palestine]
+terms = [
+    "israel", "israeli", "israelis", "palestine", "palestinian", "palestinians",
+    "gaza", "gaza strip", "gazastrip", "gazans", "west bank", "westbank",
+    "jerusalem", "rafah", "khan younis", "ramallah", "jenin",
+    "hamas", "idf", "netanyahu", "unrwa", "hezbollah", "al aqsa", "alaqsa",
+    "ceasefire", "ceasefires", "cease fire", "humanitarian pause", "truce",
+    "hostage", "hostages", "october 7", "october7", "oct7", "7 october",
+    "free palestine", "freepalestine", "standwithisrael", "bringthemhomenow",
+    "zionism", "zionist", "zionists", "anti zionism", "antizionism",
+    "apartheid", "genocide", "occupation", "nakba", "settlers", "settlements",
+]
+
+[russia_ukraine]
+terms = [
+    "ukraine", "ukrainian", "ukrainians", "russia", "russian", "russians",
+    "kyiv", "kiev", "kharkiv", "kherson", "odesa", "odessa", "mariupol",
+    "donbas", "donbass", "donetsk", "luhansk", "bakhmut", "avdiivka",
+    "crimea", "zaporizhzhia", "bucha", "kremlin", "moscow", "putin",
+    "zelensky", "zelenskyy", "zelenskiy", "wagner", "prigozhin",
+    "nato", "himars", "atacms", "f16", "leopard 2", "storm shadow",
+    "military aid", "ukraine aid", "ukraineaid", "aid to ukraine",
+    "slava ukraini", "slavaukraini", "standwithukraine", "supportukraine",
+    "russiaukrainewar", "ukrainewar", "ukrainerussiawar", "russian invasion",
+    "ceasefire", "cease fire", "truce", "sanctions", "occupation",
+    "україна", "украина", "росія", "россия", "київ", "киев",
+]

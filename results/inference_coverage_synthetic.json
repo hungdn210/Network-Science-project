@@ -1,0 +1,61 @@
+{
+  "bootstrap_draws_per_replication": 199,
+  "candidate_directed_pairs_per_layer": 44444,
+  "empirical_bias_pp": 0.06578789053951131,
+  "empirical_sd_pp": 1.3634401019567968,
+  "expected_pairs_per_layer": 19999.8,
+  "mean_active_nodes": 2000.0,
+  "mean_observed_pairs": {
+    "reply": 19999.693,
+    "repost": 19991.067
+  },
+  "methods": {
+    "actor_bootstrap": {
+      "coverage": 0.77,
+      "coverage_mcse": 0.013307892395116514,
+      "covered": 770,
+      "defined_intervals": 1000,
+      "mean_interval_width_pp": 3.255512925689411,
+      "undefined_intervals": 0
+    },
+    "dyadic": {
+      "coverage": 0.945,
+      "coverage_mcse": 0.007209368904418752,
+      "covered": 945,
+      "defined_intervals": 1000,
+      "mean_interval_width_pp": 5.230925712728488,
+      "undefined_intervals": 0
+    },
+    "iid": {
+      "coverage": 0.504,
+      "coverage_mcse": 0.01581088232832058,
+      "covered": 504,
+      "defined_intervals": 1000,
+      "mean_interval_width_pp": 1.9202853320779891,
+      "undefined_intervals": 0
+    },
+    "target_bootstrap": {
+      "coverage": 0.678,
+      "coverage_mcse": 0.014775520295407536,
+      "covered": 678,
+      "defined_intervals": 1000,
+      "mean_interval_width_pp": 2.8035408189014355,
+      "undefined_intervals": 0
+    }
+  },
+  "node_effect": {
+    "actor_amplitude": 0.14,
+    "distribution": "equal-probability -1 or 1",
+    "opposite_signs_by_layer": true,
+    "target_amplitude": 0.11
+  },
+  "nodes": 2000,
+  "replications": 1000,
+  "seed": 20261210,
+  "synthetic": true,
+  "true_cross_shares": {
+    "reply": 0.52,
+    "repost": 0.36
+  },
+  "true_reply_minus_repost_pp": 16.000000000000004
+}

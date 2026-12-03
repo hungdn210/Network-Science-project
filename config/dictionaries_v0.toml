@@ -1,0 +1,29 @@
+version = "v0"
+
+[israel_palestine]
+strict = [
+    "gaza", "gaza strip", "gazastrip", "gazans", "hamas", "palestine", "palestinian", "palestinians",
+    "west bank", "westbank", "rafah", "khan younis", "unrwa", "al aqsa", "alaqsa", "nakba",
+    "israel hamas war", "israelhamaswar", "free gaza", "freegaza", "free palestine", "freepalestine",
+    "stand with israel", "standwithisrael", "bring them home now", "bringthemhomenow",
+]
+broad_additions = [
+    "israel", "israeli", "israelis", "jerusalem", "ramallah", "jenin", "idf", "netanyahu", "hezbollah",
+    "ceasefire", "ceasefires", "cease fire", "humanitarian pause", "truce", "hostage", "hostages",
+    "october 7", "october7", "oct7", "7 october", "zionism", "zionist", "zionists", "anti zionism", "antizionism",
+]
+
+[russia_ukraine]
+strict = [
+    "ukraine", "ukrainian", "ukrainians", "kharkiv", "kherson", "mariupol", "donbas", "donbass",
+    "donetsk", "luhansk", "bakhmut", "avdiivka", "zaporizhzhia", "bucha", "russian invasion",
+    "russia ukraine war", "russiaukrainewar", "ukraine war", "ukrainewar", "ukraine russia war", "ukrainerussiawar",
+    "ukraine aid", "ukraineaid", "aid to ukraine", "slava ukraini", "slavaukraini",
+    "stand with ukraine", "standwithukraine", "support ukraine", "supportukraine",
+]
+broad_additions = [
+    "russia", "russian", "russians", "kyiv", "kiev", "odesa", "odessa", "crimea", "kremlin", "moscow", "putin",
+    "zelensky", "zelenskyy", "zelenskiy", "prigozhin", "himars", "atacms", "f16", "f 16", "leopard 2", "storm shadow",
+    "military aid", "ceasefire", "ceasefires", "cease fire", "truce",
+    "україна", "украина", "росія", "россия", "київ", "киев",
+]

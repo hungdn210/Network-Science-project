@@ -1,0 +1,571 @@
+{
+  "all_retained": {
+    "pairs": {
+      "pooled": {
+        "adamic_adar_median": {
+          "far": 50972,
+          "near": 47596,
+          "unscored": 3008
+        },
+        "coverage": {
+          "empty_after_direct_edge_exclusion": 32,
+          "missing_both_lists": 2,
+          "missing_one_list": 2974,
+          "scorable": 98568
+        },
+        "jaccard_matched_median": {
+          "far": 50589,
+          "near": 47979,
+          "unscored": 3008
+        },
+        "overlap_median": {
+          "far": 52630,
+          "near": 45938,
+          "unscored": 3008
+        },
+        "overlap_tercile": {
+          "high": 30631,
+          "low": 37794,
+          "middle": 30143,
+          "unscored": 3008
+        },
+        "pairs": 101576,
+        "trimmed_overlap_median": {
+          "far": 58120,
+          "near": 35285,
+          "unscored": 8171
+        }
+      },
+      "quote": {
+        "adamic_adar_median": {
+          "far": 3784,
+          "near": 2803,
+          "unscored": 440
+        },
+        "coverage": {
+          "empty_after_direct_edge_exclusion": 3,
+          "missing_both_lists": 0,
+          "missing_one_list": 437,
+          "scorable": 6587
+        },
+        "jaccard_matched_median": {
+          "far": 3698,
+          "near": 2889,
+          "unscored": 440
+        },
+        "overlap_median": {
+          "far": 3913,
+          "near": 2674,
+          "unscored": 440
+        },
+        "overlap_tercile": {
+          "high": 1730,
+          "low": 2896,
+          "middle": 1961,
+          "unscored": 440
+        },
+        "pairs": 7027,
+        "trimmed_overlap_median": {
+          "far": 4025,
+          "near": 1927,
+          "unscored": 1075
+        }
+      },
+      "reply": {
+        "adamic_adar_median": {
+          "far": 12451,
+          "near": 13295,
+          "unscored": 465
+        },
+        "coverage": {
+          "empty_after_direct_edge_exclusion": 11,
+          "missing_both_lists": 2,
+          "missing_one_list": 452,
+          "scorable": 25746
+        },
+        "jaccard_matched_median": {
+          "far": 12377,
+          "near": 13369,
+          "unscored": 465
+        },
+        "overlap_median": {
+          "far": 12900,
+          "near": 12846,
+          "unscored": 465
+        },
+        "overlap_tercile": {
+          "high": 8724,
+          "low": 9088,
+          "middle": 7934,
+          "unscored": 465
+        },
+        "pairs": 26211,
+        "trimmed_overlap_median": {
+          "far": 13755,
+          "near": 10310,
+          "unscored": 2146
+        }
+      },
+      "repost": {
+        "adamic_adar_median": {
+          "far": 38062,
+          "near": 35942,
+          "unscored": 2365
+        },
+        "coverage": {
+          "empty_after_direct_edge_exclusion": 22,
+          "missing_both_lists": 0,
+          "missing_one_list": 2343,
+          "scorable": 74004
+        },
+        "jaccard_matched_median": {
+          "far": 37790,
+          "near": 36214,
+          "unscored": 2365
+        },
+        "overlap_median": {
+          "far": 39392,
+          "near": 34612,
+          "unscored": 2365
+        },
+        "overlap_tercile": {
+          "high": 23137,
+          "low": 28196,
+          "middle": 22671,
+          "unscored": 2365
+        },
+        "pairs": 76369,
+        "trimmed_overlap_median": {
+          "far": 43709,
+          "near": 26489,
+          "unscored": 6171
+        }
+      }
+    },
+    "same_post": {
+      "reply+repost": {
+        "both_strata_at_least_one": {
+          "authors": 458,
+          "posts": 1452
+        },
+        "both_strata_at_least_two": {
+          "authors": 140,
+          "posts": 313
+        },
+        "matched": {
+          "authors": 2341,
+          "posts": 9827
+        },
+        "matched_scorable": {
+          "authors": 2322,
+          "posts": 9558
+        }
+      },
+      "repost+reply+quote": {
+        "both_strata_at_least_one": {
+          "authors": 113,
+          "posts": 210
+        },
+        "both_strata_at_least_two": {
+          "authors": 42,
+          "posts": 51
+        },
+        "matched": {
+          "authors": 724,
+          "posts": 2468
+        },
+        "matched_scorable": {
+          "authors": 709,
+          "posts": 2354
+        }
+      }
+    }
+  },
+  "evidence_eligible_common_cohort": {
+    "accounts": 826,
+    "pairs": {
+      "pooled": {
+        "adamic_adar_median": {
+          "far": 5172,
+          "near": 6218,
+          "unscored": 425
+        },
+        "coverage": {
+          "empty_after_direct_edge_exclusion": 1,
+          "missing_both_lists": 0,
+          "missing_one_list": 424,
+          "scorable": 11390
+        },
+        "jaccard_matched_median": {
+          "far": 5271,
+          "near": 6119,
+          "unscored": 425
+        },
+        "overlap_median": {
+          "far": 5502,
+          "near": 5888,
+          "unscored": 425
+        },
+        "overlap_tercile": {
+          "high": 3894,
+          "low": 3597,
+          "middle": 3899,
+          "unscored": 425
+        },
+        "pairs": 11815,
+        "trimmed_overlap_median": {
+          "far": 5732,
+          "near": 5060,
+          "unscored": 1023
+        }
+      },
+      "quote": {
+        "adamic_adar_median": {
+          "far": 825,
+          "near": 906,
+          "unscored": 119
+        },
+        "coverage": {
+          "empty_after_direct_edge_exclusion": 0,
+          "missing_both_lists": 0,
+          "missing_one_list": 119,
+          "scorable": 1731
+        },
+        "jaccard_matched_median": {
+          "far": 834,
+          "near": 897,
+          "unscored": 119
+        },
+        "overlap_median": {
+          "far": 896,
+          "near": 835,
+          "unscored": 119
+        },
+        "overlap_tercile": {
+          "high": 559,
+          "low": 597,
+          "middle": 575,
+          "unscored": 119
+        },
+        "pairs": 1850,
+        "trimmed_overlap_median": {
+          "far": 888,
+          "near": 667,
+          "unscored": 295
+        }
+      },
+      "reply": {
+        "adamic_adar_median": {
+          "far": 1622,
+          "near": 2185,
+          "unscored": 100
+        },
+        "coverage": {
+          "empty_after_direct_edge_exclusion": 1,
+          "missing_both_lists": 0,
+          "missing_one_list": 99,
+          "scorable": 3807
+        },
+        "jaccard_matched_median": {
+          "far": 1650,
+          "near": 2157,
+          "unscored": 100
+        },
+        "overlap_median": {
+          "far": 1726,
+          "near": 2081,
+          "unscored": 100
+        },
+        "overlap_tercile": {
+          "high": 1388,
+          "low": 1112,
+          "middle": 1307,
+          "unscored": 100
+        },
+        "pairs": 3907,
+        "trimmed_overlap_median": {
+          "far": 1742,
+          "near": 1811,
+          "unscored": 354
+        }
+      },
+      "repost": {
+        "adamic_adar_median": {
+          "far": 3737,
+          "near": 4735,
+          "unscored": 317
+        },
+        "coverage": {
+          "empty_after_direct_edge_exclusion": 1,
+          "missing_both_lists": 0,
+          "missing_one_list": 316,
+          "scorable": 8472
+        },
+        "jaccard_matched_median": {
+          "far": 3822,
+          "near": 4650,
+          "unscored": 317
+        },
+        "overlap_median": {
+          "far": 3996,
+          "near": 4476,
+          "unscored": 317
+        },
+        "overlap_tercile": {
+          "high": 2980,
+          "low": 2572,
+          "middle": 2920,
+          "unscored": 317
+        },
+        "pairs": 8789,
+        "trimmed_overlap_median": {
+          "far": 4138,
+          "near": 3867,
+          "unscored": 784
+        }
+      }
+    },
+    "same_post": {
+      "reply+repost": {
+        "both_strata_at_least_one": {
+          "authors": 69,
+          "posts": 147
+        },
+        "both_strata_at_least_two": {
+          "authors": 6,
+          "posts": 8
+        },
+        "matched": {
+          "authors": 423,
+          "posts": 2893
+        },
+        "matched_scorable": {
+          "authors": 415,
+          "posts": 2799
+        }
+      },
+      "repost+reply+quote": {
+        "both_strata_at_least_one": {
+          "authors": 14,
+          "posts": 17
+        },
+        "both_strata_at_least_two": {
+          "authors": 3,
+          "posts": 3
+        },
+        "matched": {
+          "authors": 190,
+          "posts": 561
+        },
+        "matched_scorable": {
+          "authors": 183,
+          "posts": 530
+        }
+      }
+    }
+  },
+  "generation": {
+    "config_files": {
+      "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27"
+    },
+    "config_sha256": "548dc04b178e4df0614415c88d1d78fa5a0218ad4632a756b83d0d0b261853c2",
+    "generating_command": "python -m wtad proximity --topic russia_ukraine",
+    "git": {
+      "branch": "main",
+      "diff_sha256": "11cdf1415cdc80cf28100d22f618b80edb8476ddd615b88d77ff39a590d71ab0",
+      "dirty": true,
+      "head": null
+    },
+    "index_manifest_sha256": "9266ad3afeac6f177578813b2b3f119d394e8ff9d6df5d6d3f1d8910031ba5f7",
+    "pass1_reuse_key": "90a2e007885ad41fe2c6e642cc902e8620dd1e6ec08b9f0e4cfde2412c8043cb",
+    "pass2_manifest_sha256": "479517621beb4295484fc600451c1f2808ac62b281ee1d4a5a17c89d5738c0c6",
+    "utc_time": "2026-12-03T12:46:20.908883+00:00"
+  },
+  "index_manifest_sha256": "9266ad3afeac6f177578813b2b3f119d394e8ff9d6df5d6d3f1d8910031ba5f7",
+  "primary_k": 3,
+  "retained_common_cohort": {
+    "accounts": 2557,
+    "pairs": {
+      "pooled": {
+        "adamic_adar_median": {
+          "far": 12170,
+          "near": 13298,
+          "unscored": 805
+        },
+        "coverage": {
+          "empty_after_direct_edge_exclusion": 1,
+          "missing_both_lists": 0,
+          "missing_one_list": 804,
+          "scorable": 25468
+        },
+        "jaccard_matched_median": {
+          "far": 12274,
+          "near": 13194,
+          "unscored": 805
+        },
+        "overlap_median": {
+          "far": 12753,
+          "near": 12715,
+          "unscored": 805
+        },
+        "overlap_tercile": {
+          "high": 8437,
+          "low": 8553,
+          "middle": 8478,
+          "unscored": 805
+        },
+        "pairs": 26273,
+        "trimmed_overlap_median": {
+          "far": 13769,
+          "near": 10423,
+          "unscored": 2081
+        }
+      },
+      "quote": {
+        "adamic_adar_median": {
+          "far": 2058,
+          "near": 1786,
+          "unscored": 245
+        },
+        "coverage": {
+          "empty_after_direct_edge_exclusion": 0,
+          "missing_both_lists": 0,
+          "missing_one_list": 245,
+          "scorable": 3844
+        },
+        "jaccard_matched_median": {
+          "far": 2026,
+          "near": 1818,
+          "unscored": 245
+        },
+        "overlap_median": {
+          "far": 2159,
+          "near": 1685,
+          "unscored": 245
+        },
+        "overlap_tercile": {
+          "high": 1097,
+          "low": 1511,
+          "middle": 1236,
+          "unscored": 245
+        },
+        "pairs": 4089,
+        "trimmed_overlap_median": {
+          "far": 2163,
+          "near": 1267,
+          "unscored": 659
+        }
+      },
+      "reply": {
+        "adamic_adar_median": {
+          "far": 3198,
+          "near": 4132,
+          "unscored": 153
+        },
+        "coverage": {
+          "empty_after_direct_edge_exclusion": 1,
+          "missing_both_lists": 0,
+          "missing_one_list": 152,
+          "scorable": 7330
+        },
+        "jaccard_matched_median": {
+          "far": 3213,
+          "near": 4117,
+          "unscored": 153
+        },
+        "overlap_median": {
+          "far": 3373,
+          "near": 3957,
+          "unscored": 153
+        },
+        "overlap_tercile": {
+          "high": 2720,
+          "low": 2193,
+          "middle": 2417,
+          "unscored": 153
+        },
+        "pairs": 7483,
+        "trimmed_overlap_median": {
+          "far": 3472,
+          "near": 3376,
+          "unscored": 635
+        }
+      },
+      "repost": {
+        "adamic_adar_median": {
+          "far": 8853,
+          "near": 10125,
+          "unscored": 586
+        },
+        "coverage": {
+          "empty_after_direct_edge_exclusion": 1,
+          "missing_both_lists": 0,
+          "missing_one_list": 585,
+          "scorable": 18978
+        },
+        "jaccard_matched_median": {
+          "far": 8980,
+          "near": 9998,
+          "unscored": 586
+        },
+        "overlap_median": {
+          "far": 9342,
+          "near": 9636,
+          "unscored": 586
+        },
+        "overlap_tercile": {
+          "high": 6414,
+          "low": 6193,
+          "middle": 6371,
+          "unscored": 586
+        },
+        "pairs": 19564,
+        "trimmed_overlap_median": {
+          "far": 10070,
+          "near": 7925,
+          "unscored": 1569
+        }
+      }
+    },
+    "same_post": {
+      "reply+repost": {
+        "both_strata_at_least_one": {
+          "authors": 152,
+          "posts": 426
+        },
+        "both_strata_at_least_two": {
+          "authors": 30,
+          "posts": 46
+        },
+        "matched": {
+          "authors": 828,
+          "posts": 4921
+        },
+        "matched_scorable": {
+          "authors": 817,
+          "posts": 4793
+        }
+      },
+      "repost+reply+quote": {
+        "both_strata_at_least_one": {
+          "authors": 49,
+          "posts": 72
+        },
+        "both_strata_at_least_two": {
+          "authors": 12,
+          "posts": 14
+        },
+        "matched": {
+          "authors": 412,
+          "posts": 1315
+        },
+        "matched_scorable": {
+          "authors": 403,
+          "posts": 1264
+        }
+      }
+    }
+  },
+  "topic": "russia_ukraine",
+  "version": 2
+}

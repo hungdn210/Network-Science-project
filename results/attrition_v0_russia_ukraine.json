@@ -1,0 +1,352 @@
+{
+  "after_evidence_exclusion": {
+    "quote": {
+      "distinct_sources": 4127,
+      "distinct_targets": 1436,
+      "events": 8461
+    },
+    "reply": {
+      "distinct_sources": 12373,
+      "distinct_targets": 6094,
+      "events": 34411
+    },
+    "repost": {
+      "distinct_sources": 24697,
+      "distinct_targets": 4987,
+      "events": 126146
+    }
+  },
+  "anchor_dictionary": "strict",
+  "archive_window": [
+    "2023-02-17",
+    "2024-03-18"
+  ],
+  "deciding_number_primary": "both_endpoints",
+  "deciding_number_secondary": "actors_only",
+  "evidence_exclusions": {
+    "quote": {
+      "both": 232,
+      "either": 4488,
+      "late_targets_before_exclusion": 1055,
+      "source": 670,
+      "target": 4050
+    },
+    "reply": {
+      "both": 814,
+      "either": 17806,
+      "late_targets_before_exclusion": 3921,
+      "source": 2506,
+      "target": 16114
+    },
+    "repost": {
+      "both": 0,
+      "either": 58062,
+      "late_targets_before_exclusion": 13357,
+      "source": 0,
+      "target": 58062
+    }
+  },
+  "input_members": 2363248,
+  "input_rows": {
+    "actions": 151653411,
+    "authored_text": 167152463,
+    "authored_text_candidates": 1532138,
+    "invalid_rows": 78,
+    "other_text": 65926513,
+    "posts": 233078977,
+    "random_text_sample": 86928,
+    "row_fingerprints": 233078977
+  },
+  "label_split_seed": 20261130,
+  "late_target_start": "2024-03-05",
+  "pass1_reuse_key": "90a2e007885ad41fe2c6e642cc902e8620dd1e6ec08b9f0e4cfde2412c8043cb",
+  "primary_k": 3,
+  "provenance": {
+    "file_sha256": {
+      "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+      "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+      "config/project.toml": "5af4fd588a3d6465e67d94812d08a62332e4fb2990fdce9f2ce3d92d234a5761",
+      "src/wtad/pass2.py": "44976208723e6f2c297308e071615bfe917158bba0e961a2ed0b4850b7999887",
+      "src/wtad/pass2_sheets.py": "c7672624809036440bea8caea45523f76b8fe32b18355a687fd5cb0d67229b9b",
+      "src/wtad/pass2_tables.py": "294656889c7ae32d46516723bf0e3a8ccd0b1508b4055d5ce3e808b753071921",
+      "src/wtad/pass2_text.py": "c0b80983e55368abeeb26a03f3c71117921251addf9b8afcd5eea6739942a76f"
+    },
+    "git": {
+      "branch": "main",
+      "diff_sha256": "7c5983720e5a329780c8524a3ad39cefea71ceb694b6be6f8dfb52cb3c5ada2a",
+      "dirty": true,
+      "head": null
+    },
+    "uv_lock_sha256": "828fb755faf736c670a4f3681b4b8488b36f865b83242f7f5a2fb7ed5850b73a"
+  },
+  "scope": "full",
+  "scope_note": "full archive",
+  "source_directory": "pass1",
+  "stages_1_to_6": {
+    "duplicates_removed": {
+      "quote": {
+        "distinct_sources": 347267,
+        "distinct_targets": 298466,
+        "events": 4758381
+      },
+      "reply": {
+        "distinct_sources": 1253019,
+        "distinct_targets": 1178133,
+        "events": 71315925
+      },
+      "repost": {
+        "distinct_sources": 1158758,
+        "distinct_targets": 797504,
+        "events": 62158478
+      }
+    },
+    "raw_candidates": {
+      "quote": {
+        "distinct_sources": 408559,
+        "distinct_targets": 372156,
+        "events": 6271925
+      },
+      "reply": {
+        "distinct_sources": 1356739,
+        "distinct_targets": 1297016,
+        "events": 82475740
+      },
+      "repost": {
+        "distinct_sources": 1162622,
+        "distinct_targets": 810585,
+        "events": 62905746
+      }
+    },
+    "self_edges_removed": {
+      "quote": {
+        "distinct_sources": 347267,
+        "distinct_targets": 298466,
+        "events": 4829807
+      },
+      "reply": {
+        "distinct_sources": 1253019,
+        "distinct_targets": 1178133,
+        "events": 71434920
+      },
+      "repost": {
+        "distinct_sources": 1158758,
+        "distinct_targets": 797504,
+        "events": 62171007
+      }
+    },
+    "topic_match": {
+      "quote": {
+        "distinct_sources": 5487,
+        "distinct_targets": 1924,
+        "events": 12949
+      },
+      "reply": {
+        "distinct_sources": 15950,
+        "distinct_targets": 7756,
+        "events": 52217
+      },
+      "repost": {
+        "distinct_sources": 30265,
+        "distinct_targets": 6234,
+        "events": 184208
+      }
+    },
+    "usable_date_and_language": {
+      "quote": {
+        "distinct_sources": 251632,
+        "distinct_targets": 189003,
+        "events": 3244492
+      },
+      "reply": {
+        "distinct_sources": 795585,
+        "distinct_targets": 652023,
+        "events": 40512654
+      },
+      "repost": {
+        "distinct_sources": 790533,
+        "distinct_targets": 471928,
+        "events": 41521368
+      }
+    },
+    "valid_targets": {
+      "quote": {
+        "distinct_sources": 406745,
+        "distinct_targets": 368027,
+        "events": 6203560
+      },
+      "reply": {
+        "distinct_sources": 1351902,
+        "distinct_targets": 1276103,
+        "events": 81452160
+      },
+      "repost": {
+        "distinct_sources": 1158758,
+        "distinct_targets": 797504,
+        "events": 62171007
+      }
+    }
+  },
+  "stages_7_to_9_by_k": {
+    "1": {
+      "both_endpoints_with_evidence": {
+        "quote": {
+          "distinct_sources": 1429,
+          "distinct_targets": 783,
+          "events": 4405
+        },
+        "reply": {
+          "distinct_sources": 3285,
+          "distinct_targets": 2525,
+          "events": 17906
+        },
+        "repost": {
+          "distinct_sources": 3794,
+          "distinct_targets": 2241,
+          "events": 52860
+        }
+      },
+      "common_cohort_events": {
+        "quote": {
+          "distinct_sources": 992,
+          "distinct_targets": 606,
+          "events": 3640
+        },
+        "reply": {
+          "distinct_sources": 1031,
+          "distinct_targets": 991,
+          "events": 9633
+        },
+        "repost": {
+          "distinct_sources": 1140,
+          "distinct_targets": 932,
+          "events": 33220
+        }
+      },
+      "unique_ordered_pairs": {
+        "quote": {
+          "distinct_sources": 992,
+          "distinct_targets": 606,
+          "events": 2734
+        },
+        "reply": {
+          "distinct_sources": 1031,
+          "distinct_targets": 991,
+          "events": 5396
+        },
+        "repost": {
+          "distinct_sources": 1140,
+          "distinct_targets": 932,
+          "events": 12902
+        }
+      }
+    },
+    "3": {
+      "both_endpoints_with_evidence": {
+        "quote": {
+          "distinct_sources": 681,
+          "distinct_targets": 479,
+          "events": 2811
+        },
+        "reply": {
+          "distinct_sources": 1264,
+          "distinct_targets": 1243,
+          "events": 10903
+        },
+        "repost": {
+          "distinct_sources": 1345,
+          "distinct_targets": 1152,
+          "events": 34240
+        }
+      },
+      "common_cohort_events": {
+        "quote": {
+          "distinct_sources": 573,
+          "distinct_targets": 405,
+          "events": 2560
+        },
+        "reply": {
+          "distinct_sources": 618,
+          "distinct_targets": 673,
+          "events": 7254
+        },
+        "repost": {
+          "distinct_sources": 666,
+          "distinct_targets": 624,
+          "events": 25500
+        }
+      },
+      "unique_ordered_pairs": {
+        "quote": {
+          "distinct_sources": 573,
+          "distinct_targets": 405,
+          "events": 1850
+        },
+        "reply": {
+          "distinct_sources": 618,
+          "distinct_targets": 673,
+          "events": 3907
+        },
+        "repost": {
+          "distinct_sources": 666,
+          "distinct_targets": 624,
+          "events": 8789
+        }
+      }
+    },
+    "5": {
+      "both_endpoints_with_evidence": {
+        "quote": {
+          "distinct_sources": 445,
+          "distinct_targets": 329,
+          "events": 2100
+        },
+        "reply": {
+          "distinct_sources": 750,
+          "distinct_targets": 798,
+          "events": 8263
+        },
+        "repost": {
+          "distinct_sources": 772,
+          "distinct_targets": 756,
+          "events": 26249
+        }
+      },
+      "common_cohort_events": {
+        "quote": {
+          "distinct_sources": 385,
+          "distinct_targets": 285,
+          "events": 1946
+        },
+        "reply": {
+          "distinct_sources": 433,
+          "distinct_targets": 476,
+          "events": 5952
+        },
+        "repost": {
+          "distinct_sources": 453,
+          "distinct_targets": 448,
+          "events": 20738
+        }
+      },
+      "unique_ordered_pairs": {
+        "quote": {
+          "distinct_sources": 385,
+          "distinct_targets": 285,
+          "events": 1363
+        },
+        "reply": {
+          "distinct_sources": 433,
+          "distinct_targets": 476,
+          "events": 3004
+        },
+        "repost": {
+          "distinct_sources": 453,
+          "distinct_targets": 448,
+          "events": 6384
+        }
+      }
+    }
+  },
+  "topic": "russia_ukraine",
+  "version": "v0"
+}

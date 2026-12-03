@@ -1,0 +1,352 @@
+{
+  "after_evidence_exclusion": {
+    "quote": {
+      "distinct_sources": 10531,
+      "distinct_targets": 3707,
+      "events": 28412
+    },
+    "reply": {
+      "distinct_sources": 24950,
+      "distinct_targets": 13841,
+      "events": 106983
+    },
+    "repost": {
+      "distinct_sources": 60910,
+      "distinct_targets": 12082,
+      "events": 425659
+    }
+  },
+  "anchor_dictionary": "strict",
+  "archive_window": [
+    "2023-02-17",
+    "2024-03-18"
+  ],
+  "deciding_number_primary": "both_endpoints",
+  "deciding_number_secondary": "actors_only",
+  "evidence_exclusions": {
+    "quote": {
+      "both": 883,
+      "either": 14847,
+      "late_targets_before_exclusion": 2658,
+      "source": 2605,
+      "target": 13125
+    },
+    "reply": {
+      "both": 3366,
+      "either": 57818,
+      "late_targets_before_exclusion": 10008,
+      "source": 11345,
+      "target": 49839
+    },
+    "repost": {
+      "both": 0,
+      "either": 193783,
+      "late_targets_before_exclusion": 36659,
+      "source": 0,
+      "target": 193783
+    }
+  },
+  "input_members": 2363248,
+  "input_rows": {
+    "actions": 151653411,
+    "authored_text": 167152463,
+    "authored_text_candidates": 1532138,
+    "invalid_rows": 78,
+    "other_text": 65926513,
+    "posts": 233078977,
+    "random_text_sample": 86928,
+    "row_fingerprints": 233078977
+  },
+  "label_split_seed": 20261130,
+  "late_target_start": "2024-03-05",
+  "pass1_reuse_key": "90a2e007885ad41fe2c6e642cc902e8620dd1e6ec08b9f0e4cfde2412c8043cb",
+  "primary_k": 3,
+  "provenance": {
+    "file_sha256": {
+      "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+      "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+      "config/project.toml": "5af4fd588a3d6465e67d94812d08a62332e4fb2990fdce9f2ce3d92d234a5761",
+      "src/wtad/pass2.py": "44976208723e6f2c297308e071615bfe917158bba0e961a2ed0b4850b7999887",
+      "src/wtad/pass2_sheets.py": "c7672624809036440bea8caea45523f76b8fe32b18355a687fd5cb0d67229b9b",
+      "src/wtad/pass2_tables.py": "294656889c7ae32d46516723bf0e3a8ccd0b1508b4055d5ce3e808b753071921",
+      "src/wtad/pass2_text.py": "c0b80983e55368abeeb26a03f3c71117921251addf9b8afcd5eea6739942a76f"
+    },
+    "git": {
+      "branch": "main",
+      "diff_sha256": "7c5983720e5a329780c8524a3ad39cefea71ceb694b6be6f8dfb52cb3c5ada2a",
+      "dirty": true,
+      "head": null
+    },
+    "uv_lock_sha256": "828fb755faf736c670a4f3681b4b8488b36f865b83242f7f5a2fb7ed5850b73a"
+  },
+  "scope": "full",
+  "scope_note": "full archive",
+  "source_directory": "pass1",
+  "stages_1_to_6": {
+    "duplicates_removed": {
+      "quote": {
+        "distinct_sources": 347267,
+        "distinct_targets": 298466,
+        "events": 4758381
+      },
+      "reply": {
+        "distinct_sources": 1253019,
+        "distinct_targets": 1178133,
+        "events": 71315925
+      },
+      "repost": {
+        "distinct_sources": 1158758,
+        "distinct_targets": 797504,
+        "events": 62158478
+      }
+    },
+    "raw_candidates": {
+      "quote": {
+        "distinct_sources": 408559,
+        "distinct_targets": 372156,
+        "events": 6271925
+      },
+      "reply": {
+        "distinct_sources": 1356739,
+        "distinct_targets": 1297016,
+        "events": 82475740
+      },
+      "repost": {
+        "distinct_sources": 1162622,
+        "distinct_targets": 810585,
+        "events": 62905746
+      }
+    },
+    "self_edges_removed": {
+      "quote": {
+        "distinct_sources": 347267,
+        "distinct_targets": 298466,
+        "events": 4829807
+      },
+      "reply": {
+        "distinct_sources": 1253019,
+        "distinct_targets": 1178133,
+        "events": 71434920
+      },
+      "repost": {
+        "distinct_sources": 1158758,
+        "distinct_targets": 797504,
+        "events": 62171007
+      }
+    },
+    "topic_match": {
+      "quote": {
+        "distinct_sources": 13580,
+        "distinct_targets": 4903,
+        "events": 43259
+      },
+      "reply": {
+        "distinct_sources": 31024,
+        "distinct_targets": 17122,
+        "events": 164801
+      },
+      "repost": {
+        "distinct_sources": 72845,
+        "distinct_targets": 14849,
+        "events": 619442
+      }
+    },
+    "usable_date_and_language": {
+      "quote": {
+        "distinct_sources": 251632,
+        "distinct_targets": 189003,
+        "events": 3244492
+      },
+      "reply": {
+        "distinct_sources": 795585,
+        "distinct_targets": 652023,
+        "events": 40512654
+      },
+      "repost": {
+        "distinct_sources": 790533,
+        "distinct_targets": 471928,
+        "events": 41521368
+      }
+    },
+    "valid_targets": {
+      "quote": {
+        "distinct_sources": 406745,
+        "distinct_targets": 368027,
+        "events": 6203560
+      },
+      "reply": {
+        "distinct_sources": 1351902,
+        "distinct_targets": 1276103,
+        "events": 81452160
+      },
+      "repost": {
+        "distinct_sources": 1158758,
+        "distinct_targets": 797504,
+        "events": 62171007
+      }
+    }
+  },
+  "stages_7_to_9_by_k": {
+    "1": {
+      "both_endpoints_with_evidence": {
+        "quote": {
+          "distinct_sources": 5316,
+          "distinct_targets": 2641,
+          "events": 20773
+        },
+        "reply": {
+          "distinct_sources": 10020,
+          "distinct_targets": 8040,
+          "events": 78664
+        },
+        "repost": {
+          "distinct_sources": 12428,
+          "distinct_targets": 6541,
+          "events": 238333
+        }
+      },
+      "common_cohort_events": {
+        "quote": {
+          "distinct_sources": 4017,
+          "distinct_targets": 2139,
+          "events": 18275
+        },
+        "reply": {
+          "distinct_sources": 4149,
+          "distinct_targets": 3710,
+          "events": 47498
+        },
+        "repost": {
+          "distinct_sources": 4521,
+          "distinct_targets": 3314,
+          "events": 163624
+        }
+      },
+      "unique_ordered_pairs": {
+        "quote": {
+          "distinct_sources": 4017,
+          "distinct_targets": 2139,
+          "events": 15467
+        },
+        "reply": {
+          "distinct_sources": 4149,
+          "distinct_targets": 3710,
+          "events": 32918
+        },
+        "repost": {
+          "distinct_sources": 4521,
+          "distinct_targets": 3314,
+          "events": 94663
+        }
+      }
+    },
+    "3": {
+      "both_endpoints_with_evidence": {
+        "quote": {
+          "distinct_sources": 2899,
+          "distinct_targets": 1834,
+          "events": 15318
+        },
+        "reply": {
+          "distinct_sources": 4726,
+          "distinct_targets": 4521,
+          "events": 58654
+        },
+        "repost": {
+          "distinct_sources": 4877,
+          "distinct_targets": 3805,
+          "events": 156542
+        }
+      },
+      "common_cohort_events": {
+        "quote": {
+          "distinct_sources": 2553,
+          "distinct_targets": 1600,
+          "events": 14325
+        },
+        "reply": {
+          "distinct_sources": 2732,
+          "distinct_targets": 2673,
+          "events": 40319
+        },
+        "repost": {
+          "distinct_sources": 2856,
+          "distinct_targets": 2403,
+          "events": 125909
+        }
+      },
+      "unique_ordered_pairs": {
+        "quote": {
+          "distinct_sources": 2553,
+          "distinct_targets": 1600,
+          "events": 11724
+        },
+        "reply": {
+          "distinct_sources": 2732,
+          "distinct_targets": 2673,
+          "events": 26779
+        },
+        "repost": {
+          "distinct_sources": 2856,
+          "distinct_targets": 2403,
+          "events": 67375
+        }
+      }
+    },
+    "5": {
+      "both_endpoints_with_evidence": {
+        "quote": {
+          "distinct_sources": 2007,
+          "distinct_targets": 1460,
+          "events": 12523
+        },
+        "reply": {
+          "distinct_sources": 3055,
+          "distinct_targets": 3099,
+          "events": 47986
+        },
+        "repost": {
+          "distinct_sources": 3091,
+          "distinct_targets": 2687,
+          "events": 125171
+        }
+      },
+      "common_cohort_events": {
+        "quote": {
+          "distinct_sources": 1856,
+          "distinct_targets": 1308,
+          "events": 11962
+        },
+        "reply": {
+          "distinct_sources": 2016,
+          "distinct_targets": 2073,
+          "events": 35010
+        },
+        "repost": {
+          "distinct_sources": 2098,
+          "distinct_targets": 1886,
+          "events": 105610
+        }
+      },
+      "unique_ordered_pairs": {
+        "quote": {
+          "distinct_sources": 1856,
+          "distinct_targets": 1308,
+          "events": 9548
+        },
+        "reply": {
+          "distinct_sources": 2016,
+          "distinct_targets": 2073,
+          "events": 22383
+        },
+        "repost": {
+          "distinct_sources": 2098,
+          "distinct_targets": 1886,
+          "events": 52856
+        }
+      }
+    }
+  },
+  "topic": "israel_palestine",
+  "version": "v0"
+}
