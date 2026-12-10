@@ -56,6 +56,8 @@ def main(argv: list[str] | None = None) -> int:
     exploratory_null.add_argument("--topic", required=True, choices=topics)
     exploratory = subcommands.add_parser("follow-exploratory", help="Run exploratory follow-only RQ1 and RQ2 checks")
     exploratory.add_argument("--topic", required=True, choices=topics)
+    follow_figures = subcommands.add_parser("follow-figures", help="Plot the aggregate follow-only results")
+    follow_figures.add_argument("--output-dir", type=Path, help="Figure directory (default: figures/)")
     dry_run = subcommands.add_parser("dry-run", help="Time production stages using only random labels")
     dry_run.add_argument("--topic", choices=topics, required=True)
     dry_run.add_argument("--random-labels", action="store_true", required=True)
@@ -229,6 +231,14 @@ def main(argv: list[str] | None = None) -> int:
             print("\n".join(lines))
         except (OSError, ValueError, RuntimeError, KeyError) as error:
             parser.exit(1, f"g2-decision: {error}\n")
+        return 0
+    if args.target == "follow-figures":
+        from .follow_figures import render
+
+        try:
+            render(PROJECT_ROOT, args.output_dir or PROJECT_ROOT / "figures")
+        except (OSError, ValueError, KeyError) as error:
+            parser.exit(1, f"follow-figures: {error}\n")
         return 0
     if args.target == "follow-null":
         from .follow_null import run_follow_null

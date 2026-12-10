@@ -9,7 +9,7 @@
     "generating_command": "python -m wtad follow-exploratory --topic israel_palestine",
     "pass1_reuse_key": "90a2e007885ad41fe2c6e642cc902e8620dd1e6ec08b9f0e4cfde2412c8043cb",
     "pass2_manifest_sha256": "479517621beb4295484fc600451c1f2808ac62b281ee1d4a5a17c89d5738c0c6",
-    "plan_sha256": "c7c8d7a8f9e7343b9c5c95900653f7cdb186c055ab062e3cacb3e7e450a92d49",
+    "plan_sha256": "00ce1d3763de5321997d9b70ad6a97d7851b4a6e52a3bb3f9b4001bc276994ea",
     "proximity_sha256": "609eaa064ad7e81dfd59f4e5c02ae9df1ad806032bc9b257266200aec01d24bb"
   },
   "role": "primary",
@@ -73,6 +73,25 @@
         "posts": 1454
       }
     },
+    "direct_link_same_post": {
+      "author_bootstrap_pp": {
+        "defined_draws": 999,
+        "draws": 999,
+        "interval95": [
+          -0.7502581007753556,
+          2.1817406655468408
+        ],
+        "median": 0.8508484152066571
+      },
+      "authors": 2519,
+      "estimate": 0.7874552376709466,
+      "layer_means": {
+        "reply": 68.6818143428715,
+        "repost": 67.89435910520054
+      },
+      "posts": 11984,
+      "units": "percentage points"
+    },
     "distinct_cohort_pairs": {
       "estimate": 3.4568221821484073,
       "scored_pairs": {
@@ -109,6 +128,36 @@
         "reply": 23637,
         "repost": 111688
       }
+    },
+    "linked_pairs_only": {
+      "author_bootstrap_pp": {
+        "defined_draws": 999,
+        "draws": 999,
+        "interval95": [
+          -0.6896791783330456,
+          0.6872532744082166
+        ],
+        "median": 0.042987352017047537
+      },
+      "authors": 1735,
+      "estimate": 0.04176104305500248,
+      "posts": 8653,
+      "units": "percentile points"
+    },
+    "post_fixed_effect": {
+      "author_bootstrap_pp": {
+        "defined_draws": 999,
+        "draws": 999,
+        "interval95": [
+          -0.6601729597492355,
+          0.5380953907271214
+        ],
+        "median": -0.0384389518685526
+      },
+      "authors": 2519,
+      "estimate": -0.04829618262584418,
+      "posts": 11984,
+      "units": "percentile points"
     },
     "units": "percentile points"
   },

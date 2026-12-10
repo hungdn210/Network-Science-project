@@ -9,7 +9,7 @@
     "generating_command": "python -m wtad follow-exploratory --topic russia_ukraine",
     "pass1_reuse_key": "90a2e007885ad41fe2c6e642cc902e8620dd1e6ec08b9f0e4cfde2412c8043cb",
     "pass2_manifest_sha256": "479517621beb4295484fc600451c1f2808ac62b281ee1d4a5a17c89d5738c0c6",
-    "plan_sha256": "c7c8d7a8f9e7343b9c5c95900653f7cdb186c055ab062e3cacb3e7e450a92d49",
+    "plan_sha256": "00ce1d3763de5321997d9b70ad6a97d7851b4a6e52a3bb3f9b4001bc276994ea",
     "proximity_sha256": "ad26573f55c6be7b23c611988dd88d5fdd274bd05e886478e11db321b722d573"
   },
   "role": "replication",
@@ -73,6 +73,25 @@
         "posts": 99
       }
     },
+    "direct_link_same_post": {
+      "author_bootstrap_pp": {
+        "defined_draws": 999,
+        "draws": 999,
+        "interval95": [
+          -0.00483855264914111,
+          2.751855474592495
+        ],
+        "median": 1.4548588482743283
+      },
+      "authors": 817,
+      "estimate": 1.4807854895518975,
+      "layer_means": {
+        "reply": 83.2912817918218,
+        "repost": 81.8104963022699
+      },
+      "posts": 4793,
+      "units": "percentage points"
+    },
     "distinct_cohort_pairs": {
       "estimate": 1.8441756098956432,
       "scored_pairs": {
@@ -109,6 +128,36 @@
         "reply": 7230,
         "repost": 19069
       }
+    },
+    "linked_pairs_only": {
+      "author_bootstrap_pp": {
+        "defined_draws": 999,
+        "draws": 999,
+        "interval95": [
+          -5.846663196841386,
+          0.9306983108519908
+        ],
+        "median": -2.2902246054875746
+      },
+      "authors": 634,
+      "estimate": -2.3889654855088964,
+      "posts": 4014,
+      "units": "percentile points"
+    },
+    "post_fixed_effect": {
+      "author_bootstrap_pp": {
+        "defined_draws": 999,
+        "draws": 999,
+        "interval95": [
+          -4.380877201433068,
+          0.8836127380514803
+        ],
+        "median": -1.4152877507287176
+      },
+      "authors": 817,
+      "estimate": -1.5929097040671858,
+      "posts": 4793,
+      "units": "percentile points"
     },
     "units": "percentile points"
   },
