@@ -188,7 +188,7 @@ def post_reactions(by_layer):
             if edge.post is None:
                 raise ValueError("Eligible interactions require a target post ID")
             if authors.setdefault(edge.post, edge.target) != edge.target:
-                raise ValueError(f"Conflicting authors for post {edge.post}")
+                raise ValueError("Conflicting authors for a target post")
             actors[edge.post][layer].add(edge.actor)
     return authors, actors
 

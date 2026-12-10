@@ -80,3 +80,28 @@ def follow_only_topic(contents, topic=None):
     if topic is not None and topic != decisions[0]:
         raise ValueError("Select the topic named in the G2 follow-only decision.")
     return decisions[0]
+
+
+def require_follow_amendment(contents):
+    """Require the frozen branch decision and dated Section 13 approval."""
+    if not has_frozen_marker(contents):
+        raise RuntimeError("Record the FROZEN marker before running follow-only outcomes.")
+    error = "Record exactly one valid dated G2 FOLLOW_ONLY decision before running follow-only outcomes."
+    decisions = re.findall(r"^\s*G2 FOLLOW_ONLY\b", contents, re.MULTILINE)
+    try:
+        if len(decisions) != 1 or follow_only_topic(contents) is None:
+            raise RuntimeError(error)
+    except ValueError:
+        raise RuntimeError(error) from None
+
+    section = re.search(r"^##\s+13(?:\.|\s|$)[^\n]*\n(.*?)(?=^#{1,2} |\Z)", contents, re.MULTILINE | re.DOTALL)
+    if section:
+        match = re.search(r"^Status: \*\*APPROVED (\d{4}-\d{2}-\d{2})\b",
+                          section[1], re.MULTILINE)
+        if match:
+            try:
+                date.fromisoformat(match[1])
+                return
+            except ValueError:
+                pass
+    raise RuntimeError("Section 13 must have a Status: **APPROVED line with an ISO date before follow-only outcomes.")

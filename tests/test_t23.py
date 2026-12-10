@@ -34,7 +34,8 @@ def fixture(tmp_path, monkeypatch):
     # be removed in both directions. ID 4 occurs as a followee only.
     with gzip.open(paths.raw / "followers.csv.gz", "wt") as stream:
         stream.write("0,2\n2,0\n0,4\n2,4\n2,4\n0,8\n2,7\n3,7\n3,4\n5,0\n5,5\n")
-    rows = [{"actor": a, "target_author": b, "target_post_id": b + 100, "layer": layer}
+    rows = [{"actor": a, "target_author": b, "target_post_id": b + 100, "layer": layer,
+             "time": 202402010000, "time_kind": "source_post" if layer == "repost" else "action"}
             for a, b in ((0, 2), (2, 0), (3, 2), (4, 2), (9, 4), (0, 5)) for layer in LAYERS]
     interfaces = {}
     for topic, events in ((IP, rows), (RU, [row for row in rows if row["actor"] == 4])):
@@ -87,6 +88,9 @@ def test_follow_cli_crosswalk_overlap_coverage_and_fallback(tmp_path, monkeypatc
     plan.write_text(f"FROZEN 2026-12-07\nG2 FOLLOW_ONLY {IP} 2026-12-08\n", encoding="utf-8")
     with pytest.raises(RuntimeError, match="selected follow-only"):
         require_topic_decision(plan.read_text())
+    with pytest.raises(RuntimeError, match="APPROVED"):
+        run_core(IP, project=project, require_g2=True)
+    plan.write_text(plan.read_text() + "## 13. Follow-only\nStatus: **APPROVED 2026-12-10.**\n", encoding="utf-8")
     run_core(IP, project=project, require_g2=True)
     result = read_json(project / "results" / f"follow_only_{IP}.json")
     assert result["branch"] == "follow_only"

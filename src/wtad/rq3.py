@@ -391,6 +391,9 @@ def replicated_budgets(fold_orders):
 def follow_bridges(edges, cohort, far_pairs, *, random_draws=500):
     """Measure held-out low-overlap links using only overlap and training degrees."""
     folds = split_folds((edge for layer in LAYERS for edge in edges[layer]), SEED)
+    dyads = [{(min(e.actor, e.target), max(e.actor, e.target)) for e in fold.events} for fold in folds]
+    if not dyads[0].isdisjoint(dyads[1]):
+        raise RuntimeError("An unordered interaction pair appears in both follow-only folds.")
     accounts = dict.fromkeys(cohort)
     orders = [evaluate_order(a, b, accounts, random_draws=random_draws, bootstrap_draws=0, far_pairs=far_pairs)
               for a, b in (folds, folds[::-1])]

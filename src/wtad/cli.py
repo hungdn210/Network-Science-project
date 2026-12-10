@@ -47,6 +47,8 @@ def main(argv: list[str] | None = None) -> int:
     proximity.add_argument("--topic", required=True, choices=topics)
     proximity.add_argument("--aggregate-only", action="store_true",
                            help="Add the follow edge count to an existing aggregate without scoring pairs")
+    follow = subcommands.add_parser("follow-only", help="Run the approved follow-only RQ1 and RQ2 analyses")
+    follow.add_argument("--topic", required=True, choices=topics)
     dry_run = subcommands.add_parser("dry-run", help="Time production stages using only random labels")
     dry_run.add_argument("--topic", choices=topics, required=True)
     dry_run.add_argument("--random-labels", action="store_true", required=True)
@@ -241,9 +243,14 @@ def main(argv: list[str] | None = None) -> int:
         except (OSError, ValueError, RuntimeError, KeyError, DuckDBError) as error:
             parser.exit(1, f"{args.target}: {error}\n")
         return 0
-    if args.target in {"core", "kappa-validation", "results-manifest", "check-report", "supporting"}:
+    if args.target in {"core", "follow-only", "kappa-validation", "results-manifest", "check-report", "supporting"}:
         command = subprocess.list2cmdline(["python", "-m", "wtad", *invocation])
         try:
+            if args.target == "follow-only":
+                from .follow_only import run_follow_only
+
+                run_follow_only(args.topic, project=PROJECT_ROOT, command=command)
+                return 0
             if args.target == "core":
                 from .core import run_core
 
