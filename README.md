@@ -2,6 +2,8 @@
 
 Final project for Network Science, University of Zurich, autumn 2026. Phi Hung Nguyen, Nicola and Claudio.
 
+**New here? Read [START_HERE.md](START_HERE.md)**, a short summary of the project and the first results.
+
 When people react to a post on Bluesky, some reply and some repost. We ask where these reactions sit in the follow network.
 
 - **RQ1.** Among reactions to the same post, how embedded are reply ties compared with repost ties? A tie is embedded if the two accounts follow many of the same accounts.
