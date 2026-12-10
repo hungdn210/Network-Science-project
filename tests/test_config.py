@@ -5,11 +5,11 @@ import pytest
 from wtad.config import load_paths, load_project
 
 
-def test_project_settings_expose_toml_dates_layers_and_provisional_thresholds():
+def test_project_settings_expose_toml_dates_layers_and_frozen_thresholds():
     project = load_project()
     assert project["archive"]["event_date"] == date(2023, 10, 7)
     assert project["archive"]["layers"] == ["repost", "reply", "quote"]
-    assert project["thresholds"]["status"] == "provisional"
+    assert project["thresholds"]["status"] == "frozen"
 
 
 def test_data_root_environment_takes_precedence_over_local_config(tmp_path, monkeypatch):

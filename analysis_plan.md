@@ -1,8 +1,10 @@
 # Who Talks Across the Divide? · Analysis plan v1
 
-NOT FROZEN — freeze = Harry adds `FROZEN <date>` line and tags `plan-v1`
+FROZEN 2026-12-10
 
-The team freezes the design on Monday 7 December 2026 in the evening (Europe/Zurich), after CP1 feedback and before G2 on Tuesday 8 December. Record `FROZEN 2026-12-07` on its own line and mark the G2 rules as `frozen` in `config/project.toml`. Record any dated amendments and apply the prespecified branch rule before calculating crossing outcomes. Record the inputs, code version, configuration, seed, units and denominators for every exhibit.
+Harry recorded this freeze on 10 December 2026, three days after the planned date. The development reliability results of 6 December were already known. The G2 rules and numerical thresholds are the ones in the public commit `f436315` of 4 December, before any development label arrived. No crossing, same-post, held-out or null result had been computed. Section 12 lists the aggregate counts that had been seen. The tag `plan-v1` marks this version.
+
+The planned freeze was Monday 7 December 2026 in the evening (Europe/Zurich), after CP1 feedback and before G2 on Tuesday 8 December. The G2 rules are marked `frozen` in `config/project.toml`. Record any dated amendments and apply the prespecified branch rule before calculating crossing outcomes. Record the inputs, code version, configuration, seed, units and denominators for every exhibit.
 
 ## 1. Questions and populations
 
@@ -204,5 +206,5 @@ Append a dated entry whenever an implementation, eligibility rule, result defini
 
 | Date (ISO) | Owner | Status (decision, planned branch, deviation) | Plan section and frozen rule | Actual choice or change and reason | Outcome access at the time | Affected data, estimands and denominators | Evidence (command, output, version) and reporting action |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| — | Harry | Decision | Freeze and topic selection | Pending | — | — | — |
+| 2026-12-10 | Harry | Decision | Freeze, planned for 7 December | Recorded on 10 December with the thresholds unchanged since 4 December. | Development reliability evaluated on 6 December: raw agreement 26/60 (Israel–Palestine) and 33/60 (Russia–Ukraine), kappa suppressed for sparse categories. Pooled follow-overlap counts by layer, seen on 3 December in the feasibility files. No outcome computed. | None. The branch rule in section 4 is applied as written. | `git diff f436315 -- config/` is empty before the status change. `results/proximity_feasibility_*.json` |
 | 2026-12-04 | Codex | Deviation | §3 development evidence rule before the 7 December freeze called for merging exact duplicate texts before the 12-text cap. | The issued development sheets capped sorted reserved post IDs. The text check compared archive rows within each ID, so duplicates across IDs could use multiple slots and displace distinct evidence. Train on the issued development remainder and reliability evidence. Apply raw-text deduplication before the cap to common-cohort prediction, held-out validation and supplementary verification so the classifier and held-out coders use identical evidence. | No crossing outcomes accessed for T32a or T32b. | Development remainder and reliability subset, with possible reductions in distinct evidence for training and reliability judgments. The development denominator is unique accounts across both topics. Prediction and held-out validation use the same per-account evidence in each topic. | T29 finding and T32a and T32b fixture verification. 4 of the 200 issued development accounts, 2%, counted on 4 December with `scripts/count_development_evidence_duplicates.py` in the limitations. [T32a task report](docs/task_reports/T32a.md) [T32b task report](docs/task_reports/T28b.md) |

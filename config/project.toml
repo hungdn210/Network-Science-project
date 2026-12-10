@@ -6,9 +6,9 @@ layers = ["repost", "reply", "quote"]
 label_split = 20261130
 nulls = 20261209
 
-# Proposed thresholds from section 3.6, subject to the analysis plan freeze.
+# Thresholds frozen with analysis_plan.md on 10 December 2026. Values unchanged since 4 December.
 [thresholds]
-status = "provisional"
+status = "frozen"
 minimum_development_reliability_users = 60
 minimum_development_reliability_kappa = 0.60
 minimum_development_minority_precision = 0.80
