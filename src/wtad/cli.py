@@ -49,6 +49,9 @@ def main(argv: list[str] | None = None) -> int:
                            help="Add the follow edge count to an existing aggregate without scoring pairs")
     follow = subcommands.add_parser("follow-only", help="Run the approved follow-only RQ1 and RQ2 analyses")
     follow.add_argument("--topic", required=True, choices=topics)
+    follow_null = subcommands.add_parser("follow-null", help="Run the fixed-degree follow null for RQ1")
+    follow_null.add_argument("--topic", required=True, choices=topics)
+    follow_null.add_argument("--pilot", action="store_true", help="Time two draws per chain without estimating the gap")
     dry_run = subcommands.add_parser("dry-run", help="Time production stages using only random labels")
     dry_run.add_argument("--topic", choices=topics, required=True)
     dry_run.add_argument("--random-labels", action="store_true", required=True)
@@ -222,6 +225,14 @@ def main(argv: list[str] | None = None) -> int:
             print("\n".join(lines))
         except (OSError, ValueError, RuntimeError, KeyError) as error:
             parser.exit(1, f"g2-decision: {error}\n")
+        return 0
+    if args.target == "follow-null":
+        from .follow_null import run_follow_null
+
+        try:
+            print(run_follow_null(args.topic, project=PROJECT_ROOT, pilot=args.pilot))
+        except (OSError, ValueError, RuntimeError, KeyError) as error:
+            parser.exit(1, f"follow-null: {error}\n")
         return 0
     if args.target in {"follow-index", "proximity"}:
         import json

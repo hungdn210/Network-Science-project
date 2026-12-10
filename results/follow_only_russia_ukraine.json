@@ -1,0 +1,921 @@
+{
+  "branch": "follow_only",
+  "common_cohort_accounts": 2557,
+  "dyadic_ci95": [
+    -0.05738142722762871,
+    -0.0067995293391549735
+  ],
+  "effect_units": "proportion",
+  "generation": {
+    "config_files": {
+      "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27"
+    },
+    "config_sha256": "548dc04b178e4df0614415c88d1d78fa5a0218ad4632a756b83d0d0b261853c2",
+    "generating_command": "python -m wtad follow-only --topic russia_ukraine",
+    "git": {
+      "branch": "main",
+      "diff_sha256": "265a6d17405b688290338e4cac4484e0fb2c5249b9f48701a77d9e5774ca4c2d",
+      "dirty": true,
+      "head": "fa4a753c08b79e7b77fb16880e91e16a6870b939"
+    },
+    "pass1_reuse_key": "90a2e007885ad41fe2c6e642cc902e8620dd1e6ec08b9f0e4cfde2412c8043cb",
+    "pass2_manifest_sha256": "479517621beb4295484fc600451c1f2808ac62b281ee1d4a5a17c89d5738c0c6",
+    "plan_sha256": "bd9136e77db7de55966e1184f185a42abed38c3b9114d5d8687d0d198638434e",
+    "proximity_sha256": "ad26573f55c6be7b23c611988dd88d5fdd274bd05e886478e11db321b722d573",
+    "utc_time": "2026-12-10T13:45:24.747866+00:00"
+  },
+  "layers": {
+    "quote": {
+      "far_pairs": 2159,
+      "far_share": 0.5616545265348595,
+      "pairs": 4089,
+      "scorable_pairs": 3844
+    },
+    "reply": {
+      "far_pairs": 3373,
+      "far_share": 0.4601637107776262,
+      "pairs": 7483,
+      "scorable_pairs": 7330
+    },
+    "repost": {
+      "far_pairs": 9342,
+      "far_share": 0.49225418906101803,
+      "pairs": 19564,
+      "scorable_pairs": 18978
+    }
+  },
+  "low_overlap_bridges": {
+    "eligible_accounts": 2557,
+    "fold_orders": [
+      {
+        "evaluation_fold": 2,
+        "original_low_overlap_links": 7576,
+        "removal_curve": [
+          {
+            "high_degree_retained_share": 0.6479672650475186,
+            "matched_random": {
+              "coarsened_target_cells": 16,
+              "defined_draws": 500,
+              "degree_bin_coarsening_level": 4,
+              "draws": 500,
+              "final_target_cells": 1,
+              "initial_sparse_target_cells": 7,
+              "interval95": [
+                0.9495083157338965,
+                0.9907602956705386
+              ],
+              "mean": 0.9798260295670539,
+              "median": 0.9832365364308342
+            },
+            "removed_count": 26,
+            "removed_percent": 1,
+            "targeted_retained_share": 0.6129883843717001
+          },
+          {
+            "high_degree_retained_share": 0.5079197465681098,
+            "matched_random": {
+              "coarsened_target_cells": 27,
+              "defined_draws": 500,
+              "degree_bin_coarsening_level": 4,
+              "draws": 500,
+              "final_target_cells": 1,
+              "initial_sparse_target_cells": 15,
+              "interval95": [
+                0.9245545142555438,
+                0.9780260031678987
+              ],
+              "mean": 0.9597610876451953,
+              "median": 0.9622492080253432
+            },
+            "removed_count": 52,
+            "removed_percent": 2,
+            "targeted_retained_share": 0.46845300950369584
+          },
+          {
+            "high_degree_retained_share": 0.33434530095036963,
+            "matched_random": {
+              "coarsened_target_cells": 44,
+              "defined_draws": 500,
+              "degree_bin_coarsening_level": 4,
+              "draws": 500,
+              "final_target_cells": 1,
+              "initial_sparse_target_cells": 28,
+              "interval95": [
+                0.8526300158394932,
+                0.9333487328405491
+              ],
+              "mean": 0.9032763991552271,
+              "median": 0.9071409714889124
+            },
+            "removed_count": 128,
+            "removed_percent": 5,
+            "targeted_retained_share": 0.29395459345300945
+          },
+          {
+            "high_degree_retained_share": 0.20089757127771912,
+            "matched_random": {
+              "coarsened_target_cells": 56,
+              "defined_draws": 500,
+              "degree_bin_coarsening_level": 4,
+              "draws": 500,
+              "final_target_cells": 1,
+              "initial_sparse_target_cells": 36,
+              "interval95": [
+                0.7520921330517423,
+                0.8567416842661034
+              ],
+              "mean": 0.8099926082365364,
+              "median": 0.8127639915522703
+            },
+            "removed_count": 256,
+            "removed_percent": 10,
+            "targeted_retained_share": 0.17621436114044353
+          }
+        ],
+        "training_fold": 1
+      },
+      {
+        "evaluation_fold": 1,
+        "original_low_overlap_links": 7298,
+        "removal_curve": [
+          {
+            "high_degree_retained_share": 0.6531926555220608,
+            "matched_random": {
+              "coarsened_target_cells": 14,
+              "defined_draws": 500,
+              "degree_bin_coarsening_level": 4,
+              "draws": 500,
+              "final_target_cells": 1,
+              "initial_sparse_target_cells": 8,
+              "interval95": [
+                0.9486811455193204,
+                0.9911653877774733
+              ],
+              "mean": 0.9795834475198685,
+              "median": 0.982049876678542
+            },
+            "removed_count": 26,
+            "removed_percent": 1,
+            "targeted_retained_share": 0.6177034804055905
+          },
+          {
+            "high_degree_retained_share": 0.5047958344751986,
+            "matched_random": {
+              "coarsened_target_cells": 25,
+              "defined_draws": 500,
+              "degree_bin_coarsening_level": 4,
+              "draws": 500,
+              "final_target_cells": 1,
+              "initial_sparse_target_cells": 14,
+              "interval95": [
+                0.9241127706220882,
+                0.9779460126061935
+              ],
+              "mean": 0.9595826253768155,
+              "median": 0.9629350506988216
+            },
+            "removed_count": 52,
+            "removed_percent": 2,
+            "targeted_retained_share": 0.46642915867360923
+          },
+          {
+            "high_degree_retained_share": 0.3328309125787887,
+            "matched_random": {
+              "coarsened_target_cells": 43,
+              "defined_draws": 500,
+              "degree_bin_coarsening_level": 4,
+              "draws": 500,
+              "final_target_cells": 1,
+              "initial_sparse_target_cells": 28,
+              "interval95": [
+                0.8522163606467525,
+                0.9344443683200877
+              ],
+              "mean": 0.9034743765415183,
+              "median": 0.9066867634968485
+            },
+            "removed_count": 128,
+            "removed_percent": 5,
+            "targeted_retained_share": 0.29364209372430805
+          },
+          {
+            "high_degree_retained_share": 0.19676623732529464,
+            "matched_random": {
+              "coarsened_target_cells": 54,
+              "defined_draws": 500,
+              "degree_bin_coarsening_level": 4,
+              "draws": 500,
+              "final_target_cells": 1,
+              "initial_sparse_target_cells": 37,
+              "interval95": [
+                0.7534941079747877,
+                0.8539462866538777
+              ],
+              "mean": 0.8117043025486435,
+              "median": 0.8150863250205536
+            },
+            "removed_count": 256,
+            "removed_percent": 10,
+            "targeted_retained_share": 0.1779939709509455
+          }
+        ],
+        "training_fold": 2
+      }
+    ],
+    "interpretation": "Bridge is a structural description only.",
+    "link_unit": "distinct directed actor\u2013target pair per selected layer",
+    "matching_rule": "Match training in- and out-degree in a single pool, using all training links.",
+    "replicating_budgets_percent": [
+      1,
+      2,
+      5,
+      10
+    ],
+    "seed": 20261212,
+    "training_rank": "distinct low-overlap partners across layers and roles"
+  },
+  "reply_minus_repost_far_share": -0.03209047828339184,
+  "role": "replication",
+  "rq1": {
+    "bootstrap_seed": 20261210,
+    "bootstrap_stream_rule": "NumPy SeedSequence of the seed and first eight SHA-256 bytes of the ASCII bootstrap_stream_name, interpreted as a little-endian integer.",
+    "direct_links": {
+      "quote": {
+        "author_follows_reactor": 19.92119089316988,
+        "either": 69.65849387040281,
+        "reactor_follows_author": 68.91418563922942,
+        "scored_units": 2284,
+        "units": "percent"
+      },
+      "reply": {
+        "author_follows_reactor": 30.774550484094053,
+        "either": 82.4896265560166,
+        "reactor_follows_author": 81.38312586445366,
+        "scored_units": 7230,
+        "units": "percent"
+      },
+      "repost": {
+        "author_follows_reactor": 26.257276207457128,
+        "either": 76.95736535738634,
+        "reactor_follows_author": 75.99769259006764,
+        "scored_units": 19069,
+        "units": "percent"
+      }
+    },
+    "primary": {
+      "author_bootstrap_pp": {
+        "defined_draws": 999,
+        "draws": 999,
+        "interval95": [
+          -4.99423218548503,
+          0.6563416013047438
+        ],
+        "median": -1.6331943312408632
+      },
+      "authors": 817,
+      "bootstrap_stream_name": "russia_ukraine.primary",
+      "estimate": -1.9381025064195858,
+      "layer_means": {
+        "reply": 56.618529088859404,
+        "repost": 58.556631595278986
+      },
+      "leave_one_target_author_out": {
+        "max_absolute_change_pp": 1.7790552492546943,
+        "posts_removed": 629
+      },
+      "posts": 4793,
+      "units": "percentile points"
+    },
+    "robustness": {
+      "all_retained": {
+        "author_bootstrap_pp": {
+          "defined_draws": 999,
+          "draws": 999,
+          "interval95": [
+            -1.8473706903222986,
+            0.36436807916333375
+          ],
+          "median": -0.6120452809561852
+        },
+        "authors": 2322,
+        "bootstrap_stream_name": "russia_ukraine.robustness.all_retained",
+        "estimate": -0.7061119283490063,
+        "layer_means": {
+          "reply": 54.85921663880998,
+          "repost": 55.565328567158986
+        },
+        "leave_one_target_author_out": {
+          "max_absolute_change_pp": 0.594646979279688,
+          "posts_removed": 928
+        },
+        "posts": 9558,
+        "units": "percentile points"
+      },
+      "alternative_far_shares": {
+        "adamic_adar_median": {
+          "far_share_difference": {
+            "author_bootstrap_pp": {
+              "defined_draws": 999,
+              "draws": 999,
+              "interval95": [
+                -1.2254841163792027,
+                6.054772366552818
+              ],
+              "median": 2.317254755901507
+            },
+            "authors": 817,
+            "bootstrap_stream_name": "russia_ukraine.robustness.adamic_adar_median",
+            "estimate": 2.5059732146700555,
+            "layer_means": {
+              "reply": 43.09693742981871,
+              "repost": 40.59096421514866
+            },
+            "leave_one_target_author_out": {
+              "max_absolute_change_pp": 2.1166878115481427,
+              "posts_removed": 629
+            },
+            "posts": 4793,
+            "units": "percentage points"
+          },
+          "primary_far_share_on_same_posts": {
+            "author_bootstrap_pp": {
+              "defined_draws": 999,
+              "draws": 999,
+              "interval95": [
+                -1.329484327035398,
+                6.408412668131133
+              ],
+              "median": 2.3200796665743098
+            },
+            "authors": 817,
+            "bootstrap_stream_name": "russia_ukraine.robustness.adamic_adar_median.reference",
+            "estimate": 2.5336120711298267,
+            "layer_means": {
+              "reply": 47.01060298859172,
+              "repost": 44.4769909174619
+            },
+            "leave_one_target_author_out": {
+              "max_absolute_change_pp": 2.1516843733314635,
+              "posts_removed": 629
+            },
+            "posts": 4793,
+            "units": "percentage points"
+          }
+        },
+        "jaccard_matched_median": {
+          "far_share_difference": {
+            "author_bootstrap_pp": {
+              "defined_draws": 999,
+              "draws": 999,
+              "interval95": [
+                -1.2572960186237876,
+                7.766727585286335
+              ],
+              "median": 2.9307707141068216
+            },
+            "authors": 817,
+            "bootstrap_stream_name": "russia_ukraine.robustness.jaccard_matched_median",
+            "estimate": 3.2256417510627164,
+            "layer_means": {
+              "reply": 43.70453317459368,
+              "repost": 40.47889142353097
+            },
+            "leave_one_target_author_out": {
+              "max_absolute_change_pp": 2.8979778969364616,
+              "posts_removed": 629
+            },
+            "posts": 4793,
+            "units": "percentage points"
+          },
+          "primary_far_share_on_same_posts": {
+            "author_bootstrap_pp": {
+              "defined_draws": 999,
+              "draws": 999,
+              "interval95": [
+                -1.2426251574203997,
+                6.2068312750126235
+              ],
+              "median": 2.1923143964337504
+            },
+            "authors": 817,
+            "bootstrap_stream_name": "russia_ukraine.robustness.jaccard_matched_median.reference",
+            "estimate": 2.5336120711298267,
+            "layer_means": {
+              "reply": 47.01060298859172,
+              "repost": 44.4769909174619
+            },
+            "leave_one_target_author_out": {
+              "max_absolute_change_pp": 2.1516843733314635,
+              "posts_removed": 629
+            },
+            "posts": 4793,
+            "units": "percentage points"
+          }
+        },
+        "trimmed_overlap_median": {
+          "far_share_difference": {
+            "author_bootstrap_pp": {
+              "defined_draws": 999,
+              "draws": 999,
+              "interval95": [
+                -1.9165858403706129,
+                3.453142883382044
+              ],
+              "median": 0.8500179812496489
+            },
+            "authors": 808,
+            "bootstrap_stream_name": "russia_ukraine.robustness.trimmed_overlap_median",
+            "estimate": 0.8590044588323341,
+            "layer_means": {
+              "reply": 48.20031488622253,
+              "repost": 47.3413104273902
+            },
+            "leave_one_target_author_out": {
+              "max_absolute_change_pp": 0.9461053710201904,
+              "posts_removed": 334
+            },
+            "posts": 3768,
+            "units": "percentage points"
+          },
+          "primary_far_share_on_same_posts": {
+            "author_bootstrap_pp": {
+              "defined_draws": 999,
+              "draws": 999,
+              "interval95": [
+                -2.4095262888418416,
+                1.393360283703216
+              ],
+              "median": -0.44577145749858677
+            },
+            "authors": 808,
+            "bootstrap_stream_name": "russia_ukraine.robustness.trimmed_overlap_median.reference",
+            "estimate": -0.5048853089887082,
+            "layer_means": {
+              "reply": 40.083024798391044,
+              "repost": 40.58791010737975
+            },
+            "leave_one_target_author_out": {
+              "max_absolute_change_pp": 0.4032825764790827,
+              "posts_removed": 55
+            },
+            "posts": 3768,
+            "units": "percentage points"
+          }
+        }
+      },
+      "exclusive_reactors": {
+        "author_bootstrap_pp": {
+          "defined_draws": 999,
+          "draws": 999,
+          "interval95": [
+            -5.703578114809006,
+            0.29340109468305997
+          ],
+          "median": -2.611503126251119
+        },
+        "authors": 626,
+        "bootstrap_stream_name": "russia_ukraine.robustness.exclusive_reactors",
+        "estimate": -2.677756050647186,
+        "layer_means": {
+          "reply": 54.733275149820926,
+          "repost": 57.41103120046811
+        },
+        "leave_one_target_author_out": {
+          "max_absolute_change_pp": 1.7704337114284479,
+          "posts_removed": 434
+        },
+        "posts": 3099,
+        "units": "percentile points"
+      },
+      "snapshot_window": {
+        "author_bootstrap_pp": {
+          "defined_draws": 999,
+          "draws": 999,
+          "interval95": [
+            -1.5170789866992522,
+            0.8620089658970655
+          ],
+          "median": -0.41779570641218455
+        },
+        "authors": 340,
+        "bootstrap_stream_name": "russia_ukraine.robustness.snapshot_window",
+        "estimate": -0.4374798336269366,
+        "layer_means": {
+          "reply": 55.43419419012594,
+          "repost": 55.871674023752874
+        },
+        "leave_one_target_author_out": {
+          "max_absolute_change_pp": 0.2188323621763208,
+          "posts_removed": 34
+        },
+        "posts": 1523,
+        "units": "percentile points"
+      }
+    },
+    "secondary": {
+      "far_share_difference": {
+        "author_bootstrap_pp": {
+          "defined_draws": 999,
+          "draws": 999,
+          "interval95": [
+            -1.1501208329466082,
+            6.470846458427558
+          ],
+          "median": 2.443445722734923
+        },
+        "authors": 817,
+        "bootstrap_stream_name": "russia_ukraine.secondary.far_share_difference",
+        "estimate": 2.5336120711298267,
+        "layer_means": {
+          "reply": 47.01060298859172,
+          "repost": 44.4769909174619
+        },
+        "leave_one_target_author_out": {
+          "max_absolute_change_pp": 2.1516843733314635,
+          "posts_removed": 629
+        },
+        "posts": 4793,
+        "units": "percentage points"
+      },
+      "quote_minus_repost": {
+        "author_bootstrap_pp": {
+          "defined_draws": 999,
+          "draws": 999,
+          "interval95": [
+            -4.002696476364792,
+            -0.45506484187457474
+          ],
+          "median": -2.3014246565638388
+        },
+        "authors": 630,
+        "bootstrap_stream_name": "russia_ukraine.secondary.quote_minus_repost",
+        "estimate": -2.391163542976855,
+        "layer_means": {
+          "quote": 52.840848153792365,
+          "repost": 55.23201169676921
+        },
+        "leave_one_target_author_out": {
+          "max_absolute_change_pp": 0.7993212005645168,
+          "posts_removed": 322
+        },
+        "posts": 2568,
+        "units": "percentile points"
+      },
+      "reply_minus_quote": {
+        "author_bootstrap_pp": {
+          "defined_draws": 999,
+          "draws": 999,
+          "interval95": [
+            0.04142718135318927,
+            2.760546580287635
+          ],
+          "median": 1.29940011677306
+        },
+        "authors": 496,
+        "bootstrap_stream_name": "russia_ukraine.secondary.reply_minus_quote",
+        "estimate": 1.2858141442038604,
+        "layer_means": {
+          "quote": 52.391380265714304,
+          "reply": 53.67719440991816
+        },
+        "leave_one_target_author_out": {
+          "max_absolute_change_pp": 0.27198046578102136,
+          "posts_removed": 195
+        },
+        "posts": 1480,
+        "units": "percentile points"
+      }
+    },
+    "tier_a_on_tier_b_posts": {
+      "author_bootstrap_pp": {
+        "defined_draws": 999,
+        "draws": 999,
+        "interval95": [
+          -6.705471681625778,
+          -3.942078802437163
+        ],
+        "median": -5.316969914776625
+      },
+      "authors": 351,
+      "bootstrap_stream_name": "russia_ukraine.tier_a_on_tier_b_posts",
+      "estimate": -5.334891882327974,
+      "layer_means": {
+        "reply": 43.21801716189228,
+        "repost": 48.55290904422024
+      },
+      "leave_one_target_author_out": {
+        "max_absolute_change_pp": 0.26779864986429747,
+        "posts_removed": 35
+      },
+      "posts": 744,
+      "units": "percentile points"
+    },
+    "tier_b": {
+      "author_bootstrap_pp": {
+        "defined_draws": 999,
+        "draws": 999,
+        "interval95": [
+          -2.880552743609163,
+          0.19677595740689052
+        ],
+        "median": -1.4350652381365325
+      },
+      "authors": 351,
+      "bootstrap_stream_name": "russia_ukraine.tier_b",
+      "estimate": -1.4067389142022881,
+      "layer_means": {
+        "reply": 38.427531965095504,
+        "repost": 39.83427087929779
+      },
+      "leave_one_target_author_out": {
+        "max_absolute_change_pp": 0.26594200746117047,
+        "posts_removed": 35
+      },
+      "posts": 744,
+      "units": "percentile points"
+    }
+  },
+  "rq2": {
+    "concentration": {
+      "both_roles": {
+        "accounts": 2557,
+        "gini": 0.6728339982590824,
+        "top_share": [
+          0.19977813634530053,
+          0.5563735377168213
+        ]
+      },
+      "links": 14874,
+      "recipients": {
+        "accounts": 2557,
+        "gini": 0.8660531018237986,
+        "top_share": [
+          0.37057953475863925,
+          0.7832459324996638
+        ]
+      },
+      "senders": {
+        "accounts": 2557,
+        "gini": 0.6694498419759483,
+        "top_share": [
+          0.12915153959930079,
+          0.5069248352830442
+        ]
+      },
+      "share_definition": "Proportion of all low-overlap directed links held by the top accounts in each role, rounding the budget up over the fixed cohort including accounts with zero links. Each directed pair counts once per layer, pooled across layers. For both roles together, each link contributes one endpoint to the sender and one to the recipient.",
+      "top_percent": [
+        1,
+        10
+      ]
+    },
+    "interpretation": "One follow list enters every pair of an account. An unusual list for its size can produce low overlap with many partners in both folds. Persistence describes the account's position in the follow network. The analysis cannot establish whether the account chooses to reach across groups.",
+    "low_overlap_bridges": {
+      "eligible_accounts": 2557,
+      "fold_orders": [
+        {
+          "evaluation_fold": 2,
+          "original_low_overlap_links": 7576,
+          "removal_curve": [
+            {
+              "high_degree_retained_share": 0.6479672650475186,
+              "matched_random": {
+                "coarsened_target_cells": 16,
+                "defined_draws": 500,
+                "degree_bin_coarsening_level": 4,
+                "draws": 500,
+                "final_target_cells": 1,
+                "initial_sparse_target_cells": 7,
+                "interval95": [
+                  0.9495083157338965,
+                  0.9907602956705386
+                ],
+                "mean": 0.9798260295670539,
+                "median": 0.9832365364308342
+              },
+              "removed_count": 26,
+              "removed_percent": 1,
+              "targeted_retained_share": 0.6129883843717001
+            },
+            {
+              "high_degree_retained_share": 0.5079197465681098,
+              "matched_random": {
+                "coarsened_target_cells": 27,
+                "defined_draws": 500,
+                "degree_bin_coarsening_level": 4,
+                "draws": 500,
+                "final_target_cells": 1,
+                "initial_sparse_target_cells": 15,
+                "interval95": [
+                  0.9245545142555438,
+                  0.9780260031678987
+                ],
+                "mean": 0.9597610876451953,
+                "median": 0.9622492080253432
+              },
+              "removed_count": 52,
+              "removed_percent": 2,
+              "targeted_retained_share": 0.46845300950369584
+            },
+            {
+              "high_degree_retained_share": 0.33434530095036963,
+              "matched_random": {
+                "coarsened_target_cells": 44,
+                "defined_draws": 500,
+                "degree_bin_coarsening_level": 4,
+                "draws": 500,
+                "final_target_cells": 1,
+                "initial_sparse_target_cells": 28,
+                "interval95": [
+                  0.8526300158394932,
+                  0.9333487328405491
+                ],
+                "mean": 0.9032763991552271,
+                "median": 0.9071409714889124
+              },
+              "removed_count": 128,
+              "removed_percent": 5,
+              "targeted_retained_share": 0.29395459345300945
+            },
+            {
+              "high_degree_retained_share": 0.20089757127771912,
+              "matched_random": {
+                "coarsened_target_cells": 56,
+                "defined_draws": 500,
+                "degree_bin_coarsening_level": 4,
+                "draws": 500,
+                "final_target_cells": 1,
+                "initial_sparse_target_cells": 36,
+                "interval95": [
+                  0.7520921330517423,
+                  0.8567416842661034
+                ],
+                "mean": 0.8099926082365364,
+                "median": 0.8127639915522703
+              },
+              "removed_count": 256,
+              "removed_percent": 10,
+              "targeted_retained_share": 0.17621436114044353
+            }
+          ],
+          "training_fold": 1
+        },
+        {
+          "evaluation_fold": 1,
+          "original_low_overlap_links": 7298,
+          "removal_curve": [
+            {
+              "high_degree_retained_share": 0.6531926555220608,
+              "matched_random": {
+                "coarsened_target_cells": 14,
+                "defined_draws": 500,
+                "degree_bin_coarsening_level": 4,
+                "draws": 500,
+                "final_target_cells": 1,
+                "initial_sparse_target_cells": 8,
+                "interval95": [
+                  0.9486811455193204,
+                  0.9911653877774733
+                ],
+                "mean": 0.9795834475198685,
+                "median": 0.982049876678542
+              },
+              "removed_count": 26,
+              "removed_percent": 1,
+              "targeted_retained_share": 0.6177034804055905
+            },
+            {
+              "high_degree_retained_share": 0.5047958344751986,
+              "matched_random": {
+                "coarsened_target_cells": 25,
+                "defined_draws": 500,
+                "degree_bin_coarsening_level": 4,
+                "draws": 500,
+                "final_target_cells": 1,
+                "initial_sparse_target_cells": 14,
+                "interval95": [
+                  0.9241127706220882,
+                  0.9779460126061935
+                ],
+                "mean": 0.9595826253768155,
+                "median": 0.9629350506988216
+              },
+              "removed_count": 52,
+              "removed_percent": 2,
+              "targeted_retained_share": 0.46642915867360923
+            },
+            {
+              "high_degree_retained_share": 0.3328309125787887,
+              "matched_random": {
+                "coarsened_target_cells": 43,
+                "defined_draws": 500,
+                "degree_bin_coarsening_level": 4,
+                "draws": 500,
+                "final_target_cells": 1,
+                "initial_sparse_target_cells": 28,
+                "interval95": [
+                  0.8522163606467525,
+                  0.9344443683200877
+                ],
+                "mean": 0.9034743765415183,
+                "median": 0.9066867634968485
+              },
+              "removed_count": 128,
+              "removed_percent": 5,
+              "targeted_retained_share": 0.29364209372430805
+            },
+            {
+              "high_degree_retained_share": 0.19676623732529464,
+              "matched_random": {
+                "coarsened_target_cells": 54,
+                "defined_draws": 500,
+                "degree_bin_coarsening_level": 4,
+                "draws": 500,
+                "final_target_cells": 1,
+                "initial_sparse_target_cells": 37,
+                "interval95": [
+                  0.7534941079747877,
+                  0.8539462866538777
+                ],
+                "mean": 0.8117043025486435,
+                "median": 0.8150863250205536
+              },
+              "removed_count": 256,
+              "removed_percent": 10,
+              "targeted_retained_share": 0.1779939709509455
+            }
+          ],
+          "training_fold": 2
+        }
+      ],
+      "interpretation": "Bridge is a structural description only.",
+      "link_unit": "distinct directed actor\u2013target pair per selected layer",
+      "matching_rule": "Match training in- and out-degree in a single pool, using all training links.",
+      "replicating_budgets_percent": [
+        1,
+        2,
+        5,
+        10
+      ],
+      "seed": 20261212,
+      "training_rank": "distinct low-overlap partners across layers and roles"
+    }
+  },
+  "same_post_contrasts": {
+    "quote_minus_repost": {
+      "far_share": {
+        "difference": 0.046286763841369316,
+        "layers": {
+          "quote": 0.5441381772495736,
+          "repost": 0.49785141340820427
+        },
+        "posts": 2568
+      },
+      "mean_overlap_percentile": {
+        "difference": -0.023911635429768485,
+        "layers": {
+          "quote": 0.5284084815379236,
+          "repost": 0.5523201169676921
+        },
+        "posts": 2568
+      }
+    },
+    "reply_minus_quote": {
+      "far_share": {
+        "difference": -0.024987174923030153,
+        "layers": {
+          "quote": 0.5427978964837518,
+          "reply": 0.5178107215607216
+        },
+        "posts": 1480
+      },
+      "mean_overlap_percentile": {
+        "difference": 0.012858141442038562,
+        "layers": {
+          "quote": 0.523913802657143,
+          "reply": 0.5367719440991816
+        },
+        "posts": 1480
+      }
+    },
+    "reply_minus_repost": {
+      "far_share": {
+        "difference": 0.02533612071129826,
+        "layers": {
+          "reply": 0.4701060298859172,
+          "repost": 0.44476990917461895
+        },
+        "posts": 4793
+      },
+      "mean_overlap_percentile": {
+        "difference": -0.01938102506419581,
+        "layers": {
+          "reply": 0.566185290888594,
+          "repost": 0.5855663159527899
+        },
+        "posts": 4793
+      }
+    }
+  },
+  "synthetic": false,
+  "topic": "russia_ukraine"
+}
