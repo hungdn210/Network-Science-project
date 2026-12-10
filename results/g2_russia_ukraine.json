@@ -1,0 +1,37 @@
+{
+  "criteria": {
+    "development_reliability": {
+      "bootstrap_95": null,
+      "bootstrap_method": "bca",
+      "kappa_status": "suppressed_sparse",
+      "minimum_paired_users": 60,
+      "paired_users": 60,
+      "pass": false,
+      "threshold": 0.6,
+      "value": null
+    }
+  },
+  "generation": {
+    "config_files": {
+      "config/coders.toml": "2f28d92ca77198f8c0e723861bb54372185cfcc88191cfeaf317457b6247fa3a",
+      "config/project.toml": "f3d1f8ef657fe7e96db9959a6c7424c9760d414800a55e2cb0cd36a5ac7bf2d5",
+      "config/stance.toml": "dcaf23e150fb580dd1fc7780a61dbd3bb02854999a9f387a32cc311ff7d2800a"
+    },
+    "config_sha256": "8f0dbe66ade1ecbea49ea6edb15cbcc4842d7757cf2c395382731f39f3c889d0",
+    "feasibility_sha256": null,
+    "gate_sha256": "a4085cadb1d724752502be2e646514f28ad3fd192a78c46bb94fd1398d0cd646",
+    "generating_command": "python -m wtad gate-g2 --topic russia_ukraine",
+    "git": {
+      "branch": "main",
+      "diff_sha256": "ee3039a2b41bdd05b8f1185411f347fa134e3f44e6e0d3f742c70f05274b98ee",
+      "dirty": true,
+      "head": null
+    },
+    "pass1_reuse_key": null,
+    "pass2_manifest_sha256": null,
+    "utc_time": "2026-12-10T13:25:53.736768+00:00"
+  },
+  "qualifies": false,
+  "threshold_status": "frozen",
+  "topic": "russia_ukraine"
+}

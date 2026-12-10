@@ -208,3 +208,86 @@ Append a dated entry whenever an implementation, eligibility rule, result defini
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-10 | Harry | Decision | Freeze, planned for 7 December | Recorded on 10 December with the thresholds unchanged since 4 December. | Development reliability evaluated on 6 December: raw agreement 26/60 (Israel–Palestine) and 33/60 (Russia–Ukraine), kappa suppressed for sparse categories. Pooled follow-overlap counts by layer, seen on 3 December in the feasibility files. No outcome computed. | None. The branch rule in section 4 is applied as written. | `git diff f436315 -- config/` is empty before the status change. `results/proximity_feasibility_*.json` |
 | 2026-12-04 | Codex | Deviation | §3 development evidence rule before the 7 December freeze called for merging exact duplicate texts before the 12-text cap. | The issued development sheets capped sorted reserved post IDs. The text check compared archive rows within each ID, so duplicates across IDs could use multiple slots and displace distinct evidence. Train on the issued development remainder and reliability evidence. Apply raw-text deduplication before the cap to common-cohort prediction, held-out validation and supplementary verification so the classifier and held-out coders use identical evidence. | No crossing outcomes accessed for T32a or T32b. | Development remainder and reliability subset, with possible reductions in distinct evidence for training and reliability judgments. The development denominator is unique accounts across both topics. Prediction and held-out validation use the same per-account evidence in each topic. | T29 finding and T32a and T32b fixture verification. 4 of the 200 issued development accounts, 2%, counted on 4 December with `scripts/count_development_evidence_duplicates.py` in the limitations. [T32a task report](docs/task_reports/T32a.md) [T32b task report](docs/task_reports/T28b.md) |
+| 2026-12-10 | Harry | Planned branch | §4 follow-only branch: if neither topic passes G2, it becomes primary on Israel–Palestine. | Both blinded gates failed on development reliability (60 paired accounts per topic, kappa suppressed because categories are sparse). | As listed in section 13.9. No outcome computed. | All stance-based estimands are dropped. Section 13 replaces sections 5–7 and the stance parts of section 8 for the main analysis. | `gate-g2` for both topics and `g2-decision --date 2026-12-10`, `results/g2_israel_palestine.json`, `results/g2_russia_ukraine.json`, tag `plan-v1` |
+
+G2 FOLLOW_ONLY israel_palestine 2026-12-10
+
+## 13. Amendment 1 · Follow-only design (10 December 2026)
+
+Status: **APPROVED 2026-12-10** by Harry. The tag `plan-v2` marks this version. No outcome below was computed on the archive before that tag.
+
+### 13.1 Questions
+
+- **RQ1.** Among reactions to the same post, how embedded are reply ties compared with repost ties? The question has no expected direction, and the test is two-sided. Quotes are secondary.
+- **RQ2.** Is low-overlap contact concentrated on a few bridging accounts, and do those accounts keep this role on held-out pairs?
+
+Israel–Palestine is primary. Russia–Ukraine is a replication with the same rules, reported separately and never pooled.
+
+### 13.2 Cohort and score
+
+Use the retained common cohort of section 4: accounts that appear, as actor or target, in all three layers after the retention rules and without self-edges. It holds 7,222 accounts for Israel–Palestine and 2,557 for Russia–Ukraine. Induce each layer on it. Embeddedness is the existing size-matched percentile of the common-followee count (section 7.1), with the existing reference of all retained pairs. Report differences in percentile points (0–100 scale).
+
+### 13.3 RQ1 estimand and the one primary test
+
+For each post, take the mean percentile of its distinct scored repliers minus the mean percentile of its distinct scored reposters. Average over posts with at least one scored replier and one scored reposter, each post weighted equally. An account that both replied to and reposted a post counts once in each layer.
+
+- **Tier (a), all reactors.** The primary test is Israel–Palestine, tier (a), reply minus repost. Expected support: 11,984 posts by 2,519 authors. A different count means an error and stops the run.
+- **Tier (b), no direct link.** Keep only reactors who do not follow the author and whom the author does not follow in the snapshot. Report its own post and author counts. Also report tier (a) on exactly the tier (b) posts, so that a difference between tiers is not a difference between posts.
+- **Interval.** 95% percentile interval from 999 bootstrap draws of whole post authors, seed `20261210`.
+- **Descriptive support.** For each layer, the share of scored reactor–author units on tier (a) posts with a direct link (reactor follows author, author follows reactor, either).
+
+The interval of the primary estimate and the null of 13.5 are read together. The interval concerns sampling of authors. The null concerns the degrees of the follow network. Neither supports a causal statement.
+
+### 13.4 RQ1 secondary contrasts and robustness
+
+Secondary: quote minus repost and reply minus quote in tier (a), each on its own posts, and the far-share difference on the tier (a) posts.
+
+Robustness, tier (a), reply minus repost, one change at a time:
+
+1. far share under Adamic–Adar, matched Jaccard, and removal of the top 1% most-followed accounts (section 7.1);
+2. all retained accounts instead of the common cohort (20,208 posts expected);
+3. target posts published from 18 January to 18 March 2024, the 61 days closest to the snapshot;
+4. on each post, reactors who used only one of the two reactions.
+
+All are reported whatever they show. They carry no separate significance claim.
+
+### 13.5 Null model for RQ1
+
+**Question.** Would the gap appear if every account followed as many accounts, and every followed account had as many of these followers, but otherwise at random? Reactions stay fixed.
+
+- **Network.** The binary matrix of cohort accounts with at least one followee (rows) by all their followees, inside and outside the cohort (columns). Fix every row and column sum. Never create a self-follow.
+- **Sampler.** Curveball trades (Strona et al. 2014; Carstens et al. 2018) between two uniformly chosen rows. An item whose transfer would create a self-follow stays where it is. Four chains with separate seeds derived from `20261209`, a warm-up of 20 trades per row, 5 trades per row between draws, 250 draws per chain.
+- **Like with like.** Rewiring covers cohort accounts only, so both the real and the rewired networks are scored with the size-matched percentile whose reference is the distinct cohort pairs of the three layers. Recompute adjusted list sizes, bins and percentiles in every draw. The observed value set against the null is recomputed with this reference. The primary estimate of 13.3 keeps its own reference, and both are reported.
+- **Posts.** The tier (a) posts. Pairs whose score is undefined in the real network stay out of every draw. Report any pair that becomes undefined in a draw.
+- **Report.** Observed gap, null mean, central 95% null interval, and the two-sided tail probability (1 + draws at least as far from the null mean as the observed gap) / (1 + 1,000).
+- **Validation before use.** Exact degree preservation and no self-follow in every draw; agreement with full enumeration on a small case; split R-hat at most 1.05 and effective sample size at least 400 for the gap. If any check fails, show the null distribution as a technical check, with no tail probability.
+
+Russia–Ukraine follows if time allows.
+
+### 13.6 Communities
+
+Louvain on the undirected follow links among cohort accounts, resolution 1, seeds 1–10. Report modularity, sizes and the adjusted Rand index between runs, and compare modularity with degree-preserving random graphs. The highest-modularity run is the partition. Outcomes, all secondary: the share of distinct reaction pairs per layer that join two communities against the degree-preserving null of that layer (section 6 pair sampler), and the same-post reply minus repost difference in that share with equal post weights and the bootstrap of 13.3.
+
+### 13.7 RQ2
+
+As in section 8, follow-only: rank accounts by distinct low-overlap training partners, then measure retained held-out low-overlap links after removing the top 1%, 2%, 5% and 10%. Compare with high training degree and with 500 random removals matched on training in- and out-degree. Both fold orders. The claim is made at a budget only if targeted retention lies below the lower 95% matched bound in both orders.
+
+Descriptive: share of low-overlap links held by the top 1% and 10% of accounts and the Gini coefficient, in both roles; Spearman correlations of the bridging score with degree, betweenness and PageRank on the training graph; Freeman centralisation of betweenness.
+
+**Limit to state with the result.** One follow list enters every pair of an account, so an account whose list is unusual for its size scores low with many partners in both folds. Persistence therefore describes the account's position in the follow network. It does not show that the account chooses to reach across groups.
+
+### 13.8 Network description, and what is dropped
+
+Describe each reaction layer on this cohort as in the team plan: degree distributions, reciprocity, clustering and assortativity, the last three against degree-preserving randomisations. This is descriptive.
+
+Dropped: stance prediction and all estimands that need stance labels, held-out stance coding, the RQ2 meaning coding, and S1 around 7 October. S2 stays as a benchmark. A general English comparison sample and a before-and-after check around 6 February 2024 are optional and exploratory.
+
+### 13.9 What had been seen when this was written
+
+1. Development reliability results, 6 December.
+2. Pooled near and far pair counts by layer, in the feasibility files since 3 December and read closely on 10 December. In the Israel–Palestine cohort, 20,638 of 37,127 scored reply pairs (55.6%), 58,407 of 115,347 repost pairs (50.6%) and 8,650 of 18,181 quote pairs (47.6%) are near. For Russia–Ukraine the shares are 54.0%, 50.8% and 43.8%. These pooled shares already suggest that reply pairs overlap more. An earlier team text asked whether replies were *less* embedded. The wording is now neutral and the test two-sided. The same-post estimand differs from these shares, but it is related to them.
+3. The numbers of matched posts by stratum support, in the same files, and an unverified earlier count of posts in tier (b).
+4. The network description of the 3,177-account stance cohort, 4 December.
+5. A timing test on 10 December that shuffled follow lists and used no layer information.
+
+Seen feedback: on 7 December the TA asked for more of the course's network methods. The network description, null model, communities and centralities respond to that. Teammates received renumbered edge lists on 10 December, reactions to one and follow links to the other. No same-post contrast, null, community, tier (b) estimate or removal curve had been computed.
