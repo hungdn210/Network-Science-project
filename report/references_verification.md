@@ -29,3 +29,6 @@ The table covers every entry in `references.bib`. Conference and journal years f
 | `salloum2025` | [arXiv:2506.03443v1](https://arxiv.org/abs/2506.03443v1) | Title, author order, version date, repository and preprint status via arXiv | VERIFIED |
 | `shalizi2011` | [10.1177/0049124111404820](https://doi.org/10.1177/0049124111404820) | Title, author order, year, journal via DOI CSL metadata | VERIFIED |
 | `wilson1927` | [10.1080/01621459.1927.10502953](https://doi.org/10.1080/01621459.1927.10502953) | Title, author order, year, journal via DOI CSL metadata | VERIFIED |
+| `granovetter1973` | [10.1086/225469](https://doi.org/10.1086/225469) | Title, author, year, journal, volume, issue and pages via Crossref. Accessed 2026-12-10. | VERIFIED |
+| `strona2014` | [10.1038/ncomms5114](https://doi.org/10.1038/ncomms5114) | Title, author order, year, journal, volume and article number via Crossref. Accessed 2026-12-10. | VERIFIED |
+| `carstens2018` | [10.1016/j.mex.2018.06.018](https://doi.org/10.1016/j.mex.2018.06.018) | Title, author order, year, journal, volume and pages via Crossref. Accessed 2026-12-10. | VERIFIED |

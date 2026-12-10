@@ -1,5 +1,7 @@
 # Video script
 
+> This file describes the earlier stance design. Use [the new outline](../final/video_outline.md).
+
 The recording runs 20:00. Bracketed prompts are replaced with checked aggregates or a brief statement that the estimate is pending or undefined. Read the speaker notes at about 130 words per minute and allow the audience time to look at each exhibit. The visual references and report tags are cues for the slide editor.
 
 ## Slide 1 · Who talks across the divide?

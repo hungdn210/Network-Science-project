@@ -1,5 +1,7 @@
 # Slide outline
 
+> This file describes the earlier stance design. Use [the new outline](../final/video_outline.md).
+
 Use 16:9 slides with the presenter's name in the footer. Keep one question and one readable exhibit per analytical slide. The [video script](video_script.md) contains the full speaker notes at about 130 words per minute. The [figure list](figures.md) names the producers and distinguishes available aggregate material from unfinished exhibits.
 
 | Time and presenter | Title | Message | Figure or result | Speaker cue |
