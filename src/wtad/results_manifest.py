@@ -35,6 +35,12 @@ FIGURE_SOURCES = {
     "s2_benchmark": "s2_twitter2010",
     **{f"network_degree_{topic}": f"network_description_{topic}" for topic in TOPICS},
 }
+FOLLOW_FIGURES = {
+    "rq1": ("only", "null", "exploratory"), "null": ("null",), "rq2": ("only", "exploratory"),
+    "rq1_checks": ("only",), "rq1_null_contrasts": ("null_exploratory",),
+}
+FOLLOW_FIGURE_INPUTS = {f"follow_{figure}_{topic}": [f"follow_{result}_{topic}" for result in results]
+                        for figure, results in FOLLOW_FIGURES.items() for topic in TOPICS}
 
 
 def _config_digest(hashes):
@@ -180,17 +186,20 @@ def _write_manifest(project):
             if figure == "rq3_removal" and fallback in payloads and plan.is_file():
                 if follow_only_topic(plan.read_text(encoding="utf-8-sig")) == topic:
                     source = fallback
+        follow_inputs = [] if is_result else FOLLOW_FIGURE_INPUTS.get(path.stem.removesuffix("_slide"), [])
+        if follow_inputs:
+            source = follow_inputs[0]
         payload = payloads.get(source)
         if not isinstance(payload, dict):
             payload = {}
         if isinstance(payload.get("generation"), dict):
             provenance = payload["generation"] | {"provenance_sources": "producer" if is_result else "figure input"}
             if not is_result and not source.startswith("network_description_"):
-                provenance["generating_command"] = "python -m wtad figures"
+                provenance["generating_command"] = f"python -m wtad {'follow-figures' if follow_inputs else 'figures'}"
         else:
             provenance = _legacy_record(path, source, payload, derived, snapshot)
         if not is_result and source in json_files:
-            inputs = [source]
+            inputs = [item for item in follow_inputs if item in json_files] or [source]
             if source.startswith("rq1_"):
                 decomposition = source.replace("rq1_", "rq2_decomposition_", 1)
                 if path.stem == source and decomposition in json_files:

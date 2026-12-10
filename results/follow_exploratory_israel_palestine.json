@@ -9,7 +9,7 @@
     "generating_command": "python -m wtad follow-exploratory --topic israel_palestine",
     "pass1_reuse_key": "90a2e007885ad41fe2c6e642cc902e8620dd1e6ec08b9f0e4cfde2412c8043cb",
     "pass2_manifest_sha256": "479517621beb4295484fc600451c1f2808ac62b281ee1d4a5a17c89d5738c0c6",
-    "plan_sha256": "00ce1d3763de5321997d9b70ad6a97d7851b4a6e52a3bb3f9b4001bc276994ea",
+    "plan_sha256": "2d5a5a24337f811c9bd6a5db8b9031d55757fa5c0df9a3c5a14bba400f0a7951",
     "proximity_sha256": "609eaa064ad7e81dfd59f4e5c02ae9df1ad806032bc9b257266200aec01d24bb"
   },
   "role": "primary",
@@ -73,6 +73,48 @@
         "posts": 1454
       }
     },
+    "by_scored_reposters": [
+      {
+        "posts": 3705,
+        "replies": 5097,
+        "reply_mean": 61.87363014495772,
+        "repost_mean": 64.63315157458929,
+        "reposts": 3705,
+        "scored_reposters": "1"
+      },
+      {
+        "posts": 2795,
+        "replies": 4336,
+        "reply_mean": 61.24377705294063,
+        "repost_mean": 62.59969520909752,
+        "reposts": 6713,
+        "scored_reposters": "2-3"
+      },
+      {
+        "posts": 3012,
+        "replies": 5546,
+        "reply_mean": 60.24817466111715,
+        "repost_mean": 59.29288627711261,
+        "reposts": 18537,
+        "scored_reposters": "4-10"
+      },
+      {
+        "posts": 1697,
+        "replies": 4552,
+        "reply_mean": 55.72610391576568,
+        "repost_mean": 55.00451249060401,
+        "reposts": 29428,
+        "scored_reposters": "11-30"
+      },
+      {
+        "posts": 775,
+        "replies": 4106,
+        "reply_mean": 51.68907729945814,
+        "repost_mean": 51.62872437625229,
+        "reposts": 53305,
+        "scored_reposters": "more_than_30"
+      }
+    ],
     "direct_link_same_post": {
       "author_bootstrap_pp": {
         "defined_draws": 999,
@@ -124,6 +166,10 @@
         "median": 4.512693470347118
       },
       "estimate": 4.515274731887288,
+      "layer_means": {
+        "reply": 58.817482804288524,
+        "repost": 54.302208072401235
+      },
       "scored_reactors": {
         "reply": 23637,
         "repost": 111688
@@ -159,6 +205,214 @@
       "posts": 11984,
       "units": "percentile points"
     },
+    "units": "percentile points"
+  },
+  "rq1_quote_minus_repost": {
+    "bootstrap_seed": 20261210,
+    "by_scored_reactors": {
+      "2": {
+        "author_bootstrap_pp": {
+          "defined_draws": 999,
+          "draws": 999,
+          "interval95": [
+            -7.3119571992908305,
+            -3.022617148837138
+          ],
+          "median": -5.199963002576367
+        },
+        "authors": 630,
+        "estimate": -5.154802272973374,
+        "posts": 1019
+      },
+      "3-5": {
+        "author_bootstrap_pp": {
+          "defined_draws": 999,
+          "draws": 999,
+          "interval95": [
+            -2.7627763024023806,
+            -0.2709693689975732
+          ],
+          "median": -1.462270515554132
+        },
+        "authors": 864,
+        "estimate": -1.4303043727548275,
+        "posts": 1793
+      },
+      "6-20": {
+        "author_bootstrap_pp": {
+          "defined_draws": 999,
+          "draws": 999,
+          "interval95": [
+            -2.3690244339359454,
+            -0.5131289386516272
+          ],
+          "median": -1.3778688035998476
+        },
+        "authors": 880,
+        "estimate": -1.3699147292154776,
+        "posts": 2749
+      },
+      "more_than_20": {
+        "author_bootstrap_pp": {
+          "defined_draws": 999,
+          "draws": 999,
+          "interval95": [
+            -1.6322123611803567,
+            0.18682899845364148
+          ],
+          "median": -0.6860580300421146
+        },
+        "authors": 479,
+        "estimate": -0.7169001551508879,
+        "posts": 1452
+      }
+    },
+    "direct_link_same_post": {
+      "author_bootstrap_pp": {
+        "defined_draws": 999,
+        "draws": 999,
+        "interval95": [
+          -4.0513362811301805,
+          -1.6538133438934066
+        ],
+        "median": -2.8629749025552815
+      },
+      "authors": 1863,
+      "estimate": -2.875021754015472,
+      "layer_means": {
+        "quote": 58.62929646470407,
+        "repost": 61.50431821871955
+      },
+      "posts": 7013,
+      "units": "percentage points"
+    },
+    "equal_post_weights": {
+      "author_bootstrap_pp": {
+        "defined_draws": 999,
+        "draws": 999,
+        "interval95": [
+          -2.5575310169244245,
+          -1.2106839200763113
+        ],
+        "median": -1.807325091296541
+      },
+      "authors": 1863,
+      "estimate": -1.8001017927280352,
+      "posts": 7013
+    },
+    "equal_reactor_weights": {
+      "author_bootstrap_pp": {
+        "defined_draws": 999,
+        "draws": 999,
+        "interval95": [
+          -3.1593435263641236,
+          0.2558765631360376
+        ],
+        "median": -1.3329321291322582
+      },
+      "estimate": -1.4527824092712223,
+      "layer_means": {
+        "quote": 51.14627640902001,
+        "repost": 52.59905881829123
+      },
+      "scored_reactors": {
+        "quote": 18115,
+        "repost": 99938
+      }
+    },
+    "exclusive_reactors": {
+      "author_bootstrap_pp": {
+        "defined_draws": 999,
+        "draws": 999,
+        "interval95": [
+          -3.2954657063284145,
+          -1.8373084421840256
+        ],
+        "median": -2.5493371187274834
+      },
+      "authors": 1692,
+      "estimate": -2.556521192605708,
+      "posts": 6358
+    },
+    "linked_pairs_only": {
+      "author_bootstrap_pp": {
+        "defined_draws": 999,
+        "draws": 999,
+        "interval95": [
+          -1.2791062710775265,
+          0.169935040227474
+        ],
+        "median": -0.520709809869546
+      },
+      "authors": 1162,
+      "estimate": -0.5234963254861446,
+      "posts": 4694,
+      "units": "percentile points"
+    },
+    "post_fixed_effect": {
+      "author_bootstrap_pp": {
+        "defined_draws": 999,
+        "draws": 999,
+        "interval95": [
+          -2.01009018642005,
+          -0.9695581256420875
+        ],
+        "median": -1.4591213948277713
+      },
+      "authors": 1863,
+      "estimate": -1.4396834197237507,
+      "posts": 7013,
+      "units": "percentile points"
+    },
+    "units": "percentile points"
+  },
+  "rq1_three_reactions": {
+    "authors": 1240,
+    "bootstrap_seed": 20261210,
+    "contrasts": {
+      "quote_minus_repost": {
+        "author_bootstrap_pp": {
+          "defined_draws": 999,
+          "draws": 999,
+          "interval95": [
+            -3.0552223318578866,
+            -1.561692984634875
+          ],
+          "median": -2.2470615635784674
+        },
+        "estimate": -2.2496799058350945
+      },
+      "reply_minus_quote": {
+        "author_bootstrap_pp": {
+          "defined_draws": 999,
+          "draws": 999,
+          "interval95": [
+            1.3364828391498313,
+            3.084976130484071
+          ],
+          "median": 2.1751088446901656
+        },
+        "estimate": 2.1790045838189727
+      },
+      "reply_minus_repost": {
+        "author_bootstrap_pp": {
+          "defined_draws": 999,
+          "draws": 999,
+          "interval95": [
+            -0.9579673458440786,
+            0.7151912368504482
+          ],
+          "median": -0.09782993589207978
+        },
+        "estimate": -0.07067532201612181
+      }
+    },
+    "layer_means": {
+      "quote": 54.094630036810024,
+      "reply": 56.273634620629,
+      "repost": 56.34430994264512
+    },
+    "posts": 3973,
     "units": "percentile points"
   },
   "rq2": {

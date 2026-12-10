@@ -50,13 +50,22 @@ def _scored_posts(edges, scores):
     }
 
 
-def _matched_posts(posts):
-    return {post: layers for post, layers in posts.items() if layers.get("reply") and layers.get("repost")}
+def _matched_posts(posts, reactions=("reply", "repost")):
+    return {post: layers for post, layers in posts.items() if all(layers.get(layer) for layer in reactions)}
 
 
-def _filter_posts(posts, keep):
+def _filter_posts(posts, keep, reactions=("reply", "repost")):
     return _matched_posts({post: {layer: [pair for pair in pairs if keep(pair)] for layer, pairs in layers.items()}
-                           for post, layers in posts.items()})
+                           for post, layers in posts.items()}, reactions)
+
+
+def _exclusive_posts(posts, reactions):
+    left, right = reactions
+    exclusive = {}
+    for post, layers in posts.items():
+        both = set(layers[left]) & set(layers[right])
+        exclusive[post] = {layer: [pair for pair in layers[layer] if pair not in both] for layer in reactions}
+    return exclusive
 
 
 def _require_support(path, primary, authors, all_retained):
@@ -122,10 +131,7 @@ def _estimate(stream, posts, authors, outcome, units, left="reply", right="repos
 def _rq1(topic, scored, authors, all_retained, retained_authors, scores, links, times):
     primary = _matched_posts(scored)
     tier_b = _filter_posts(primary, lambda pair: not any(links[pair]))
-    exclusive = {}
-    for post, layers in primary.items():
-        both = set(layers["reply"]) & set(layers["repost"])
-        exclusive[post] = {layer: [pair for pair in layers[layer] if pair not in both] for layer in ("reply", "repost")}
+    exclusive = _exclusive_posts(primary, ("reply", "repost"))
 
     def percentile(name, posts, left="reply", right="repost", post_authors=authors):
         return _estimate(f"{topic}.{name}", posts, post_authors, lambda pair: scores[pair][1],

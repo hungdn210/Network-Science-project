@@ -161,7 +161,10 @@ def test_weighting_against_hand_calculations():
                 edges[layer].append(Interaction(a, b, layer, post_base + post))
                 scores[a, b] = ("far" if percentile <= .5 else "near", percentile) if percentile is not None else (None, None)
     index = SimpleNamespace(users=np.array([], dtype=np.uint32))
-    result = exploratory._rq1(IP, edges, scores, {"estimate": 13.75, "posts": 4, "authors": 2}, index)
+    published = {"primary": {"estimate": 13.75, "posts": 4, "authors": 2},
+                 "secondary": {"quote_minus_repost": {"estimate": None, "posts": 0, "authors": 0}}}
+    descriptions = exploratory._rq1(IP, edges, scores, published, index)
+    result = descriptions["rq1"]
     post = result["equal_post_weights"]
     assert post["estimate"] == pytest.approx(100 * (.8 + .4 - .1 - .55) / 4)
     assert post["author_bootstrap_pp"]["interval95"] == pytest.approx([-32.5, 60])
@@ -180,6 +183,11 @@ def test_weighting_against_hand_calculations():
     }
     public = json.dumps(result)
     assert str(account_base)[:-2] not in public and str(post_base)[:-2] not in public
+    three = descriptions["rq1_three_reactions"]
+    assert (three["posts"], three["authors"]) == (0, 0)
+    assert three["layer_means"] == dict.fromkeys(LAYERS)
+    assert all(row["estimate"] is None and row["author_bootstrap_pp"]["defined_draws"] == 0
+               for row in three["contrasts"].values())
 
 
 @pytest.mark.parametrize("reverse", [("far", .3), ("near", .2), (None, None)])
@@ -211,6 +219,11 @@ def test_cli_reproducible_and_matches_main(prepared, capsys):
         assert result["role"] == main["role"]
         assert result["rq1"]["equal_post_weights"]["estimate"] == main["rq1"]["primary"]["estimate"]
         assert result["rq1"]["equal_post_weights"]["author_bootstrap_pp"] == main["rq1"]["primary"]["author_bootstrap_pp"]
+        quote = result["rq1_quote_minus_repost"]["equal_post_weights"]
+        reference = main["rq1"]["secondary"]["quote_minus_repost"]
+        assert {key: quote[key] for key in ("estimate", "posts", "authors")} == {
+            key: reference[key] for key in ("estimate", "posts", "authors")
+        }
         for actual, reference in zip(result["rq2"]["fold_orders"], main["low_overlap_bridges"]["fold_orders"], strict=True):
             assert actual["held_out_links"]["low_overlap"] == reference["original_low_overlap_links"]
             for a, b in zip(actual["removal_curve"], reference["removal_curve"], strict=True):
@@ -240,4 +253,18 @@ def test_cli_stops_on_unapproved_plan_and_primary_mismatch(prepared, capsys):
     with pytest.raises(SystemExit, match="1"):
         cli.main(arguments)
     assert "differs from the published primary result" in capsys.readouterr().err
+    assert not (project / "results" / f"follow_exploratory_{IP}.json").exists()
+
+
+@pytest.mark.parametrize(("key", "delta"), [("estimate", 2e-9), ("posts", 1), ("authors", 1)])
+def test_cli_stops_on_quote_mismatch(prepared, capsys, key, delta):
+    project, _ = prepared
+    assert cli.main(["follow-only", "--topic", IP]) == 0
+    path = project / "results" / f"follow_only_{IP}.json"
+    main = read_json(path)
+    main["rq1"]["secondary"]["quote_minus_repost"][key] += delta
+    write_json(path, main)
+    with pytest.raises(SystemExit, match="1"):
+        cli.main(["follow-exploratory", "--topic", IP])
+    assert "differs from the published quote_minus_repost result" in capsys.readouterr().err
     assert not (project / "results" / f"follow_exploratory_{IP}.json").exists()

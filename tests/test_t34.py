@@ -203,4 +203,5 @@ def test_follow_figures_cli_artists_and_reproducibility(aggregates, monkeypatch)
     assert cli.main(["follow-figures", "--output-dir", str(second)]) == 0
     first = aggregates / "figures"
     assert len(list(first.iterdir())) == 22
+    assert not list(first.glob("follow_rq1_null_contrasts_*"))
     assert {p.name: p.read_bytes() for p in first.iterdir()} == {p.name: p.read_bytes() for p in second.iterdir()}

@@ -161,7 +161,10 @@ def test_same_post_descriptions_and_regression(graph):
     following, layers, pairs = graph
     percentile = dict(zip(pairs, _percentiles(_network(following), pairs), strict=True))
     scores = {pair: ("near" if p >= .5 else "far", p) for pair, p in percentile.items()}
-    rq1 = follow_exploratory._rq1(IP, layers, scores, {"estimate": 25, "posts": 3, "authors": 2}, _index(following))
+    published = {"primary": {"estimate": 25, "posts": 3, "authors": 2},
+                 "secondary": {"quote_minus_repost": {"estimate": 100 * (-.2 + .025 + .75) / 3,
+                                                      "posts": 3, "authors": 2}}}
+    rq1 = follow_exploratory._rq1(IP, layers, scores, published, _index(following))["rq1"]
     design, outcome = [], []
     for is_reply, layer in ((1, "reply"), (0, "repost")):
         for actor, author, post in sorted({(e.actor, e.target, e.post) for e in layers[layer]}):

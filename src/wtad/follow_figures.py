@@ -38,7 +38,7 @@ def _forest_axis(ax, count, xlabel):
     ax.margins(x=.10)
 
 
-def _estimate(ax, y, value, interval, *, color, marker, filled=True, band=False):
+def _estimate(ax, y, value, interval, *, color, marker, filled=True, band=False, size=6):
     if interval is not None:
         if band:
             ax.barh(y, interval[1] - interval[0], left=interval[0], height=.24, color=".86", zorder=1)
@@ -46,7 +46,7 @@ def _estimate(ax, y, value, interval, *, color, marker, filled=True, band=False)
             ax.hlines(y, *interval, color=color, lw=1.4, zorder=2)
     if value is not None:
         ax.plot(value, y, marker=marker, ls="none", color=color,
-                mfc=color if filled else "white", mew=1.3, ms=6, zorder=3)
+                mfc=color if filled else "white", mew=1.3, ms=size, zorder=3)
 
 
 def _rq1(fig, primary, pooled, null, *, slide):
@@ -55,7 +55,7 @@ def _rq1(fig, primary, pooled, null, *, slide):
     reactions = sum(pooled["scored_reactors"].values())
     rows = (
         ("All posts pooled", f"{reactions:,} reactions on shared posts", pooled["estimate"], _interval(pooled)),
-        ("Same post (primary)", f"{primary['posts']:,} posts", primary["estimate"], _interval(primary)),
+        ("Same post (main)", f"{primary['posts']:,} posts", primary["estimate"], _interval(primary)),
         ("Same post, random\nfollow network", f"{null['tier_a_posts']:,} posts", null["null_mean"],
          null.get("null_interval_95")),
     )
@@ -76,6 +76,34 @@ def _rq1(fig, primary, pooled, null, *, slide):
     if observed is not None:
         fig.text(.035, .06, f"Random networks rank cohort pairs only. On that scale the real gap is {_number(observed)}.",
                  color=GRAY)
+
+
+def _null_contrasts(fig, contrasts, *, slide):
+    fig.subplots_adjust(left=.45 if slide else .40, right=.80, bottom=.26, top=.94 if slide else .86)
+    ax = fig.subplots()
+    rows = (
+        ("tier_a", "Reply minus repost"),
+        ("quote_minus_repost", "Quote minus repost"),
+        ("reply_minus_quote", "Reply minus quote"),
+        ("tier_b", "Reply minus repost, no direct follow"),
+    )
+    _forest_axis(ax, len(rows), "Gap (percentile points)")
+    for y, (key, label) in enumerate(rows):
+        row = contrasts[key]
+        weight = "bold" if key == "tier_a" else "normal"
+        support = f"{row['posts']:,} posts" + (", main comparison" if key == "tier_a" else "")
+        _row_text(ax, .035, y - .14, label, weight=weight)
+        _row_text(ax, .035, y + .16, support, color=GRAY)
+        _estimate(ax, y, row["null_mean"], row["null_interval_95"], color=GRAY, marker="D", band=True, size=4)
+        observed = row["observed_gap"]
+        _estimate(ax, y, observed, None, color=BLUE, marker="o")
+        probability = row["tail_probability"] if row["validated"] else None
+        value = _number(observed) if observed is not None else "Unavailable"
+        _row_text(ax, .975, y - .14 if probability is not None else y, value, ha="right", weight=weight)
+        if probability is not None:
+            label = "p < 0.01" if probability < .01 else f"p = {probability:.2f}"
+            _row_text(ax, .975, y + .16, label, ha="right", color=GRAY)
+    fig.text(.035, .07, "Grey bands hold 95% of 1,000 random follow networks.", color=GRAY)
 
 
 def _null(fig, result, *, slide):
@@ -187,9 +215,9 @@ def _checks(fig, rq1, *, slide):
     alternatives = robustness["alternative_far_shares"]
     panels = (
         ("Overlap gap (percentile points)", (
-            ("Primary", rq1["primary"]),
+            ("Main comparison", rq1["primary"]),
             ("No direct follow link", rq1["tier_b"]),
-            ("Primary on those same posts", rq1["tier_a_on_tier_b_posts"]),
+            ("Main comparison on those posts", rq1["tier_a_on_tier_b_posts"]),
             ("Quote minus repost", secondary["quote_minus_repost"]),
             ("Reply minus quote", secondary["reply_minus_quote"]),
             ("All retained accounts", robustness["all_retained"]),
@@ -209,11 +237,11 @@ def _checks(fig, rq1, *, slide):
         _forest_axis(ax, len(rows), xlabel)
         _row_text(ax, .965, -.75, "Posts", ha="right", color=GRAY)
         for y, (label, row) in enumerate(rows):
-            weight = "bold" if label == "Primary" else "normal"
+            weight = "bold" if label == "Main comparison" else "normal"
             _row_text(ax, .035, y, label, weight=weight)
             _row_text(ax, .965, y, f"{row['posts']:,}", ha="right", weight=weight)
             _estimate(ax, y, row["estimate"], _interval(row), color=BLUE,
-                      marker="s" if label == "Primary" else "o", filled=label == "Primary")
+                      marker="s" if label == "Main comparison" else "o", filled=label == "Main comparison")
             if row["estimate"] is None:
                 ax.text(.05, y, "Unavailable", transform=ax.get_yaxis_transform(), va="center", color=GRAY)
 
@@ -237,6 +265,10 @@ def render(project, destination):
             (f"follow_rq1_checks_{topic}", f"{title}\nSame-post checks for reply minus repost unless specified", 7.2,
              partial(_checks, rq1=only["rq1"])),
         ])
+        source = project / "results" / f"follow_null_exploratory_{topic}.json"
+        if source.is_file():
+            jobs.append((f"follow_rq1_null_contrasts_{topic}", f"{title}\nObserved gaps and random follow networks",
+                         4.5, partial(_null_contrasts, contrasts=read_json(source)["contrasts"])))
 
     destination.mkdir(parents=True, exist_ok=True)
     paths = []
