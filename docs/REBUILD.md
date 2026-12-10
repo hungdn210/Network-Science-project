@@ -2,6 +2,19 @@
 
 Nicola performs the independent clean-machine rebuild by Sunday 3 January. Use a fresh checkout of the submitted revision, or extract the code archive and the synthetic fixture into the same empty directory. Obtain the private submission separately through the course submission channel. The code and fixture can be used on their own to exercise the pipeline on invented data.
 
+## Short version: rebuild the final results
+
+The final analysis uses the follow network (`analysis_plan.md`, section 13). It needs no coding sheets, labels or private files. Do section 1, download the release and run `data`, `pass1 --workers 4`, `pass1-reconcile` and `pass2` as in section 3, and then run the commands under "Reproduce the results" in the [README](../README.md).
+
+Compare the new files with the committed ones:
+
+```sh
+git diff --stat results/follow_*.json
+git diff results/follow_only_israel_palestine.json
+```
+
+Only the `generation` block should change (time, commit and file hashes). The numbers should be the same. `follow-null` and `follow-null-exploratory` need about 8 minutes each per topic and use four processes. The rest of this guide covers the earlier design and the submission package.
+
 ## 1. Set up the environment
 
 Install Git, uv and `curl` on Windows or macOS. The lock targets CPython 3.12. The archived full Pass 1 release used CPython **3.12.14**, so use that patch version for a full rebuild. uv can install it with `uv python install 3.12.14`. The commands below use the CLI directly. GNU Make is optional. On Windows, use PowerShell and `curl.exe` from the system `PATH`. On macOS, use Terminal. Keep checkout line endings as specified in `.gitattributes`.
