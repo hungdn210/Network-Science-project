@@ -16,10 +16,10 @@ NUMBER = re.compile(
     r"(?<![\w.])(?:[+\-−])?(?:(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?|\.[0-9]+)"
     r"(?:[eE][+\-]?[0-9]+)?(?!\w|\.[0-9])"
 )
-KEY = r"[^.\s{}|]+(?:\.[^.\s{}|]+)+"
+KEY = r"[^.\s{}|\\]+(?:\.[^.\s{}|\\]+)+"
 MARKER = re.compile(
-    rf"\{{\{{(?P<kind>res|cfg):(?P<md>{KEY})(?:\|(?P<md_digits>[0-9]+))?"
-    rf"(?:\|(?P<insert>value(?:-or-na)?))?\}}\}}"
+    rf"\{{\{{(?P<kind>res|cfg):(?P<md>{KEY})(?:\\?\|(?P<md_digits>[0-9]+))?"
+    rf"(?:\\?\|(?P<insert>value(?:-or-na)?))?\}}\}}"
     rf"|\\res\{{(?P<tex>{KEY})(?:\|(?P<tex_digits>[0-9]+))?\}}"
 )
 DIRECTIVE = re.compile(r"^[ \t]*(?:<!-- res-round:\s*([0-9]+)\s*-->|%\s*res-round:\s*([0-9]+))[ \t]*$",

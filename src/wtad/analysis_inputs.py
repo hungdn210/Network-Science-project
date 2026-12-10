@@ -115,10 +115,14 @@ def require_analysis_inputs(topic=None, stance=None, *, project=PROJECT_ROOT, re
     })
 
 
-def require_retained_interfaces(paths, topic, *, project=PROJECT_ROOT):
+def retained_interface_paths(paths, topic):
     directory = paths.derived / "pass2"
-    manifest_path = directory / "pass2_manifest.json"
-    interactions, users = (directory / f"{table}_{topic}.parquet" for table in ("interactions", "users"))
+    return (directory / "pass2_manifest.json", directory / f"interactions_{topic}.parquet",
+            directory / f"users_{topic}.parquet")
+
+
+def require_retained_interfaces(paths, topic, *, project=PROJECT_ROOT, pre_label=False):
+    manifest_path, interactions, users = retained_interface_paths(paths, topic)
     missing_files = [f"Missing input: {path}." for path in (manifest_path, interactions, users) if not path.is_file()]
     if missing_files:
         raise RuntimeError("\n".join(missing_files))
@@ -127,6 +131,10 @@ def require_retained_interfaces(paths, topic, *, project=PROJECT_ROOT):
     if manifest.get("scope") != "full" or manifest.get("source_directory") != "pass1":
         raise ValueError("The retained interactions require a full-archive pass-2 manifest.")
     sizes = manifest["private_output_bytes"]["interfaces"]
+    if pre_label:
+        allowed = {path.name for name in TOPICS for path in retained_interface_paths(paths, name)[1:]}
+        if not isinstance(sizes, dict) or sizes.keys() - allowed or manifest.get("anchor_dictionary") != "strict":
+            raise ValueError("Expected only the strict-topic Pass 2 interfaces in the manifest.")
     for path in (interactions, users):
         if sizes.get(path.name) != path.stat().st_size:
             raise ValueError(f"{path.name} differs from the pass-2 manifest.")

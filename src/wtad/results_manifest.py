@@ -10,6 +10,7 @@ import subprocess
 from .analysis_freeze import follow_only_topic
 from .config import PROJECT_ROOT, load_paths
 from .pass1_state import file_sha256, git_state, read_json, run_lock, utc_now, write_json
+from .pass2_text import TOPICS
 
 MANIFEST = Path("results/MANIFEST.json")
 PASS2_RESULTS = (
@@ -32,6 +33,7 @@ FIGURE_SOURCES = {
     "rq3_removal": "rq3",
     "s1_weekly": "s1",
     "s2_benchmark": "s2_twitter2010",
+    **{f"network_degree_{topic}": f"network_description_{topic}" for topic in TOPICS},
 }
 
 
@@ -183,7 +185,7 @@ def _write_manifest(project):
             payload = {}
         if isinstance(payload.get("generation"), dict):
             provenance = payload["generation"] | {"provenance_sources": "producer" if is_result else "figure input"}
-            if not is_result:
+            if not is_result and not source.startswith("network_description_"):
                 provenance["generating_command"] = "python -m wtad figures"
         else:
             provenance = _legacy_record(path, source, payload, derived, snapshot)

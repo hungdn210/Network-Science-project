@@ -44,29 +44,10 @@ def _collect(paths, source, roster, require_initial):
                     raise ValueError(f"Outboxes require the original blank template: {path}")
                 add(person, stage, path, name)
 
-    person = roster["topicality"][CODERS[0]]
-    reviewer = roster["hand_traces"][CODERS[0]]
-    directory = source.derived / "coding_sheets"
-    for topic in TOPICS:
-        name = sheet_name(person, "topicality", topic)
-        candidates = [*directory.glob(f"*__topicality__{topic}__fill_column_topical_yes_no.csv"),
-                      *directory.glob(f"topicality_{topic}.csv")]
-        if candidates:
-            path = directory / name if (directory / name).is_file() else candidates[0]
-            if len(candidates) > 1 and path.name != name:
-                raise ValueError(f"Multiple original topicality templates for {topic} in {directory}")
-            if has_labels(path, ("topical_yes_no",)):
-                raise ValueError(f"Outboxes require the original blank template: {path}")
-            add(person, "topicality", path, name)
-        for layer in LAYERS:
-            name = f"hand_trace_{topic}_{layer}.csv"
-            path = directory / name
-            if path.is_file():
-                add(reviewer, "hand_traces", path, name)
-            elif require_initial:
-                raise FileNotFoundError(f"Missing hand trace: {path}")
-    if (path := directory / "repost_text_mismatches.csv").is_file():
-        add(reviewer, "hand_traces", path, path.name)
+    for person, stage, path, name in source_handoffs(source, roster, require_initial=require_initial):
+        if stage == "topicality" and has_labels(path, ("topical_yes_no",)):
+            raise ValueError(f"Outboxes require the original blank template: {path}")
+        add(person, stage, path, name)
     if require_initial:
         for stage in ("pilot", "dev_reliability", "dev", "topicality"):
             for person in assignments(stage, roster).values():
@@ -74,6 +55,35 @@ def _collect(paths, source, roster, require_initial):
                     if (name := sheet_name(person, stage, topic)) not in files[person]:
                         raise FileNotFoundError(f"Missing template for {name}")
     return files, stages
+
+
+def source_handoffs(source, roster, *, require_initial=False):
+    """Resolve the archive-side templates and traces copied into outboxes."""
+    person = roster["topicality"][CODERS[0]]
+    reviewer = roster["hand_traces"][CODERS[0]]
+    directory = source.derived / "coding_sheets"
+    try:
+        entries = list(directory.iterdir())
+    except FileNotFoundError:
+        entries = []
+    for topic in TOPICS:
+        name = sheet_name(person, "topicality", topic)
+        candidates = [path for path in entries if path.match(f"*__topicality__{topic}__fill_column_topical_yes_no.csv")
+                      or path.match(f"topicality_{topic}.csv")]
+        if candidates:
+            path = directory / name if (directory / name).is_file() else candidates[0]
+            if len(candidates) > 1 and path.name != name:
+                raise ValueError(f"Multiple original topicality templates for {topic} in {directory}")
+            yield person, "topicality", path, name
+        for layer in LAYERS:
+            name = f"hand_trace_{topic}_{layer}.csv"
+            path = directory / name
+            if path.is_file():
+                yield reviewer, "hand_traces", path, name
+            elif require_initial:
+                raise FileNotFoundError(f"Missing hand trace: {path}")
+    if (path := directory / "repost_text_mismatches.csv").is_file():
+        yield reviewer, "hand_traces", path, path.name
 
 
 def _instructions(person, stages):

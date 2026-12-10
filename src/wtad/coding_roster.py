@@ -15,6 +15,7 @@ STAGES = dict.fromkeys(("pilot", "dev_reliability", "heldout", "rq2"), CODERS) |
     "dev_training": CODERS[:1], "topicality": CODERS[:1], "hand_traces": CODERS[:1],
 }
 COLUMNS = {"rq2": "position_hostility_context_sufficient", "topicality": "topical_yes_no"}
+INTAKE_STAGES = ("pilot", "dev_reliability", "dev", "topicality", "heldout", "rq2")
 
 
 def load_roster(project=PROJECT_ROOT):
@@ -57,6 +58,28 @@ def inbox(paths, person):
     return private_path(paths.derived / "inbox" / person.lower())
 
 
+def issued_sheet(paths, person, stage, topic, directory, legacy_name):
+    name = sheet_name(person, stage, topic)
+    candidates = (directory / name, paths.derived / "outbox" / person.lower() / name, directory / legacy_name)
+    return next((private_path(path) for path in candidates if path.is_file()), None)
+
+
+def read_issued_sheet(path, fields, labels):
+    try:
+        with private_path(path).open(encoding="utf-8-sig", newline="") as stream:
+            reader = csv.DictReader(stream, strict=True)
+            if tuple(reader.fieldnames or ()) != fields:
+                raise ValueError("The issued sheet has unexpected columns")
+            rows = list(reader)
+    except (UnicodeError, csv.Error):
+        raise ValueError("The issued sheet is unreadable") from None
+    if (any(None in row or None in row.values() or not row["display_id"]
+            or any(row[field].strip() for field in labels) for row in rows)
+            or len({row["display_id"] for row in rows}) != len(rows)):
+        raise ValueError("The issued sheet must be the original blank template with unique display IDs")
+    return rows
+
+
 def key_path(directory, role):
     path = directory / f"{role}_key.csv"
     return path if path.is_file() else directory / f"{LEGACY[role]}_key.csv"
@@ -74,8 +97,7 @@ def has_labels(path, fields):
             any((row.get(field) or "").strip() for field in fields) for row in rows)
 
 
-def return_path(paths, person, stage, topic, aliases=(), old_directory=None, *, fields=("label",),
-                required=True, warn=True):
+def return_candidates(paths, person, stage, topic, aliases=(), old_directory=None, *, fields=("label",)):
     folder = inbox(paths, person)
     name = sheet_name(person, stage, topic)
     completed = name.removesuffix(".csv") + ".completed.csv"
@@ -85,7 +107,15 @@ def return_path(paths, person, stage, topic, aliases=(), old_directory=None, *, 
     if old_directory is not None:
         legacy.extend(path for candidate in aliases if (path := old_directory / candidate).is_file()
                       and (path.name.endswith(".completed.csv") or has_labels(path, fields)))
-    found = [private_path(path) for path in (*named, *legacy) if path.is_file()]
+    return tuple([private_path(path) for path in group if path.is_file()] for group in (named, legacy))
+
+
+def return_path(paths, person, stage, topic, aliases=(), old_directory=None, *, fields=("label",),
+                required=True, warn=True):
+    folder = inbox(paths, person)
+    name = sheet_name(person, stage, topic)
+    named, legacy = return_candidates(paths, person, stage, topic, aliases, old_directory, fields=fields)
+    found = named + legacy
     if len(found) > 1:
         raise ValueError(f"Multiple coding returns for {stage} {topic} in {folder}")
     if found:

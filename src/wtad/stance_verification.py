@@ -87,7 +87,7 @@ def _write_batch(paths, coding, topic, digest, stage, eligible, binding, setting
         with duckdb.connect(config={"threads": 4, "memory_limit": "5GB", "temp_directory": scratch}) as db:
             source = EvidenceSource(paths, topic, db)
             frame = [user for user in source.users() if user.user in selected]
-            posts = dict(source.posts(frame, cap=settings.evidence_cap))
+            posts = dict(source.capped_distinct_posts(frame, settings.evidence_cap))
     if source.manifest_digest != digest or set(posts) != selected:
         raise ValueError("Verification evidence differs from the frozen Pass 2 frame.")
     rows = [{"user": user, "evidence_ids": [post for post, _ in posts[user]],

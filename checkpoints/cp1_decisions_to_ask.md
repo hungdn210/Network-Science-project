@@ -6,7 +6,7 @@
 - **RQ2.** How much of that gap reflects differences in the follow overlap of the pairs each layer reaches, and how much remains when pairs have comparable follow overlap?
 - **RQ3.** Do the remaining low-overlap cross-stance links concentrate on a few accounts, tested on held-out pairs?
 
-Invite feedback on the headline denominator, the separate pooled directed-pair estimate, and the interpretation of the difference in crossing rates at comparable follow overlap. The follow snapshot is undated. Influence, homophily and shared environments can produce the same pattern. [Lecture eleven, pages twenty to twenty-three](../../UZH_master_materials/UZH_modules/Network%20Science/materials/Session%2011/L11_Social_Networks_2026-handout.pdf)
+Invite feedback on the headline denominator, the separate pooled directed-pair estimate, and the interpretation of the difference in crossing rates at comparable follow overlap. The follow snapshot is undated. Influence, homophily and shared environments can produce the same pattern. [Lecture eleven, pages twenty to twenty-three](../../UZH_master_materials/UZH_modules/Network%20Science/materials/Lecture%20Slides/L11_Social_Networks_2026-handout.pdf)
 
 The team freezes the design Monday evening. G2 then selects both qualifying topics with Israel–Palestine primary, the sole qualifying topic, or follow-only if neither passes. Follow-only uses same-post overlap contrasts and a held-out low-overlap bridge test. [Analysis plan](../analysis_plan.md)
 

@@ -10,6 +10,10 @@ from .pass1_state import read_json
 from .rq1 import LAYERS
 
 BLUE, ORANGE, PURPLE, GRAY = "#0072b2", "#b45000", "#73569a", "#616a72"
+COLUMN_WIDTH = 3.55
+REPORT_STYLE = {"font.size": 9, "axes.titlesize": 9, "xtick.labelsize": 8.5, "ytick.labelsize": 8.5,
+                "figure.titlesize": 10, "axes.spines.top": False, "axes.spines.right": False,
+                "pdf.fonttype": 42}
 HEADLINE = "equal_weight_within_post"
 TOPIC_NAMES = {"israel_palestine": "Israel–Palestine", "russia_ukraine": "Russia–Ukraine"}
 KEY = "reply_minus_repost"
@@ -289,12 +293,9 @@ def render(project, destination, *, topics=(), fallback=None, fixtures=False):
                  _s2, (read("s2_twitter2010"),), True))
     destination.mkdir(parents=True, exist_ok=True)
     paths = []
-    style = {"font.size": 9, "axes.titlesize": 9, "xtick.labelsize": 8.5, "ytick.labelsize": 8.5,
-             "figure.titlesize": 10, "axes.spines.top": False, "axes.spines.right": False,
-             "pdf.fonttype": 42}
-    with matplotlib.rc_context(style):
+    with matplotlib.rc_context(REPORT_STYLE):
         for stem, title, panels, height, draw, args, sharex in jobs:
-            fig, axes = plt.subplots(panels, 1, figsize=(3.55, height), sharex=sharex, layout="constrained")
+            fig, axes = plt.subplots(panels, 1, figsize=(COLUMN_WIDTH, height), sharex=sharex, layout="constrained")
             try:
                 fig.suptitle(title, weight="bold")
                 draw(axes, *args)

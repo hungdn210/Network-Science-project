@@ -7,7 +7,7 @@ import tomllib
 import numpy as np
 from scipy.stats import t
 
-from .analysis_inputs import AnalysisInputs, require_retained_interfaces
+from .analysis_inputs import AnalysisInputs, require_retained_interfaces, retained_interface_paths
 from .config import load_project
 from .inference import contrast_se, fit_pooled
 from .null_config import NullStream, null_rng
@@ -101,7 +101,7 @@ def prediction_binding(predictions, topic, thresholds, manifest_digest):
 def read_feasibility(path, source, model, topic, thresholds):
     receipt = read_json(path)
     predictions = model / f"stance_{topic}_{METHOD}.parquet"
-    manifest = source.derived / "pass2" / "pass2_manifest.json"
+    manifest, _, _ = retained_interface_paths(source, topic)
     binding = prediction_binding(predictions, topic, thresholds, file_sha256(manifest))
     if receipt.get("inputs") != binding:
         raise ValueError("Regenerate the G2 feasibility receipt using the current stance predictions and thresholds")

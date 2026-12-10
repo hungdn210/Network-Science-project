@@ -12,9 +12,10 @@ import duckdb
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from .analysis_freeze import has_frozen_marker
-from .analysis_inputs import parquet_rows, require_retained_interfaces
-from .coding_roster import CODERS, LEGACY, assignments, check_assignment, load_roster
+from .analysis_freeze import require_g2_freeze
+from .analysis_inputs import parquet_rows, require_retained_interfaces, retained_interface_paths
+from .coding_roster import (CODERS, LEGACY, assignments, check_assignment, issued_sheet, load_roster, private_path,
+                            read_issued_sheet)
 from .config import PROJECT_ROOT, load_paths, load_project
 from .g2_feasibility import feasible_topology, predicted_minority_sides
 from .pass1_state import file_sha256, read_json, run_lock, write_json
@@ -24,7 +25,7 @@ from .private_paths import coding_paths
 from .results_manifest import generation_record
 from .stance_eval import DEV_RELIABILITY_STAGE, LABELS, SIDES, gate_g2, gate_input, validation_report
 from .stance_model import METHOD, POST_SEPARATOR, Thresholds, develop_classifier, fit_classifier, predict_users
-from .stance_sheets import (EvidenceSource, Settings, check_reissue, completed_labels, directories, pilot_sample,
+from .stance_sheets import (SHEET_FIELDS, EvidenceSource, Settings, check_reissue, completed_labels, directories, pilot_sample,
                             publish_sample, ready_sample, sample_keys, seed_for, split_development, user_sample)
 
 STANCE_SCHEMA = pa.schema([("user", pa.int64()), ("side", pa.string()), ("confidence", pa.float64()),
@@ -167,7 +168,7 @@ def _predict(paths, topic, source, settings, config_path, users):
     model, thresholds = _frozen_model(paths, topic, source, settings, config_path)
     eligible = [user for user in users if user.count >= source.threshold]
     predictions = {row["user"]: row for row in predict_users(
-        model, thresholds, source.posts(eligible, cap=settings.evidence_cap))}
+        model, thresholds, source.capped_distinct_posts(eligible, settings.evidence_cap))}
     if digest != file_sha256(config_path):
         raise ValueError("The approved thresholds changed while scoring the stance frame")
     output = _publish_predictions(paths, topic, [
@@ -372,6 +373,31 @@ def heldout_report(topic, first, pairs, settings, subset):
     return report
 
 
+def _write_disagreements(paths, directory, stage, topic, names, disagreements):
+    output = private_path(directory / "disagreements.csv")
+    if output.exists():
+        return  # Keep Harry's notes alongside the immutable pre-adjudication pairs.
+    fields = ("display_id", "text", *(f"label_{names[role]}" for role in CODERS), "disagreement_type", "harry_note")
+    evidence = {}
+    if disagreements:
+        sheets, _ = directories(paths, stage, topic)
+        template = issued_sheet(paths, names[CODERS[0]], stage, topic, sheets, f"{LEGACY[CODERS[0]]}.csv")
+        if template is None:
+            raise ValueError(f"Missing issued sheet for {stage} {topic} disagreement review")
+        evidence = {row["display_id"]: row["text"] for row in read_issued_sheet(template, SHEET_FIELDS, ("label",))}
+        if any(display_id not in evidence for display_id, _, _ in disagreements):
+            raise ValueError("The issued sheet does not match the disagreement display IDs")
+    kinds = ("within non-side", "side vs non-side", "side vs side")
+    review = sorted(disagreements, key=lambda item: -(int(item[1] in SIDES) + int(item[2] in SIDES)))
+    rows = [dict(zip(fields, (display_id, evidence[display_id], a, b,
+                              kinds[int(a in SIDES) + int(b in SIDES)], ""), strict=True))
+            for display_id, a, b in review]
+    with TemporaryDirectory(dir=directory) as scratch:
+        staged = Path(scratch) / output.name
+        write_csv(staged, fields, rows)
+        staged.replace(output)
+
+
 def _evaluate_sample(paths, topic, stage, settings, roster, directory):
     keys = [sample_keys(paths, stage, topic, coder) for coder in CODERS]
     first = keys[0]
@@ -382,12 +408,16 @@ def _evaluate_sample(paths, topic, stage, settings, roster, directory):
     else:
         report = validation_report(*zip(*pairs, strict=True), topic=topic, stage=stage,
                                    draws=settings.bootstrap_draws, seed=settings.seed)
+    disagreements = [(row["display_id"], a, b) for row, (a, b) in zip(first, pairs, strict=True)
+                     if b is not None and a != b]
     adjudication = directory / "adjudication.csv"
     if not adjudication.exists():
         write_csv(adjudication, ("display_id", *CODERS, "adjudicated_label"), [
-            {"display_id": row["display_id"], CODERS[0]: a, CODERS[1]: b, "adjudicated_label": ""}
-            for row, (a, b) in zip(first, pairs, strict=True) if b is not None and a != b])
-    write_json(directory / "evaluation.json", report)
+            {"display_id": display_id, CODERS[0]: a, CODERS[1]: b, "adjudicated_label": ""}
+            for display_id, a, b in disagreements])
+    if stage in ("pilot", DEV_RELIABILITY_STAGE):
+        _write_disagreements(paths, directory, stage, topic, assignments(stage, roster), disagreements)
+    write_json(private_path(directory / "evaluation.json"), report)
     agreement = report["agreement"]["unweighted"]
     kappa_name = "kappa"
     if stage == "heldout":
@@ -397,8 +427,11 @@ def _evaluate_sample(paths, topic, stage, settings, roster, directory):
         agreement = report["agreement"]["collapsed"]["unweighted"]
     kappa = agreement["cohens_kappa"]["estimate"]
     summary = f"{kappa_name}={kappa}" if kappa is not None else f"{kappa_name} suppressed by the category-count rule"
-    print(f"{topic} {stage}: {agreement['sample_size']} paired labels, {summary}")
-    print(directory / "evaluation.json")
+    if stage in ("pilot", DEV_RELIABILITY_STAGE):
+        print(f"{topic} {stage}: {agreement['sample_size']} paired labels, {len(disagreements)} disagreements, {summary}")
+    else:
+        print(f"{topic} {stage}: {agreement['sample_size']} paired labels, {summary}")
+        print(directory / "evaluation.json")
     return report
 
 
@@ -428,9 +461,8 @@ def evaluate_gate(paths, topic, feasibility, settings, *, source=None, threshold
     if not (directory / "pre_adjudication.csv").is_file():
         raise ValueError("Archive the two development returns with stance-eval --stage dev before running G2")
     rules = load_project()["thresholds"]
-    if source is not None and (rules["status"] != "frozen"
-            or not has_frozen_marker((PROJECT_ROOT / "analysis_plan.md").read_text(encoding="utf-8-sig"))):
-        raise ValueError("Freeze the analysis plan and G2 decision rules before issuing a verdict")
+    if source is not None:
+        require_g2_freeze(PROJECT_ROOT / "analysis_plan.md", rules["status"])
     if feasibility is None:
         from .stance_eval import development_reliability
 
@@ -519,7 +551,7 @@ def run_cli(args):
     else:
         if args.target == "stance-sheets" and args.stage == "heldout" and args.topic is None:
             raise ValueError("--stage heldout requires --topic")
-        manifest = source_paths.derived / "pass2" / "pass2_manifest.json"
+        manifest, _, _ = retained_interface_paths(source_paths, args.topic or TOPICS[0])
         if not manifest.is_file():
             raise ValueError(f"Missing pass-2 manifest: {manifest}")
         if args.target == "stance-fit":

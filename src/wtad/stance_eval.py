@@ -114,7 +114,7 @@ def validation_report(first, second, *, topic, stage, draws, seed, predictions=N
         if stage == "heldout":
             report["agreement"]["primary"] = "inverse_probability_weighted"
             report["agreement"]["descriptive"] = "unweighted"
-    if stage in (DEV_RELIABILITY_STAGE, "heldout"):
+    if stage in ("pilot", DEV_RELIABILITY_STAGE, "heldout"):
         a, b = ([label if label in SIDES else COLLAPSED_LABELS[-1] for label in coder]
                 for coder in (paired_first, paired_second))
         collapsed = {"unweighted": evaluate_labels(a, b, labels=COLLAPSED_LABELS, draws=draws, seed=seed)}

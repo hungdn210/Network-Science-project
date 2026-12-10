@@ -14,10 +14,13 @@ from .pass1_state import read_json, run_lock, write_json
 
 VERSION = 1
 FOLLOW_FILE = "followers.csv.gz"
+FOLLOW_DIRECTORY = "follow"
+INDEX_DIRECTORY = "index"
+INDEX_MANIFEST = "manifest.json"
 
 
 def private_directory(paths, project):
-    path = (paths.derived / "follow").resolve()
+    path = (paths.derived / FOLLOW_DIRECTORY).resolve()
     if path.is_relative_to(project.resolve()):
         raise ValueError("Follow index and pair scores require private storage outside the repository.")
     return path
@@ -26,12 +29,12 @@ def private_directory(paths, project):
 def build_index(paths, project):
     source = paths.raw / FOLLOW_FILE
     parent = private_directory(paths, project)
-    destination = parent / "index"
+    destination = parent / INDEX_DIRECTORY
     with run_lock(parent):
         before = source.stat()
         identity = {"bytes": before.st_size, "mtime_ns": before.st_mtime_ns}
         if destination.exists():
-            receipt = read_json(destination / "manifest.json")
+            receipt = read_json(destination / INDEX_MANIFEST)
             if receipt["version"] == VERSION and all(receipt["input"][k] == v for k, v in identity.items()):
                 return receipt
             raise ValueError("Follow index inputs changed. Use a fresh private follow output directory.")
@@ -47,7 +50,7 @@ def build_index(paths, project):
             if (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns):
                 raise ValueError("Follow input changed while building the index.")
             receipt.update(version=VERSION, input=identity)
-            write_json(stage / "manifest.json", receipt)
+            write_json(stage / INDEX_MANIFEST, receipt)
             stage.rename(destination)
     return receipt
 
@@ -111,7 +114,7 @@ def _build(db, source, stage):
 
 class FollowIndex:
     def __init__(self, directory):
-        self.receipt = read_json(directory / "manifest.json")
+        self.receipt = read_json(directory / INDEX_MANIFEST)
         if self.receipt["version"] != VERSION:
             raise ValueError("Unsupported follow index version. Rebuild the follow index.")
         for name in ("users", "offsets", "trimmed_degrees", "targets", "in_degrees", "top", "followees"):

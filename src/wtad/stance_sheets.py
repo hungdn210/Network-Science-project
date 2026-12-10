@@ -16,6 +16,7 @@ import tomllib
 
 import duckdb
 
+from .analysis_inputs import retained_interface_paths
 from .coding_roster import (CODERS, LEGACY, assignments, check_assignment, has_labels, key_path, legacy_names, private_path,
                             return_path, sheet_name, supersede)
 from .coding_subset import stratified_subset, valid_share
@@ -65,13 +66,26 @@ def seed_for(seed, *parts):
     return int.from_bytes(sha256(":".join(map(str, (seed, *parts))).encode()).digest()[:8], "big")
 
 
+def authored_text_manifest(paths):
+    return paths.derived / "pass1/pass1_manifest.json"
+
+
+def authored_text_chunks(manifest_path, manifest):
+    entries = sorted(manifest["member_ranges"].values(), key=lambda item: item["member_range"][0])
+    for entry in entries:
+        info = entry["files"]["authored_text"]
+        name = info["name"]
+        if Path(name).name != name or not name.endswith(".parquet"):
+            raise ValueError("Invalid authored-text chunk name")
+        yield manifest_path.parent / "authored_text" / name, info["bytes"]
+
+
 class EvidenceSource:
     """Join only the reserved topic/user/post IDs to the linked authored-text chunks."""
 
     def __init__(self, paths, topic, db):
         self.db = db
-        source = paths.derived / "pass2"
-        manifest_path = source / "pass2_manifest.json"
+        manifest_path, _, users_path = retained_interface_paths(paths, topic)
         if not manifest_path.is_file():
             raise ValueError(f"Missing pass-2 manifest: {manifest_path}")
         manifest = read_json(manifest_path)
@@ -80,27 +94,20 @@ class EvidenceSource:
         if (topic not in TOPICS or manifest.get("scope") != "full" or manifest.get("source_directory") != "pass1"
                 or type(self.threshold) is not int or self.threshold < 1):
             raise ValueError("Stance sheets require the complete full-archive pass-2 manifest")
-        users_path = source / f"users_{topic}.parquet"
         sizes = manifest["private_output_bytes"]["interfaces"]
         if users_path.name not in sizes or users_path.stat().st_size != sizes[users_path.name]:
             raise ValueError("The pass-2 users interface differs from its manifest")
         with users_path.open("rb"):
             pass  # Surface access-denied errors before DuckDB expands the Parquet path.
 
-        pass1 = paths.derived / "pass1"
-        pass1_manifest = read_json(pass1 / "pass1_manifest.json")
+        pass1_path = authored_text_manifest(paths)
+        pass1_manifest = read_json(pass1_path)
         reuse_key = manifest.get("pass1_reuse_key")
         if not reuse_key or pass1_manifest.get("reuse_key") != reuse_key or pass1_manifest.get("scope") != "full":
             raise ValueError("The authored text must come from the full pass-1 run linked by pass 2")
         self.chunks = []
-        entries = sorted(pass1_manifest["member_ranges"].values(), key=lambda item: item["member_range"][0])
-        for entry in entries:
-            info = entry["files"]["authored_text"]
-            name = info["name"]
-            if Path(name).name != name or not name.endswith(".parquet"):
-                raise ValueError("Invalid authored-text chunk name")
-            chunk = pass1 / "authored_text" / name
-            if chunk.stat().st_size != info["bytes"]:
+        for chunk, size in authored_text_chunks(pass1_path, pass1_manifest):
+            if chunk.stat().st_size != size:
                 raise ValueError("An authored-text chunk differs from its manifest")
             self.chunks.append(str(chunk))
         if not self.chunks:
@@ -146,6 +153,21 @@ class EvidenceSource:
         for user, posts in groupby(rows(), key=lambda row: row[0]):
             yield user, [(post, text) for _, post, text in posts]
 
+    def distinct_posts(self, users):
+        """Yield each account's distinct raw texts with their earliest reserved post IDs."""
+        for user, posts in self.posts(users):
+            first_ids = {}
+            for post, text in posts:
+                first_ids.setdefault(text, post)
+            yield user, [(post, text) for text, post in first_ids.items()]
+
+    def capped_distinct_posts(self, users, cap, *, counts=None):
+        """Yield prediction and validation evidence, optionally recording pre-cap counts."""
+        for user, posts in self.distinct_posts(users):
+            if counts is not None:
+                counts.append(len(posts))
+            yield user, posts[:cap]
+
 
 def _draw(strata, size, seed, *, pilot=False):
     """Allocate by cycling through strata, then take SRS without replacement within each."""
@@ -175,11 +197,15 @@ def _activity(users, seed):
     return {row.user: f"activity_{1 + (3 * index // len(ordered))}" for index, row in enumerate(ordered)}
 
 
-def _cap_report(users, cap):
-    return {"users": len(users), "users_capped": sum(user.count > cap for user in users),
-            "posts_available": sum(user.count for user in users),
-            "posts_shown": sum(min(user.count, cap) for user in users),
-            "posts_omitted": sum(max(user.count - cap, 0) for user in users)}
+def _cap_report(users, cap, *, distinct_counts=None):
+    counts = [user.count for user in users] if distinct_counts is None else distinct_counts
+    available = sum(user.count for user in users)
+    shown = sum(min(count, cap) for count in counts)
+    report = {"users": len(users), "users_capped": sum(count > cap for count in counts),
+              "posts_available": available, "posts_shown": shown, "posts_omitted": available - shown}
+    if distinct_counts is not None:
+        report["duplicate_posts_omitted"] = available - sum(distinct_counts)
+    return report
 
 
 def pilot_sample(source, topic, settings, project):
@@ -213,15 +239,20 @@ def user_sample(source, topic, stage, settings, users, predictions=None):
     selected, summary = _draw(strata, size, seed)
     sampled_users = [user for user in users if user.user in selected]
     fields = ("probability_a", "side") if predictions is not None else ()
-    rows = [
-        {"user": user, "text": POST_SEPARATOR.join(text for _, text in posts),
-         "evidence_ids": [post for post, _ in posts], **selected[user],
-         **{name: predictions[user][name] for name in fields}}
-        for user, posts in source.posts(sampled_users, cap=settings.evidence_cap)
-    ]
-    return rows, {"strata": summary, "evidence_threshold": source.threshold, "evidence_cap": settings.evidence_cap,
-                  "cap_in_frame": _cap_report(users, settings.evidence_cap),
-                  "cap_in_sample": _cap_report(sampled_users, settings.evidence_cap)}
+    cap = settings.evidence_cap
+    heldout = stage == "heldout"
+    counts = []
+    evidence = (source.capped_distinct_posts(sampled_users, cap, counts=counts) if heldout
+                else source.posts(sampled_users, cap=cap))
+    rows = [{"user": user, "text": POST_SEPARATOR.join(text for _, text in posts),
+             "evidence_ids": [post for post, _ in posts], **selected[user],
+             **{name: predictions[user][name] for name in fields}} for user, posts in evidence]
+    frame_report = _cap_report(users, cap)
+    if heldout:
+        frame_report["basis"] = "reserved_post_ids_before_deduplication"
+    return rows, {"strata": summary, "evidence_threshold": source.threshold, "evidence_cap": cap,
+                  "cap_in_frame": frame_report,
+                  "cap_in_sample": _cap_report(sampled_users, cap, distinct_counts=counts if heldout else None)}
 
 
 def split_development(rows, size, seed):

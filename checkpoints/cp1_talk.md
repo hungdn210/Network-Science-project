@@ -1,27 +1,40 @@
-# CP1 walkthrough
+# CP1 walkthrough (Harry presents)
 
-<!-- Harry presents the project overview and blinded feasibility check. Claudio and Nicola present the network and coding designs led by Harry. -->
+## Where we started and what changed
 
-## Harry
+We set out to ask whether, on the same Bluesky post, replies connect people on opposite sides of a political debate more often than reposts do. That needed reliable stance labels. Our plan required two independent coders to reach Cohen's κ of at least 0.60 on development accounts, with at least ten accounts per category for each coder. If that failed, the plan switched to a follow-based design written before any results existed.
 
-- **RQ1.** On the same Bluesky post, do replies connect people with opposing stances more often than reposts do? Quote is the secondary contrast.
-- **RQ2.** How much of that gap reflects differences in the follow overlap of the pairs each layer reaches, and how much remains when pairs have comparable follow overlap?
-- **RQ3.** Do the remaining low-overlap cross-stance links concentrate on a few accounts, tested on held-out pairs?
+Nicola and Claudio coded the same 60 accounts per topic independently. They agreed on 26 of 60 for Israel–Palestine and 33 of 60 for Russia–Ukraine. Almost every disagreement was the same kind: one coder judged that sympathy alone does not reveal the specific policy position, and the other read the likely position. They put an account on opposite sides only once in 120 accounts. Each coder also found only two or three minority-side accounts, so the category rule could not be met even with perfect agreement. Development reliability therefore fails for both topics, and we follow the pre-stated branch. G2 records the branch formally on Tuesday. We have not yet computed any follow-based outcome.
 
-The Failla–Rossetti archive lets us link a reaction to the post it targets. The table shows what’s left after we check those links, filter the target posts and set aside material for measuring stance. Most interaction records that appeared only in the publisher’s CSV came from accounts absent from the post archive. Their stances are unknown.
+## The questions we now answer
 
-The blinded gate checks whether independent coders can apply the stance rules and whether the network supplies enough evidence. If both topics pass, Israel–Palestine is primary and Russia–Ukraine replicates it. If one passes, we use that topic. If neither passes, we compare follow overlap on the same post and test low-overlap bridges without stance. We freeze the design Monday evening, before Tuesday’s gate.
+**RQ1.** Among reactions to the same post, how does follow-network overlap with the author differ between repliers and reposters? Is that gap different for Israel–Palestine and Russia–Ukraine posts than for matched general English-language posts from the same period? Quotes are a secondary comparison.
 
-## Claudio on network comparisons
+**RQ2.** Do accounts that reach low-overlap authors on one set of account pairs keep doing so on held-out pairs, more than similarly active accounts?
 
-Our headline gives every shared post equal weight in each layer, then pools the weighted reactors for the decomposition. The separate pooled estimate counts each directed pair once per layer.
+**S1** is a robustness check over time: does the pattern look the same before and after Bluesky opened to everyone on 6 February 2024?
 
-Our reference networks shuffle who connects to whom while keeping each account’s incoming and outgoing degrees fixed. We’ll also compare reactions to the same post, which holds its text and author fixed. The comparison describes recorded reactions, and people still choose how to respond.
+## How we measure it
 
-We compare the number of shared followees among pairs with similar list sizes and check whether heavily followed accounts drive the pattern. Kitagawa describes the observed gap and the difference in crossing rates at comparable follow overlap. The snapshot is undated. Influence, homophily and shared environments can leave the same pattern. [Lecture eleven, pages twenty to twenty-three](../../UZH_master_materials/UZH_modules/Network%20Science/materials/Session%2011/L11_Social_Networks_2026-handout.pdf)
+For a reactor and an author, we count the accounts both of them follow, leaving out their direct link. We turn that count into a percentile among pairs with similar follow-list sizes, because two people who follow thousands of accounts overlap by chance. Within each post we take the mean percentile of repliers minus that of reposters, then average over posts with equal weight. Holding the post fixed keeps the author and the content the same.
 
-## Nicola on stance and conversation coding
+We show the result in two tiers: all reactors, and only reactors with no direct follow link to the author in either direction. The second tier answers the objection that reposters simply follow the author. The general English sample is matched on month, engagement and the author's follower count. If too few posts match well, that comparison is reported as exploratory.
 
-We look for an account’s position on an immediate ceasefire in Gaza or continued international military assistance to Ukraine. Sympathy for Ukrainian civilians alone leaves the policy position unclear. Independent coders use posts set aside for stance, so the reactions counted in the network stay separate from the evidence used to assign sides.
+## Data
 
-Claudio and I independently code the full pilot and development reliability sets. I also code development training and the descriptive topicality audit. Harry reviews the hand traces. For final stance validation and the replies and quotes we read for RQ2, I code all the sampled rows and Claudio independently codes a stratified half. We’ll rank bridge accounts by low-overlap partners on one set of links and test concentration on a separate set. We welcome feedback on how clearly the design distinguishes the two estimands and their limitations.
+We use the Failla–Rossetti Bluesky archive from February 2023 to March 2024, with a follow snapshot from around March 2024. In the common cohort, 11,984 Israel–Palestine posts have at least one measurable reply and repost, and 3,973 also have a quote. For Russia–Ukraine the counts are 4,793 and 1,264.
+
+![Incoming and outgoing event degrees by interaction layer in the Israel–Palestine common cohort](../figures/network_degree_israel_palestine.png)
+
+As pre-outcome context, the layers differ structurally. In the 3,177-account cohort prepared for the stance design, about 26% of distinct reply ties are reciprocated, compared with 7% for reposts and 2% for quotes, and incoming reposts have a long tail. We will redraw this figure on the follow-based cohort.
+
+## What is new
+
+The closest study, Failla, Mesina and Rossetti (2026), measures how far Bluesky interactions reach in the follow network for February to September 2023. They pool reaction types when measuring reach, work at the user–author pair level, study no political topics, and do not test bridging accounts on held-out data. We compare reaction types on the same post, contrast political and general posts, and test bridging on held-out pairs.
+
+### Questions for the instructor
+
+- Is the matched general English sample a sensible comparison, or would you prefer filtering out US politics as well?
+- Is this scope sufficient for the project, given that a 2025 snapshot would only be an optional extension?
+- Can we use the pinned archive for the course while the publisher's licence field is empty?
+- Does today's check-in count as our first checkpoint, and which session should we use for the second? [CP1 decisions](cp1_decisions_to_ask.md)

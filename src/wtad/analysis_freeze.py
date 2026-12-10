@@ -37,6 +37,11 @@ def has_frozen_marker(contents: str) -> bool:
     return False
 
 
+def require_g2_freeze(plan, threshold_status):
+    if threshold_status != "frozen" or not has_frozen_marker(plan.read_text(encoding="utf-8-sig")):
+        raise ValueError("Freeze the analysis plan and G2 decision rules before issuing a verdict")
+
+
 def require_topic_decision(contents, topic=None):
     """Resolve the topic from Harry's dated blinded decision."""
     if follow_only_topic(contents) is not None:

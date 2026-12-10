@@ -18,8 +18,8 @@ HASH_CLASSES = ("match", "original_hash_unavailable", "carried_hash_unavailable"
                 "other_text_difference")
 
 
-def write_csv(path, fields, rows):
-    with path.open("w", encoding="utf-8-sig", newline="") as stream:
+def write_csv(path, fields, rows, *, encoding="utf-8-sig"):
+    with path.open("w", encoding=encoding, newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
         writer.writerows(rows)

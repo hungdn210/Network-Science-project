@@ -7,6 +7,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+from .coding_roster import INTAKE_STAGES
 from .config import PROJECT_ROOT, load_paths, load_project
 
 ANALYSIS_TARGETS = ("core", "supporting", "figures", "all")
@@ -50,6 +51,8 @@ def main(argv: list[str] | None = None) -> int:
     dry_run.add_argument("--topic", choices=topics, required=True)
     dry_run.add_argument("--random-labels", action="store_true", required=True)
     dry_run.add_argument("--seed", type=int, required=True)
+    network = subcommands.add_parser("network-description", help="Describe the interaction layers with non-stance aggregates")
+    network.add_argument("--topic", choices=topics, required=True)
     subcommands.add_parser("results-manifest", help="Write provenance and SHA-256 for public result artifacts")
     report = subcommands.add_parser("check-report", help="Verify numeric result citations in Markdown or LaTeX")
     report.add_argument("source", type=Path)
@@ -101,6 +104,10 @@ def main(argv: list[str] | None = None) -> int:
     outboxes = subcommands.add_parser("coding-outboxes", help="Build the private coder outboxes and inbox folders")
     outboxes.add_argument("--require-initial", action="store_true",
                           help="Require both topics' pilot, development, topicality and hand-trace templates")
+    intake = subcommands.add_parser("intake", help="Validate and archive coding returns in the private inbox")
+    intake.add_argument("--person", required=True)
+    intake.add_argument("--stage", choices=INTAKE_STAGES)
+    intake.add_argument("--topic", choices=topics)
     fit = subcommands.add_parser("stance-fit", help="Propose thresholds using only completed development sheets")
     fit.add_argument("--topic", choices=topics, required=True)
     predict = subcommands.add_parser("stance-predict", help="Score the eligible users with frozen development cutoffs")
@@ -126,6 +133,12 @@ def main(argv: list[str] | None = None) -> int:
     gate.add_argument("--feasibility", type=Path, help="Blinded G2 feasibility JSON when development reliability passes")
     gate.add_argument("--thresholds", type=Path, default=PROJECT_ROOT / "config/stance_thresholds.toml",
                       help="Approved threshold TOML used for the predictions")
+    rehearsal = subcommands.add_parser("rehearse-g2", help="Run G2 with synthetic labels in private scratch storage")
+    rehearsal.add_argument("--source", type=Path, required=True, help="Read-only archive root")
+    rehearsal.add_argument("--workspace", type=Path, required=True,
+                           help="Empty or absent private directory outside repositories and the archive")
+    rehearsal.add_argument("--mode", choices=("pass", "fail"), default="pass")
+    rehearsal.add_argument("--keep", action="store_true", help="Retain the private rehearsal files")
     brief = subcommands.add_parser("cp1-brief", help="Write the aggregate-only CP1 handout")
     brief.add_argument("--results-dir", type=Path, help="Read published JSON from this directory")
     brief.add_argument("--demo", action="store_true", help="Use prefix aggregates and write a separate DEMO handout")
@@ -145,6 +158,10 @@ def main(argv: list[str] | None = None) -> int:
             command.add_argument("--workers", type=int, choices=range(1, 7), metavar="N",
                                  help="Use 1 to 6 extraction workers (default in config/pass1.toml).")
     args = parser.parse_args(invocation)
+    if args.target == "rehearse-g2":
+        from .g2_rehearsal import rehearse
+
+        return rehearse(args.source, args.workspace, args.mode, keep=args.keep)
     if args.target in {"rebuild-check", "package"}:
         try:
             if args.target == "rebuild-check":
@@ -164,6 +181,14 @@ def main(argv: list[str] | None = None) -> int:
         except Exception:
             # Keep failure output independent of data and intermediate results.
             parser.exit(1, "dry-run: failed to complete the blinded workload. Check the private Pass 2 interfaces and environment.\n")
+        return 0
+    if args.target == "network-description":
+        from .network_description import run_network_description
+
+        try:
+            run_network_description(args.topic, project=PROJECT_ROOT)
+        except (OSError, ValueError, RuntimeError, KeyError, TypeError):
+            parser.exit(1, "network-description: expected full-archive Pass 2 interfaces with the allowed non-stance schema.\n")
         return 0
     if args.target in {"figures", "all"}:
         from . import production
@@ -274,6 +299,13 @@ def main(argv: list[str] | None = None) -> int:
         except (OSError, ValueError, RuntimeError, KeyError) as error:
             parser.exit(1, f"coding-outboxes: {error}\n")
         return 0
+    if args.target == "intake":
+        from .coding_intake import run_cli
+
+        try:
+            return run_cli(args.person, args.stage, args.topic)
+        except (OSError, ValueError, RuntimeError) as error:
+            parser.exit(1, f"intake: {error}\n")
     if args.target == "topicality-eval":
         from .topicality import run_cli
 

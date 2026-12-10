@@ -12,6 +12,8 @@ The archive represents Bluesky’s early adopters, and the topic frame requires 
 
 We measure each account’s position on a specific proposition from reserved evidence. Abstention narrows the binary-labelled cohort to accounts with assignable positions. Errors among predicted minority accounts can substantially change crossing estimates, so the plan checks minority precision separately against each coder.
 
+In the issued development sheets, identical texts under different post IDs could occupy multiple slots within the per-account cap and reduce the distinct evidence available for an account; this affected four development accounts, about one in fifty.
+
 In a stance analysis, one coder supplies the primary held-out references and reaction labels. An independent reliability half assesses agreement, with minority priority for the held-out stance draw and stratification for reaction coding. Disagreement and uncertainty outside the paired rows remain relevant to interpretation.
 
 Homophily, influence and a shared environment can produce the same crossing pattern in observational data. Matching on the target post and comparing pairs at similar follow overlap leave those explanations open. [@shalizi2011]

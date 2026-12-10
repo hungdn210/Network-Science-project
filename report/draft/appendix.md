@@ -38,11 +38,11 @@ All examples in the appendix are synthetic. [[PENDING: Harry’s post-pilot appr
 | Stage | Unit and strata per topic | Allocation and coding |
 | --- | --- | --- |
 | Pilot | Reserved posts in opposition, support and other cue strata. Opposition takes precedence. | Draw up to 20{{cfg:stance.pilot_size}}. Allocate twice as many slots per cue as for other posts and redistribute unused slots. Both coders work independently. |
-| Development | Up to 100{{cfg:stance.development_size}} accounts by topical activity tercile with seeded ties. | Allocate by seeded rotation. Randomly draw 60{{cfg:project.thresholds.minimum_development_reliability_users}} development accounts for both coders. Nicola codes the remainder. |
+| Development | Up to 100{{cfg:stance.development_size}} accounts by topical activity tercile with seeded ties. | Exclude pilot authors from both topics. Allocate by seeded rotation. Randomly draw 60{{cfg:project.thresholds.minimum_development_reliability_users}} development accounts for both coders. Nicola codes the remainder. |
 | Held-out phase one | Up to 200{{cfg:stance.heldout_size}} accounts by predicted A/B/insufficient, inside or outside inclusive midpoint ±0.10{{cfg:stance.unclear_half_width}}, and activity tercile. | Exclude pilot authors and development users from both topics. Use seeded rotation. Nicola codes every row. |
 | Held-out phase two | Prioritise predicted minority strata, or both sides on a common-cohort tie. | Claudio codes half, rounded up. Fill spare slots proportionally from other strata. If priority rows exceed the quota, allocate proportionally within priority strata and give others zero probability. |
 
-Draw without replacement within strata using seed 20261206{{cfg:stance.seed|0}} with topic and stage substreams. Show up to 12{{cfg:stance.evidence_cap|0}} unique reserved texts in post-ID order and report capped users and omissions. Shuffle blind copies separately, use different display IDs and mask predictions, strata, paired membership and network positions. Archive originals before discussion and store adjudication separately.
+Draw without replacement within strata using seed 20261206{{cfg:stance.seed|0}} with topic and stage substreams. Apply the per-account cap of 12{{cfg:stance.evidence_cap|0}} in post-ID order. The issued development sheets cap reserved post IDs. Held-out and supplementary verification sheets apply the cap after merging identical raw texts within an account, keeping the lowest post ID. Report capped users and omissions. Shuffle blind copies separately, use different display IDs and mask predictions, strata, paired membership and network positions. Archive originals before discussion and store adjudication separately.
 
 | Model stage | Procedure |
 | --- | --- |

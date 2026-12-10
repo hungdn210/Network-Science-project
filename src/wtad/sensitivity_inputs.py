@@ -99,7 +99,7 @@ def _archive_inputs(inputs, source, paths, coding, project):
                 model, inputs.cutoffs = _frozen_model(coding, source.topic, evidence, model_settings, threshold_config)
                 users = [user for user in evidence.users() if user.count]
                 inputs.probabilities = {row["user"]: row["probability_a"] for row in predict_users(
-                    model, inputs.cutoffs, evidence.posts(users, cap=model_settings.evidence_cap))}
+                    model, inputs.cutoffs, evidence.capped_distinct_posts(users, model_settings.evidence_cap))}
                 inputs.broad = _broad_population(db, settings, late_start, source.topic, scratch,
                                                 evidence, model, inputs.cutoffs, model_settings.evidence_cap)
 
@@ -122,8 +122,8 @@ def _broad_population(db, settings, late_start, topic, scratch, evidence, model,
     db.execute("""CREATE OR REPLACE TEMP TABLE stance_users AS
         SELECT "user", authored_topical_posts AS activity, evidence_posts AS n, evidence_post_ids AS ids
         FROM read_parquet(?)""", [str(users)])
-    scored = predict_users(model, cutoffs, evidence.posts(
-        [user for user in evidence.users() if user.count >= settings.primary_threshold], cap=cap))
+    scored = predict_users(model, cutoffs, evidence.capped_distinct_posts(
+        [user for user in evidence.users() if user.count >= settings.primary_threshold], cap))
     return list(parquet_rows(interactions, EDGE_COLUMNS)), list(scored)
 
 
