@@ -52,6 +52,8 @@ def main(argv: list[str] | None = None) -> int:
     follow_null = subcommands.add_parser("follow-null", help="Run the fixed-degree follow null for RQ1")
     follow_null.add_argument("--topic", required=True, choices=topics)
     follow_null.add_argument("--pilot", action="store_true", help="Time two draws per chain without estimating the gap")
+    exploratory = subcommands.add_parser("follow-exploratory", help="Run exploratory follow-only RQ1 and RQ2 checks")
+    exploratory.add_argument("--topic", required=True, choices=topics)
     dry_run = subcommands.add_parser("dry-run", help="Time production stages using only random labels")
     dry_run.add_argument("--topic", choices=topics, required=True)
     dry_run.add_argument("--random-labels", action="store_true", required=True)
@@ -254,13 +256,19 @@ def main(argv: list[str] | None = None) -> int:
         except (OSError, ValueError, RuntimeError, KeyError, DuckDBError) as error:
             parser.exit(1, f"{args.target}: {error}\n")
         return 0
-    if args.target in {"core", "follow-only", "kappa-validation", "results-manifest", "check-report", "supporting"}:
+    if args.target in {"core", "follow-only", "follow-exploratory", "kappa-validation", "results-manifest",
+                       "check-report", "supporting"}:
         command = subprocess.list2cmdline(["python", "-m", "wtad", *invocation])
         try:
             if args.target == "follow-only":
                 from .follow_only import run_follow_only
 
                 run_follow_only(args.topic, project=PROJECT_ROOT, command=command)
+                return 0
+            if args.target == "follow-exploratory":
+                from .follow_exploratory import run_follow_exploratory
+
+                run_follow_exploratory(args.topic, project=PROJECT_ROOT, command=command)
                 return 0
             if args.target == "core":
                 from .core import run_core
