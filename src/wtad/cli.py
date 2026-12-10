@@ -52,6 +52,8 @@ def main(argv: list[str] | None = None) -> int:
     follow_null = subcommands.add_parser("follow-null", help="Run the fixed-degree follow null for RQ1")
     follow_null.add_argument("--topic", required=True, choices=topics)
     follow_null.add_argument("--pilot", action="store_true", help="Time two draws per chain without estimating the gap")
+    exploratory_null = subcommands.add_parser("follow-null-exploratory", help="Replay the follow null for exploratory RQ1 contrasts")
+    exploratory_null.add_argument("--topic", required=True, choices=topics)
     exploratory = subcommands.add_parser("follow-exploratory", help="Run exploratory follow-only RQ1 and RQ2 checks")
     exploratory.add_argument("--topic", required=True, choices=topics)
     dry_run = subcommands.add_parser("dry-run", help="Time production stages using only random labels")
@@ -235,6 +237,14 @@ def main(argv: list[str] | None = None) -> int:
             print(run_follow_null(args.topic, project=PROJECT_ROOT, pilot=args.pilot))
         except (OSError, ValueError, RuntimeError, KeyError) as error:
             parser.exit(1, f"follow-null: {error}\n")
+        return 0
+    if args.target == "follow-null-exploratory":
+        from .follow_null_exploratory import run_follow_null_exploratory
+
+        try:
+            print(run_follow_null_exploratory(args.topic, project=PROJECT_ROOT))
+        except (OSError, ValueError, RuntimeError, KeyError) as error:
+            parser.exit(1, f"follow-null-exploratory: {error}\n")
         return 0
     if args.target in {"follow-index", "proximity"}:
         import json

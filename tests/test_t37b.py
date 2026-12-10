@@ -1,5 +1,6 @@
 import json
 import re
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -159,7 +160,8 @@ def test_weighting_against_hand_calculations():
                 a, b = account_base + actor, account_base + author
                 edges[layer].append(Interaction(a, b, layer, post_base + post))
                 scores[a, b] = ("far" if percentile <= .5 else "near", percentile) if percentile is not None else (None, None)
-    result = exploratory._rq1(IP, edges, scores, {"estimate": 13.75, "posts": 4, "authors": 2})
+    index = SimpleNamespace(users=np.array([], dtype=np.uint32))
+    result = exploratory._rq1(IP, edges, scores, {"estimate": 13.75, "posts": 4, "authors": 2}, index)
     post = result["equal_post_weights"]
     assert post["estimate"] == pytest.approx(100 * (.8 + .4 - .1 - .55) / 4)
     assert post["author_bootstrap_pp"]["interval95"] == pytest.approx([-32.5, 60])

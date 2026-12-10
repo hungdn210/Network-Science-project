@@ -11,13 +11,16 @@ import numpy as np
 from . import analysis_freeze, rq3
 from .analysis_inputs import require_retained_interfaces
 from .config import PROJECT_ROOT, load_paths
-from .follow_only import BRIDGE_LIMIT, DRAWS, ROLES, SEED as BOOTSTRAP_SEED, _matched_posts, _scored_posts
+from .follow_index import FollowIndex, private_directory
+from .follow_only import (
+    BRIDGE_LIMIT, DRAWS, ROLES, SEED as BOOTSTRAP_SEED, _direct_links, _filter_posts, _matched_posts, _scored_posts,
+)
 from .inference import _bootstrap_totals, interval_summary
 from .pass1_state import write_json
 from .proximity import PRIMARY, pair_strata, require_proximity, retained_edges
 from .results_manifest import generation_record
 from .rq1 import LAYERS, cohort_variants, difference, distinct_pairs, induce, share
-from .rq2_decomposition import _post_differences
+from .rq2_decomposition import _post_differences, _post_gap
 
 SEED = 20261211
 PERMUTATIONS = 500
@@ -225,6 +228,19 @@ def _reactor_weighted(posts, authors, percentile, stream):
     }
 
 
+def _post_fixed_effect(posts, authors, gaps, stream):
+    totals = defaultdict(lambda: np.zeros((2, 1)))
+    for post, gap in gaps:
+        r, s = (len(posts[post][layer]) for layer in REACTIONS)
+        weight = r * s / (r + s)
+        totals[authors[post]] += [[weight * gap], [weight]]
+    numerator, denominator = sum(totals.values(), np.zeros((2, 1))).ravel()
+    return {
+        "estimate": share(100 * float(numerator), float(denominator)), "units": "percentile points",
+        "posts": len(gaps), "authors": len(totals), "author_bootstrap_pp": _bootstrap(totals, stream),
+    }
+
+
 def _pair_weighted(edges, percentiles):
     values = {layer: [percentiles[pair] for pair in sorted(distinct_pairs(edges[layer])) if pair in percentiles]
               for layer in REACTIONS}
@@ -232,7 +248,7 @@ def _pair_weighted(edges, percentiles):
     return {"estimate": difference(*means), "scored_pairs": {layer: len(scores) for layer, scores in values.items()}}
 
 
-def _rq1(topic, edges, scores, published):
+def _rq1(topic, edges, scores, published, index):
     scores = {pair: values for pair, values in scores.items() if values[1] is not None}
     authors, scored = _scored_posts(edges, scores)
     posts = _matched_posts(scored)
@@ -246,6 +262,18 @@ def _rq1(topic, edges, scores, published):
     if not agrees or any(equal_posts[key] != published[key] for key in ("posts", "authors")):
         raise RuntimeError("The equal-post estimate or support differs from the published primary result.")
 
+    links = _direct_links(index, posts)
+
+    def linked(pair):
+        return any(links[pair])
+
+    direct = _post_weighted([(authors[post], gap) for post, gap in _post_differences(posts, *REACTIONS, linked)],
+                            f"{topic}.direct_link_same_post")
+    means = _post_gap(posts, *REACTIONS, linked)["layers"]
+    direct.update(units="percentage points", layer_means={layer: None if mean is None else 100 * mean
+                                                         for layer, mean in means.items()})
+    linked_posts = _filter_posts(posts, linked)
+    linked_gaps = [(authors[post], gap) for post, gap in _post_differences(linked_posts, *REACTIONS, percentile)]
     bands = {name: [] for name, _ in REACTOR_BANDS}
     for post, gap in gaps:
         count = sum(len(posts[post][layer]) for layer in REACTIONS)
@@ -256,6 +284,9 @@ def _rq1(topic, edges, scores, published):
         "equal_reactor_weights": _reactor_weighted(posts, authors, percentile, f"{topic}.reactor_weights"),
         "by_scored_reactors": {band: _post_weighted(rows, f"{topic}.reactors.{band}") for band, rows in bands.items()},
         "distinct_cohort_pairs": _pair_weighted(edges, percentiles),
+        "post_fixed_effect": _post_fixed_effect(posts, authors, gaps, f"{topic}.post_fixed_effect"),
+        "direct_link_same_post": direct,
+        "linked_pairs_only": _post_weighted(linked_gaps, f"{topic}.linked_pairs_only") | {"units": "percentile points"},
     }
 
 
@@ -271,7 +302,8 @@ def run_follow_exploratory(topic, *, project=PROJECT_ROOT, command=None):
     induced, cohort = induce(edges, common), common["reply"]
     results = project / "results"
     main = (results / f"follow_only_{topic}.json").read_bytes()
-    rq1 = _rq1(topic, induced, scores, json.loads(main)["rq1"]["primary"])
+    index = FollowIndex(private_directory(paths, project) / "index")
+    rq1 = _rq1(topic, induced, scores, json.loads(main)["rq1"]["primary"], index)
     rq2 = _rq2(induced, cohort, scores)
     generation = generation_record(
         project, command or f"python -m wtad follow-exploratory --topic {topic}",

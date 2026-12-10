@@ -1,0 +1,483 @@
+{
+  "common_cohort_accounts": 7222,
+  "generation": {
+    "config_files": {
+      "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27"
+    },
+    "config_sha256": "548dc04b178e4df0614415c88d1d78fa5a0218ad4632a756b83d0d0b261853c2",
+    "follow_only_sha256": "b304e4f14eef52d4e0df579bc925bfe611d6642991599970b6fe620d39b695c5",
+    "generating_command": "python -m wtad follow-exploratory --topic israel_palestine",
+    "pass1_reuse_key": "90a2e007885ad41fe2c6e642cc902e8620dd1e6ec08b9f0e4cfde2412c8043cb",
+    "pass2_manifest_sha256": "479517621beb4295484fc600451c1f2808ac62b281ee1d4a5a17c89d5738c0c6",
+    "plan_sha256": "c7c8d7a8f9e7343b9c5c95900653f7cdb186c055ab062e3cacb3e7e450a92d49",
+    "proximity_sha256": "609eaa064ad7e81dfd59f4e5c02ae9df1ad806032bc9b257266200aec01d24bb"
+  },
+  "role": "primary",
+  "rq1": {
+    "bootstrap_seed": 20261210,
+    "by_scored_reactors": {
+      "2": {
+        "author_bootstrap_pp": {
+          "defined_draws": 999,
+          "draws": 999,
+          "interval95": [
+            -4.278595919459102,
+            -1.7534195252005638
+          ],
+          "median": -2.9120992673192814
+        },
+        "authors": 1333,
+        "estimate": -2.973795845465517,
+        "posts": 2910
+      },
+      "3-5": {
+        "author_bootstrap_pp": {
+          "defined_draws": 999,
+          "draws": 999,
+          "interval95": [
+            -2.3091236102280126,
+            -0.1595639092334348
+          ],
+          "median": -1.1497804632799755
+        },
+        "authors": 1352,
+        "estimate": -1.2022980900774547,
+        "posts": 3796
+      },
+      "6-20": {
+        "author_bootstrap_pp": {
+          "defined_draws": 999,
+          "draws": 999,
+          "interval95": [
+            -0.06983917439517225,
+            1.4982449000115396
+          ],
+          "median": 0.7350779351594551
+        },
+        "authors": 1071,
+        "estimate": 0.7432179739779707,
+        "posts": 3824
+      },
+      "more_than_20": {
+        "author_bootstrap_pp": {
+          "defined_draws": 999,
+          "draws": 999,
+          "interval95": [
+            -0.4725800018199352,
+            1.260341960358652
+          ],
+          "median": 0.36036338463824225
+        },
+        "authors": 473,
+        "estimate": 0.35105127999241087,
+        "posts": 1454
+      }
+    },
+    "distinct_cohort_pairs": {
+      "estimate": 3.4568221821484073,
+      "scored_pairs": {
+        "reply": 37127,
+        "repost": 115347
+      }
+    },
+    "equal_post_weights": {
+      "author_bootstrap_pp": {
+        "defined_draws": 999,
+        "draws": 999,
+        "interval95": [
+          -1.5954480065980645,
+          -0.07089613178042849
+        ],
+        "median": -0.7941769843196129
+      },
+      "authors": 2519,
+      "estimate": -0.8231955412748622,
+      "posts": 11984
+    },
+    "equal_reactor_weights": {
+      "author_bootstrap_pp": {
+        "defined_draws": 999,
+        "draws": 999,
+        "interval95": [
+          3.281716405007888,
+          5.727730416542453
+        ],
+        "median": 4.512693470347118
+      },
+      "estimate": 4.515274731887288,
+      "scored_reactors": {
+        "reply": 23637,
+        "repost": 111688
+      }
+    },
+    "units": "percentile points"
+  },
+  "rq2": {
+    "concentration": {
+      "all_scored": {
+        "both_roles": {
+          "accounts": 7222,
+          "gini": 0.6775947651351727,
+          "top_share": [
+            0.19442442354457826,
+            0.5617591046262929
+          ]
+        },
+        "links": 170655
+      },
+      "high_overlap": {
+        "both_roles": {
+          "accounts": 7222,
+          "gini": 0.7141803551807612,
+          "top_share": [
+            0.2030275386282,
+            0.5888192029192086
+          ]
+        },
+        "links": 87695
+      },
+      "low_overlap": {
+        "both_roles": {
+          "accounts": 7222,
+          "gini": 0.7056502341233672,
+          "top_share": [
+            0.21299421407907426,
+            0.5877169720347155
+          ]
+        },
+        "links": 82960
+      },
+      "top_percent": [
+        1,
+        10
+      ]
+    },
+    "fold_orders": [
+      {
+        "evaluation_fold": 2,
+        "held_out_links": {
+          "high_overlap": 44084,
+          "low_overlap": 41454
+        },
+        "persistence": {
+          "accounts": 4242,
+          "shuffle": {
+            "defined_draws": 500,
+            "draws": 500,
+            "interval95": [
+              -0.030712699739845382,
+              0.030104643081846273
+            ],
+            "mean": -0.0008709486759231886
+          },
+          "spearman": 0.783365055370274
+        },
+        "removal_curve": [
+          {
+            "high_overlap": {
+              "high_degree_retained_share": 0.6344932401778423,
+              "targeted_retained_share": 0.7128890300335723
+            },
+            "low_overlap": {
+              "high_degree_retained_share": 0.6169730303468905,
+              "targeted_minus_high_degree": {
+                "observed": -0.024557340666763183,
+                "shuffle": {
+                  "defined_draws": 500,
+                  "draws": 500,
+                  "interval95": [
+                    0.0006131391484760218,
+                    0.005928011721198892
+                  ],
+                  "mean": 0.002991783366762463
+                }
+              },
+              "targeted_retained_share": 0.5924156896801274,
+              "targeted_shuffle": {
+                "defined_draws": 500,
+                "draws": 500,
+                "interval95": [
+                  0.6246242153682765,
+                  0.6334225803590645
+                ],
+                "mean": 0.6290900609072559
+              }
+            },
+            "removed_count": 73,
+            "removed_percent": 1
+          },
+          {
+            "high_overlap": {
+              "high_degree_retained_share": 0.49047273387169943,
+              "targeted_retained_share": 0.5830460030850195
+            },
+            "low_overlap": {
+              "high_degree_retained_share": 0.47599749119505963,
+              "targeted_minus_high_degree": {
+                "observed": -0.0227963525835867,
+                "shuffle": {
+                  "defined_draws": 500,
+                  "draws": 500,
+                  "interval95": [
+                    0.00015004211995511832,
+                    0.0055130767625293335
+                  ],
+                  "mean": 0.002553295474059332
+                }
+              },
+              "targeted_retained_share": 0.45320113861147293,
+              "targeted_shuffle": {
+                "defined_draws": 500,
+                "draws": 500,
+                "interval95": [
+                  0.4819578350893665,
+                  0.49059172413788354
+                ],
+                "mean": 0.48604191111870565
+              }
+            },
+            "removed_count": 145,
+            "removed_percent": 2
+          },
+          {
+            "high_overlap": {
+              "high_degree_retained_share": 0.30677796933127666,
+              "targeted_retained_share": 0.3761228563651211
+            },
+            "low_overlap": {
+              "high_degree_retained_share": 0.27555845033048676,
+              "targeted_minus_high_degree": {
+                "observed": -0.014908090895932813,
+                "shuffle": {
+                  "defined_draws": 500,
+                  "draws": 500,
+                  "interval95": [
+                    -0.0017968468115146157,
+                    0.00328797812054325
+                  ],
+                  "mean": 0.0007862147982481735
+                }
+              },
+              "targeted_retained_share": 0.26065035943455395,
+              "targeted_shuffle": {
+                "defined_draws": 500,
+                "draws": 500,
+                "interval95": [
+                  0.2884312654781484,
+                  0.29655552959968196
+                ],
+                "mean": 0.2925674703631747
+              }
+            },
+            "removed_count": 362,
+            "removed_percent": 5
+          },
+          {
+            "high_overlap": {
+              "high_degree_retained_share": 0.17389529080845656,
+              "targeted_retained_share": 0.2277016604663824
+            },
+            "low_overlap": {
+              "high_degree_retained_share": 0.15549766005693055,
+              "targeted_minus_high_degree": {
+                "observed": -0.017537511458484034,
+                "shuffle": {
+                  "defined_draws": 500,
+                  "draws": 500,
+                  "interval95": [
+                    -0.0006918978295755912,
+                    0.0039118521597430005
+                  ],
+                  "mean": 0.0014144327174235951
+                }
+              },
+              "targeted_retained_share": 0.13796014859844652,
+              "targeted_shuffle": {
+                "defined_draws": 500,
+                "draws": 500,
+                "interval95": [
+                  0.1628819931769726,
+                  0.16996309212559219
+                ],
+                "mean": 0.1664288505286275
+              }
+            },
+            "removed_count": 723,
+            "removed_percent": 10
+          }
+        ],
+        "training_fold": 1
+      },
+      {
+        "evaluation_fold": 1,
+        "held_out_links": {
+          "high_overlap": 43611,
+          "low_overlap": 41506
+        },
+        "persistence": {
+          "accounts": 4242,
+          "shuffle": {
+            "defined_draws": 500,
+            "draws": 500,
+            "interval95": [
+              -0.030409909466341513,
+              0.03390854354893792
+            ],
+            "mean": 0.0005905314431794557
+          },
+          "spearman": 0.783365055370274
+        },
+        "removal_curve": [
+          {
+            "high_overlap": {
+              "high_degree_retained_share": 0.6399302928160326,
+              "targeted_retained_share": 0.7126183760977736
+            },
+            "low_overlap": {
+              "high_degree_retained_share": 0.6133089191924059,
+              "targeted_minus_high_degree": {
+                "observed": -0.022960535826145656,
+                "shuffle": {
+                  "defined_draws": 500,
+                  "draws": 500,
+                  "interval95": [
+                    -0.0018375254665900786,
+                    0.0031457290142002186
+                  ],
+                  "mean": 0.000829673078313858
+                }
+              },
+              "targeted_retained_share": 0.5903483833662603,
+              "targeted_shuffle": {
+                "defined_draws": 500,
+                "draws": 500,
+                "interval95": [
+                  0.6237146792943304,
+                  0.6316090842354889
+                ],
+                "mean": 0.6277562442646992
+              }
+            },
+            "removed_count": 73,
+            "removed_percent": 1
+          },
+          {
+            "high_overlap": {
+              "high_degree_retained_share": 0.49352227648987645,
+              "targeted_retained_share": 0.5786384169131641
+            },
+            "low_overlap": {
+              "high_degree_retained_share": 0.47458198814629216,
+              "targeted_minus_high_degree": {
+                "observed": -0.028863296872741362,
+                "shuffle": {
+                  "defined_draws": 500,
+                  "draws": 500,
+                  "interval95": [
+                    -0.0017025353650067133,
+                    0.0031534971155104652
+                  ],
+                  "mean": 0.000464804666337149
+                }
+              },
+              "targeted_retained_share": 0.4457186912735508,
+              "targeted_shuffle": {
+                "defined_draws": 500,
+                "draws": 500,
+                "interval95": [
+                  0.480588150940271,
+                  0.4888008014524075
+                ],
+                "mean": 0.48472871812950086
+              }
+            },
+            "removed_count": 145,
+            "removed_percent": 2
+          },
+          {
+            "high_overlap": {
+              "high_degree_retained_share": 0.31102244846483684,
+              "targeted_retained_share": 0.39212583981105686
+            },
+            "low_overlap": {
+              "high_degree_retained_share": 0.2732376042018021,
+              "targeted_minus_high_degree": {
+                "observed": -0.010649062786103114,
+                "shuffle": {
+                  "defined_draws": 500,
+                  "draws": 500,
+                  "interval95": [
+                    -0.0019614806859787697,
+                    0.0032497393075531455
+                  ],
+                  "mean": 0.000674241814752398
+                }
+              },
+              "targeted_retained_share": 0.262588541415699,
+              "targeted_shuffle": {
+                "defined_draws": 500,
+                "draws": 500,
+                "interval95": [
+                  0.2890982404620185,
+                  0.29682130978010407
+                ],
+                "mean": 0.2932554096093615
+              }
+            },
+            "removed_count": 362,
+            "removed_percent": 5
+          },
+          {
+            "high_overlap": {
+              "high_degree_retained_share": 0.17853293893742406,
+              "targeted_retained_share": 0.23746302538350417
+            },
+            "low_overlap": {
+              "high_degree_retained_share": 0.1510384040861562,
+              "targeted_minus_high_degree": {
+                "observed": -0.014142533609598607,
+                "shuffle": {
+                  "defined_draws": 500,
+                  "draws": 500,
+                  "interval95": [
+                    0.00011608998522630587,
+                    0.004846322446346568
+                  ],
+                  "mean": 0.0023817474743367656
+                }
+              },
+              "targeted_retained_share": 0.1368958704765576,
+              "targeted_shuffle": {
+                "defined_draws": 500,
+                "draws": 500,
+                "interval95": [
+                  0.16383790197952977,
+                  0.1707561581968469
+                ],
+                "mean": 0.16739030573663738
+              }
+            },
+            "removed_count": 723,
+            "removed_percent": 10
+          }
+        ],
+        "training_fold": 2
+      }
+    ],
+    "fold_seed": 20261212,
+    "interpretation": "One follow list enters every pair of an account. An unusual list for its size can produce low overlap with many partners in both folds. Persistence describes the account's position in the follow network. The analysis cannot establish whether the account chooses to reach across groups.",
+    "layers": [
+      "repost",
+      "reply",
+      "quote"
+    ],
+    "link_unit": "distinct directed actor\u2013target pair per selected layer",
+    "low_overlap_unordered_pairs": 74720,
+    "persistence_min_scored_partners_per_fold": 5,
+    "scored_unordered_pairs": 147601,
+    "shuffle_seed": 20261211
+  },
+  "status": "exploratory",
+  "synthetic": false,
+  "topic": "israel_palestine"
+}
