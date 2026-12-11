@@ -68,6 +68,11 @@ def main(argv: list[str] | None = None) -> int:
     exploratory_null = subcommands.add_parser("follow-null-exploratory", help="Replay the follow null for exploratory RQ1 contrasts")
     exploratory_null.add_argument("--topic", required=True, choices=topics)
     exploratory_null.add_argument("--population", choices=("cohort", "all"), default="cohort")
+    subcommands.add_parser("comparison-extract", help="Extract private comparison posts and reactions")
+    for target, help_text in (("comparison", "Compare retained topic posts with other English posts"),
+                              ("comparison-null", "Run the fixed-degree follow null for paired comparison posts"),
+                              ("period-split", "Compare topic posts before and from 6 February 2024")):
+        subcommands.add_parser(target, help=help_text).add_argument("--topic", required=True, choices=topics)
     exploratory = subcommands.add_parser("follow-exploratory", help="Run exploratory follow-only RQ1 and RQ2 checks")
     exploratory.add_argument("--topic", required=True, choices=topics)
     bridge_matched = subcommands.add_parser("follow-bridge-matched", help="Compare distant partner shares within training degree bins")
@@ -309,6 +314,24 @@ def main(argv: list[str] | None = None) -> int:
             print(run_follow_null_exploratory(args.topic, population=args.population, project=PROJECT_ROOT))
         except (OSError, ValueError, RuntimeError, KeyError) as error:
             parser.exit(1, f"follow-null-exploratory: {error}\n")
+        return 0
+    if args.target in {"comparison-extract", "comparison", "comparison-null", "period-split"}:
+        try:
+            if args.target == "comparison-extract":
+                from .comparison_extract import run_comparison_extract
+
+                output = run_comparison_extract(load_paths(PROJECT_ROOT), project=PROJECT_ROOT)
+                print(f"comparison-extract: wrote or reused comparison/{output.name}")
+            else:
+                if args.target == "comparison":
+                    from .comparison import run_comparison as run
+                elif args.target == "comparison-null":
+                    from .comparison_null import run_comparison_null as run
+                else:
+                    from .period_split import run_period_split as run
+                print(f"results/{run(args.topic, project=PROJECT_ROOT).name}")
+        except (OSError, ValueError, RuntimeError, KeyError) as error:
+            parser.exit(1, f"{args.target}: {error}\n")
         return 0
     if args.target == "follow-communities":
         from .follow_communities import run_follow_communities

@@ -1,0 +1,476 @@
+{
+  "all_accounts": {
+    "contrasts": {
+      "quote_minus_repost": {
+        "also_there": true,
+        "authors": {
+          "other_posts": 4787,
+          "topic": 2452
+        },
+        "balance": {
+          "author_followers": {
+            "other_posts_mean": 7.332351974676627,
+            "standardised_mean_difference": 0.00211703391891132,
+            "topic_mean": 7.335615768647778
+          },
+          "quote": {
+            "other_posts_mean": 0.9225093445993741,
+            "standardised_mean_difference": -0.002782445069493839,
+            "topic_mean": 0.9213241872403554
+          },
+          "reply": {
+            "other_posts_mean": 0.7624862409765688,
+            "standardised_mean_difference": -0.013136041050813348,
+            "topic_mean": 0.7520791704308366
+          },
+          "repost": {
+            "other_posts_mean": 2.206748815486016,
+            "standardised_mean_difference": 0.013535789484506277,
+            "topic_mean": 2.221813359307657
+          }
+        },
+        "balanced": true,
+        "difference": {
+          "ci95": [
+            0.24721244250097835,
+            2.0993559188182567
+          ],
+          "estimate": 1.1694450964336514
+        },
+        "differs": true,
+        "enough_pairs": true,
+        "layer_means": {
+          "other_posts": {
+            "quote": 55.369228084276,
+            "repost": 57.015911080272396
+          },
+          "topic": {
+            "quote": 50.91087779328664,
+            "repost": 51.38811569284937
+          }
+        },
+        "other_posts": {
+          "ci95": [
+            -2.1923443935456968,
+            -1.1002350401540724
+          ],
+          "estimate": -1.6466829959963876
+        },
+        "pairs_of_posts": 7779,
+        "topic": {
+          "ci95": [
+            -1.2483454301306072,
+            0.2903370789196612
+          ],
+          "estimate": -0.4772378995627361
+        }
+      },
+      "reply_minus_quote": {
+        "also_there": true,
+        "authors": {
+          "other_posts": 3782,
+          "topic": 2164
+        },
+        "balance": {
+          "author_followers": {
+            "other_posts_mean": 7.275685611644341,
+            "standardised_mean_difference": 0.0005299430756884067,
+            "topic_mean": 7.276652225598179
+          },
+          "quote": {
+            "other_posts_mean": 0.9672665319181863,
+            "standardised_mean_difference": 0.002090901846915979,
+            "topic_mean": 0.9682536500157193
+          },
+          "reply": {
+            "other_posts_mean": 1.2306632745045392,
+            "standardised_mean_difference": -0.021643701862144246,
+            "topic_mean": 1.2175329995333208
+          },
+          "repost": {
+            "other_posts_mean": 2.050902469923613,
+            "standardised_mean_difference": 0.00845768152876575,
+            "topic_mean": 2.0630428336373026
+          }
+        },
+        "balanced": true,
+        "difference": {
+          "ci95": [
+            -2.882550018023548,
+            -0.8404484395875683
+          ],
+          "estimate": -1.861270599757555
+        },
+        "differs": true,
+        "enough_pairs": true,
+        "layer_means": {
+          "other_posts": {
+            "quote": 54.77102027368932,
+            "reply": 58.452561867794664
+          },
+          "topic": {
+            "quote": 48.274676399690115,
+            "reply": 50.0949473940379
+          }
+        },
+        "other_posts": {
+          "ci95": [
+            2.9732837123466114,
+            4.423924815820839
+          ],
+          "estimate": 3.681541594105344
+        },
+        "pairs_of_posts": 5664,
+        "topic": {
+          "ci95": [
+            1.051620898893114,
+            2.6172985285619954
+          ],
+          "estimate": 1.8202709943477893
+        }
+      },
+      "reply_minus_repost": {
+        "also_there": false,
+        "authors": {
+          "other_posts": 10811,
+          "topic": 5310
+        },
+        "balance": {
+          "author_followers": {
+            "other_posts_mean": 7.018367039737004,
+            "standardised_mean_difference": 0.004866232461239236,
+            "topic_mean": 7.026013361799734
+          },
+          "quote": {
+            "other_posts_mean": 0.24377548006807356,
+            "standardised_mean_difference": 0.0006425040176533473,
+            "topic_mean": 0.2440965920854022
+          },
+          "reply": {
+            "other_posts_mean": 0.9930721247669221,
+            "standardised_mean_difference": -0.022422579192710814,
+            "topic_mean": 0.982882666087339
+          },
+          "repost": {
+            "other_posts_mean": 1.659760790048138,
+            "standardised_mean_difference": 0.004979773797820599,
+            "topic_mean": 1.6648342829432443
+          }
+        },
+        "balanced": true,
+        "difference": {
+          "ci95": [
+            -3.153657195539569,
+            -1.665512355058215
+          ],
+          "estimate": -2.4143460119338522
+        },
+        "differs": true,
+        "enough_pairs": true,
+        "layer_means": {
+          "other_posts": {
+            "reply": 62.11682076878152,
+            "repost": 60.03318036216968
+          },
+          "topic": {
+            "reply": 54.49077363214735,
+            "repost": 54.82147923746935
+          }
+        },
+        "other_posts": {
+          "ci95": [
+            1.7256915537322715,
+            2.4796384278662753
+          ],
+          "estimate": 2.0836404066118486
+        },
+        "pairs_of_posts": 19291,
+        "topic": {
+          "ci95": [
+            -0.9590761239268567,
+            0.31839719812860484
+          ],
+          "estimate": -0.33070560532200344
+        }
+      }
+    },
+    "eligible_topic_posts": 24684,
+    "paired": 23502,
+    "paired_posts_by_month": {
+      "other_posts": {
+        "2023-07": 50,
+        "2023-08": 45,
+        "2023-09": 73,
+        "2023-10": 6631,
+        "2023-11": 5112,
+        "2023-12": 3100,
+        "2024-01": 2916,
+        "2024-02": 3493,
+        "2024-03": 2082
+      },
+      "topic": {
+        "2023-07": 50,
+        "2023-08": 45,
+        "2023-09": 73,
+        "2023-10": 6631,
+        "2023-11": 5112,
+        "2023-12": 3100,
+        "2024-01": 2916,
+        "2024-02": 3493,
+        "2024-03": 2082
+      }
+    },
+    "unpaired": 1182
+  },
+  "bootstrap_draws": 999,
+  "generation": {
+    "comparison_manifest_sha256": "db849286e8a1067a710a985e0bb52d305def0f1c354ea501f141665e8edf8cf2",
+    "config_files": {
+      "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27"
+    },
+    "config_sha256": "548dc04b178e4df0614415c88d1d78fa5a0218ad4632a756b83d0d0b261853c2",
+    "generating_command": "python -m wtad comparison --topic israel_palestine",
+    "git": {
+      "branch": "main",
+      "diff_sha256": "18d6ca3f8e89a88cb48703a8832b3c09bb8d34d300181e0f8a05dab7cee0453a",
+      "dirty": true,
+      "head": null
+    },
+    "pass1_reuse_key": "90a2e007885ad41fe2c6e642cc902e8620dd1e6ec08b9f0e4cfde2412c8043cb",
+    "pass2_manifest_sha256": "479517621beb4295484fc600451c1f2808ac62b281ee1d4a5a17c89d5738c0c6",
+    "plan_sha256": "bcf70480958a8b338f905b537a3194746a806a8759635873499b9ec88fae7437",
+    "proximity_sha256": "609eaa064ad7e81dfd59f4e5c02ae9df1ad806032bc9b257266200aec01d24bb",
+    "utc_time": "2026-12-11T17:35:15.317902+00:00"
+  },
+  "same_authors": {
+    "contrasts": {
+      "quote_minus_repost": {
+        "also_there": true,
+        "authors": {
+          "other_posts": 935,
+          "topic": 935
+        },
+        "balance": {
+          "author_followers": {
+            "other_posts_mean": 8.275515664211401,
+            "standardised_mean_difference": 0.0,
+            "topic_mean": 8.275515664211401
+          },
+          "quote": {
+            "other_posts_mean": 0.9436755183615813,
+            "standardised_mean_difference": -0.006772090120199731,
+            "topic_mean": 0.9403338843456975
+          },
+          "reply": {
+            "other_posts_mean": 0.647964368741099,
+            "standardised_mean_difference": -0.006218834674823577,
+            "topic_mean": 0.6435384340926891
+          },
+          "repost": {
+            "other_posts_mean": 1.84472476488738,
+            "standardised_mean_difference": 0.015652028902808007,
+            "topic_mean": 1.8597062858742661
+          }
+        },
+        "balanced": true,
+        "difference": {
+          "ci95": [
+            -1.0882458937287136,
+            1.2404051302637051
+          ],
+          "estimate": 0.09738525287989575
+        },
+        "differs": false,
+        "enough_pairs": true,
+        "layer_means": {
+          "other_posts": {
+            "quote": 54.15093188260356,
+            "repost": 55.61815274454731
+          },
+          "topic": {
+            "quote": 52.18211743457751,
+            "repost": 53.55195304364136
+          }
+        },
+        "other_posts": {
+          "ci95": [
+            -2.3092411880939183,
+            -0.6785985297681126
+          ],
+          "estimate": -1.4672208619437448
+        },
+        "pairs_of_posts": 3821,
+        "topic": {
+          "ci95": [
+            -2.3821362009438665,
+            -0.4513136305566246
+          ],
+          "estimate": -1.369835609063849
+        }
+      },
+      "reply_minus_quote": {
+        "also_there": true,
+        "authors": {
+          "other_posts": 764,
+          "topic": 764
+        },
+        "balance": {
+          "author_followers": {
+            "other_posts_mean": 8.382300740762162,
+            "standardised_mean_difference": 0.0,
+            "topic_mean": 8.382300740762162
+          },
+          "quote": {
+            "other_posts_mean": 1.0181931289356445,
+            "standardised_mean_difference": -0.007465223193812212,
+            "topic_mean": 1.0139995482796564
+          },
+          "reply": {
+            "other_posts_mean": 1.1221047275540696,
+            "standardised_mean_difference": -0.013424560438302003,
+            "topic_mean": 1.1151181960922378
+          },
+          "repost": {
+            "other_posts_mean": 1.7320421123008232,
+            "standardised_mean_difference": 0.011904147801288605,
+            "topic_mean": 1.7469465341515082
+          }
+        },
+        "balanced": true,
+        "difference": {
+          "ci95": [
+            -0.9887315554151335,
+            1.838901511519637
+          ],
+          "estimate": 0.42708833645055133
+        },
+        "differs": false,
+        "enough_pairs": true,
+        "layer_means": {
+          "other_posts": {
+            "quote": 52.629863842396375,
+            "reply": 55.01532669913989
+          },
+          "topic": {
+            "quote": 49.81921920392554,
+            "reply": 52.6317703971196
+          }
+        },
+        "other_posts": {
+          "ci95": [
+            1.2871290308914056,
+            3.4351405931560604
+          ],
+          "estimate": 2.3854628567435068
+        },
+        "pairs_of_posts": 2614,
+        "topic": {
+          "ci95": [
+            1.7066843035288335,
+            3.9369504207097603
+          ],
+          "estimate": 2.812551193194058
+        }
+      },
+      "reply_minus_repost": {
+        "also_there": false,
+        "authors": {
+          "other_posts": 1744,
+          "topic": 1744
+        },
+        "balance": {
+          "author_followers": {
+            "other_posts_mean": 7.672572029270287,
+            "standardised_mean_difference": 0.0,
+            "topic_mean": 7.672572029270287
+          },
+          "quote": {
+            "other_posts_mean": 0.25923429946172405,
+            "standardised_mean_difference": -0.002240428116342364,
+            "topic_mean": 0.25800612374360204
+          },
+          "reply": {
+            "other_posts_mean": 0.9219747044301831,
+            "standardised_mean_difference": -0.007290857624819124,
+            "topic_mean": 0.9191788272943453
+          },
+          "repost": {
+            "other_posts_mean": 1.4370426216385674,
+            "standardised_mean_difference": 0.012074264731589223,
+            "topic_mean": 1.4472188359942826
+          }
+        },
+        "balanced": true,
+        "difference": {
+          "ci95": [
+            -2.0462592676181104,
+            -0.4305227863590239
+          ],
+          "estimate": -1.277856718768147
+        },
+        "differs": true,
+        "enough_pairs": true,
+        "layer_means": {
+          "other_posts": {
+            "reply": 59.58516395259388,
+            "repost": 59.01140295222459
+          },
+          "topic": {
+            "reply": 56.47359136550904,
+            "repost": 57.177687083907905
+          }
+        },
+        "other_posts": {
+          "ci95": [
+            -0.09205676458300209,
+            1.2131639808125243
+          ],
+          "estimate": 0.5737610003692828
+        },
+        "pairs_of_posts": 8777,
+        "topic": {
+          "ci95": [
+            -1.680037005932488,
+            0.1275774537650498
+          ],
+          "estimate": -0.7040957183988642
+        }
+      }
+    },
+    "eligible_topic_posts": 15901,
+    "month_distance": {
+      "0": 7305,
+      "1": 2155,
+      "2-3": 1213,
+      "4+": 357
+    },
+    "paired": 11030,
+    "paired_posts_by_month": {
+      "other_posts": {
+        "2023-07": 101,
+        "2023-08": 170,
+        "2023-09": 422,
+        "2023-10": 2169,
+        "2023-11": 2160,
+        "2023-12": 1577,
+        "2024-01": 1632,
+        "2024-02": 1819,
+        "2024-03": 980
+      },
+      "topic": {
+        "2023-09": 23,
+        "2023-10": 2775,
+        "2023-11": 2438,
+        "2023-12": 1533,
+        "2024-01": 1463,
+        "2024-02": 1743,
+        "2024-03": 1033
+      }
+    },
+    "unpaired": 4871
+  },
+  "seed": 20261214,
+  "status": "exploratory",
+  "topic": "israel_palestine",
+  "units": "percentile points"
+}

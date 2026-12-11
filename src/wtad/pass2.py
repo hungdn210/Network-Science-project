@@ -64,10 +64,10 @@ class Settings:
         return settings
 
 
-def manifest_files(source, manifest):
-    files = {name: [] for name in INPUT_TABLES}
+def manifest_files(source, manifest, tables=INPUT_TABLES):
+    files = {name: [] for name in tables}
     for entry in sorted(manifest["member_ranges"].values(), key=lambda item: item["member_range"][0]):
-        for table in INPUT_TABLES:
+        for table in tables:
             info = entry["files"][table]
             if Path(info["name"]).name != info["name"]:
                 raise ValueError(f"Invalid pass-1 chunk name for {table}")
@@ -75,7 +75,7 @@ def manifest_files(source, manifest):
             if path.stat().st_size != info["bytes"]:
                 raise ValueError(f"Pass-1 Parquet size differs from the manifest for {table}")
             files[table].append(path.as_posix())
-    if not files["posts"]:
+    if not manifest["member_ranges"]:
         raise ValueError("No completed pass-1 chunks in the manifest")
     return files
 

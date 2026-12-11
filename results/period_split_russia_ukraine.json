@@ -1,0 +1,198 @@
+{
+  "all_accounts": {
+    "quote_minus_repost": {
+      "after": {
+        "authors": 304,
+        "ci95": [
+          -2.9825110134799027,
+          0.17745672677254093
+        ],
+        "estimate": -1.3549891181792628,
+        "posts": 969
+      },
+      "before": {
+        "authors": 900,
+        "ci95": [
+          -2.6403440515801404,
+          0.6624730974526429
+        ],
+        "estimate": -1.1814179380921195,
+        "posts": 3003
+      },
+      "difference": {
+        "ci95": [
+          -2.380624903511865,
+          1.5705352860949373
+        ],
+        "estimate": -0.17357118008714334
+      },
+      "posts_without_time": 0
+    },
+    "reply_minus_quote": {
+      "after": {
+        "authors": 205,
+        "ci95": [
+          -0.5807226852216305,
+          4.2680846649996385
+        ],
+        "estimate": 1.793667276246155,
+        "posts": 594
+      },
+      "before": {
+        "authors": 598,
+        "ci95": [
+          -0.06275082934061033,
+          2.516921136718068
+        ],
+        "estimate": 1.322540149707319,
+        "posts": 1761
+      },
+      "difference": {
+        "ci95": [
+          -2.1118623110121764,
+          3.2249667979310033
+        ],
+        "estimate": 0.4711271265388359
+      },
+      "posts_without_time": 247
+    },
+    "reply_minus_repost": {
+      "after": {
+        "authors": 712,
+        "ci95": [
+          -0.9445243599468213,
+          1.0399642877367834
+        ],
+        "estimate": 0.07519688206273281,
+        "posts": 2483
+      },
+      "before": {
+        "authors": 1913,
+        "ci95": [
+          -2.715708057473596,
+          0.4939556329819397
+        ],
+        "estimate": -0.980315430292801,
+        "posts": 7075
+      },
+      "difference": {
+        "ci95": [
+          -0.9546129615256405,
+          3.2449998577941974
+        ],
+        "estimate": 1.0555123123555339
+      },
+      "posts_without_time": 0
+    }
+  },
+  "bootstrap_draws": 999,
+  "cohort": {
+    "quote_minus_repost": {
+      "after": {
+        "authors": 193,
+        "ci95": [
+          -4.028499356337935,
+          0.1338349669547569
+        ],
+        "estimate": -1.9928156741451801,
+        "posts": 647
+      },
+      "before": {
+        "authors": 537,
+        "ci95": [
+          -4.302146040303348,
+          -0.4631907729002301
+        ],
+        "estimate": -2.525328598226253,
+        "posts": 1921
+      },
+      "difference": {
+        "ci95": [
+          -1.7932555026203858,
+          2.5442584302674573
+        ],
+        "estimate": 0.5325129240810729
+      },
+      "posts_without_time": 0
+    },
+    "reply_minus_quote": {
+      "after": {
+        "authors": 126,
+        "ci95": [
+          -1.2314671222493845,
+          4.262092441230845
+        ],
+        "estimate": 1.4548275468707397,
+        "posts": 332
+      },
+      "before": {
+        "authors": 375,
+        "ci95": [
+          -0.42527693005951867,
+          3.4159147390260696
+        ],
+        "estimate": 1.3425310490249964,
+        "posts": 1034
+      },
+      "difference": {
+        "ci95": [
+          -3.568858617653627,
+          3.26194198968958
+        ],
+        "estimate": 0.11229649784574325
+      },
+      "posts_without_time": 114
+    },
+    "reply_minus_repost": {
+      "after": {
+        "authors": 276,
+        "ci95": [
+          -1.5295269578780881,
+          0.9125568312496695
+        ],
+        "estimate": -0.4419633793372972,
+        "posts": 1153
+      },
+      "before": {
+        "authors": 698,
+        "ci95": [
+          -6.357186877364623,
+          1.0257682072642873
+        ],
+        "estimate": -2.412016905739882,
+        "posts": 3640
+      },
+      "difference": {
+        "ci95": [
+          -1.6292630267384263,
+          5.886003376278515
+        ],
+        "estimate": 1.970053526402585
+      },
+      "posts_without_time": 0
+    }
+  },
+  "generation": {
+    "config_files": {
+      "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27"
+    },
+    "config_sha256": "548dc04b178e4df0614415c88d1d78fa5a0218ad4632a756b83d0d0b261853c2",
+    "generating_command": "python -m wtad period-split --topic russia_ukraine",
+    "git": {
+      "branch": "main",
+      "diff_sha256": "1e8b2f3a619adf09e44d6ea73db2b15f94a9a78a6c4ab511e311fefabc021761",
+      "dirty": true,
+      "head": null
+    },
+    "pass1_reuse_key": "90a2e007885ad41fe2c6e642cc902e8620dd1e6ec08b9f0e4cfde2412c8043cb",
+    "pass2_manifest_sha256": "479517621beb4295484fc600451c1f2808ac62b281ee1d4a5a17c89d5738c0c6",
+    "plan_sha256": "1071487f1c26bf879a860caf281c4d821c60bc59e1e4ca219db8ab9dd1bf25e8",
+    "proximity_sha256": "ad26573f55c6be7b23c611988dd88d5fdd274bd05e886478e11db321b722d573",
+    "utc_time": "2026-12-11T16:54:16.858297+00:00"
+  },
+  "seed": 20261214,
+  "split_date": "2024-02-06",
+  "status": "exploratory",
+  "topic": "russia_ukraine",
+  "units": "percentile points"
+}

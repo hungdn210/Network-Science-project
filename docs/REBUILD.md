@@ -77,7 +77,11 @@ each step. If a step fails, read its error message. After fixing it, use `final 
 | `follow-null` runs the main null | About 8 min for Israel–Palestine, 3 min for Russia–Ukraine |
 | `follow-exploratory` runs the added checks | TIME? |
 | `follow-null-exploratory --population cohort` runs the cohort null | About 8 min per topic |
-| `follow-null-exploratory --population all` runs the all-retained null | TIME? |
+| `follow-null-exploratory --population all` runs the all-retained null | About 22 min for Israel–Palestine, 11 min for Russia–Ukraine |
+| `comparison-extract` extracts private comparison posts and reactions | About 1 min |
+| `comparison` compares retained topic posts with other English posts | About 2 min for Israel–Palestine, 1 min for Russia–Ukraine |
+| `comparison-null` runs the fixed-degree follow null on the paired comparison posts | About 30 min for Israel–Palestine, 19 min for Russia–Ukraine |
+| `period-split` compares topic posts before and from 6 February 2024 | Under 1 min |
 | `follow-bridge-matched` compares bridges within degree bins | TIME? |
 | `follow-figures`, `topic-comparison.py`, and `results-manifest` publish the outputs | TIME? each |
 

@@ -26,6 +26,7 @@ RESULT_STEMS = re.compile(
     r"|(?:inference_coverage|null_diagnostics|kappa_validation)_synthetic"
     rf"|(?:rq1|rq2_decomposition|rq2_evaluation|rq3|follow_only|g2|network_description){TOPIC_SUFFIX}"
     rf"|follow_(?:null|exploratory|null_exploratory(?:_all)?|bridge_matched|communities){TOPIC_SUFFIX}"
+    rf"|(?:comparison(?:_null)?|period_split){TOPIC_SUFFIX}"
     rf"|live_2026{TOPIC_SUFFIX}|topic_overlap"
 )
 FIGURE_STEMS = re.compile(

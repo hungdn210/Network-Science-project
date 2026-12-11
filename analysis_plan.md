@@ -215,6 +215,7 @@ Append a dated entry whenever an implementation, eligibility rule, result defini
 | 2026-12-10 | Harry | Deviation (added description) | §13.4: the secondary contrasts are reported without a separate significance claim. | The exploratory null of the row above places quote minus repost (observed -1.83) outside its 95% null interval (-1.06 to 0.39) on Israel–Palestine, while the primary reply minus repost gap stays inside. The descriptions of the primary gap are therefore repeated for quote minus repost: by the number of reactors, with post fixed effects, direct follow links, linked pairs only, and reactors who used only one of the two reactions. The layer means on posts that have all three reactions are added. A table of posts, replies, reposts and layer means by the number of scored reposters is added to explain the sign of the pooled gap. The primary test does not change, and the quote result stays secondary and exploratory. | Seen: all results of the rows above, the Israel–Palestine exploratory null, and a reviewer calculation of every added description. | RQ1, both topics. | `results/follow_exploratory_*.json`. Marked exploratory. |
 | 2026-12-11 | Harry | Deviation (added description) | §13.7: random removals matched on training degree, which collapsed to one bin (row of 2026-12-10). | Add a test among accounts with similar numbers of partners. Accounts with at least five scored partners in each fold are grouped by training partners (5–7, 8–15, 16–31 and so on), and groups with fewer than 30 accounts are reported and left out. In each group, the third with the highest training share of distant partners is compared with the lowest third on the held-out share. The headline is the weighted mean difference, averaged over both fold orders. The fixed-degree follow null of §13.5 is replayed for it. The removal curve stays the main RQ2 result. | Seen: all results of `follow_only_*.json`, `follow_null_*.json` and `follow_exploratory_*.json`. The last include the rank correlation of each account's distant share between the folds (0.78 and 0.73), so a positive difference is expected. The comparison with the null had not been computed. | RQ2, both topics. | `python -m wtad follow-bridge-matched`, `results/follow_bridge_matched_*.json`. Marked exploratory. Report how many top-1% accounts have no comparison group. |
 | 2026-12-11 | Harry | Deviation (added check) | §13.2: quote minus repost on the common cohort only. §14.3: all sample accounts. | Compute the archive contrast on all retained accounts, which §14.3 names as the comparison value, and its fixed-degree follow null. Add a cohort contrast to the new sample (§14.8). | Seen: all archive results, and the new check on all retained accounts: quote minus repost −0.41 (95% interval −1.05 to 0.27) in Israel–Palestine and −1.22 (−2.53 to 0.34) in Russia–Ukraine. From the new sample, only counts from its first four hours (posts, accounts and cohort size). No follow list had been downloaded. | RQ1, both topics. | `python -m wtad follow-null-exploratory --population all` and `python -m wtad live-analysis`. Exploratory for the archive. The quote gap shrinks when accounts outside the cohort count too, so both groups are tested and reported. |
+| 2026-12-11 | Harry | Planned optional checks | §13.8: a general English comparison sample and a before-and-after check around 6 February 2024 are optional and exploratory. | Do both, with the rules of section 15. | All results of section 13. For the comparison posts, only their number. No score of a comparison post, and no split at 6 February. | RQ1, both topics. The primary estimate does not change. | Marked exploratory. `python -m wtad comparison` and `python -m wtad period-split`. |
 
 G2 FOLLOW_ONLY israel_palestine 2026-12-10
 
@@ -304,7 +305,7 @@ Status: **requested by Harry on 2026-12-11**. The rules below were written befor
 
 ### 14.1 Purpose
 
-The quote result of section 13 is exploratory, because its null test was added after the first results. This sample tests it again on new posts, with rules fixed in advance. It also removes one weakness of the archive, where the follow snapshot can be more than a year younger than the post. The question is RQ1, unchanged.
+The quote result of section 13 is exploratory, because its null test was added after the first results. This sample tests it again on new posts, with rules fixed in advance. It also removes one weakness of the archive, where the follow snapshot can be about eight months younger than the post (corrected on 11 December: an earlier version said more than a year, but posts before 28 June 2023 have no language tag and are not in our sample). The question is RQ1, unchanged.
 
 - **Primary contrast:** quote minus repost, Israel–Palestine.
 - **Secondary:** reply minus repost and reply minus quote, Israel–Palestine, and all three for Russia–Ukraine if its follow lists can be downloaded in time.
@@ -357,3 +358,34 @@ The contrast of 14.1 on all accounts is therefore not a like-for-like test of th
 - **Cohort contrast.** Accounts that take part in all three reactions of the sample, as author or as reactor, as in 13.2. All undeleted reactions to the topic posts whose 48 hours have passed count for this, before the cap of 10. The author and the scored reactors of a post must be in the cohort. The percentile reference and the null draws are those of 14.3.
 - The wording of 14.4 applies to it if at least 200 posts by at least 100 authors remain. With fewer, we give the number and draw no conclusion.
 - Reply minus repost and reply minus quote are reported for the cohort too. In the archive, reply minus quote is above zero and above its null interval on all retained accounts in both topics (1.65 and 1.58 points). In the new sample we read it with the wording of 14.4, with the signs reversed, as a secondary result.
+
+## 15. The two optional checks of section 13.8 (11 December 2026)
+
+Status: **exploratory**. Both checks were named in 13.8. The rules below were written before any score of a comparison post and before the split of 15.2 was computed. All results of section 13, with the one on the last 61 days (13.4), and the number of eligible comparison posts were known. RQ1 and RQ2 do not change.
+
+### 15.1 Other English posts
+
+**Question.** Do the three contrasts of RQ1 also appear on posts that have nothing to do with the two conflicts?
+
+**Comparison posts.** English posts of the archive with no term of the superset dictionary of either topic, that neither reply to nor quote a post with such a term. Reactions follow the rules of the main analysis: the target post is found, the authors agree, no self-reactions, and each account counts once per post and layer.
+
+**Two comparisons**, each topic separately:
+
+- **A, all accounts.** A random tenth of these posts (hashed post ID, seed `20261214`). The topic posts are those of all retained accounts. A topic post is paired with a comparison post with the same month, the same reactions present, and the same group for each of four numbers: scored repliers, scored reposters, scored quoters, and followers of the author. The groups are 0, 1, 2–3, 4–7, 8–15 and so on.
+- **B, the same authors.** The accounts are the common cohort of 13.2, as authors and as reactors, in both sets of posts. A topic post is paired with a comparison post by the same author, with the same reactions present and the same groups of repliers, reposters and quoters. The closest month comes first.
+
+Posts need a scored reactor in at least two of the three layers. Pairs are drawn without replacement and ties at random with the seed. Unpaired topic posts are left out and counted.
+
+**Score.** As in 13.2. The reference for the percentile is all distinct pairs of the paired topic and comparison posts together.
+
+**Estimates.** Reply minus repost, quote minus repost and reply minus quote: on the topic posts, on the comparison posts, and the difference. The 95% intervals come from 999 bootstrap draws of authors, where an author brings their posts of both sets.
+
+**Conditions.** At least 1,000 pairs of posts for a contrast, and a standardised mean difference below 0.1 for the logarithm of each of the matched numbers. If not, the numbers are given with that warning and no conclusion is drawn.
+
+**Reading.** Two statements for each contrast. It is *also there* on other posts if its interval there excludes zero with the sign of the topic. It *differs* if the interval of the difference excludes zero.
+
+**Null, added on 11 December after the estimates above were seen.** The same follow null as in 13.5, on the paired posts of each comparison: rows are all accounts of the paired posts, the reference is the same set of pairs, and reactions and pairings stay fixed. It gives a null interval for each contrast on the conflict posts, on the other posts, and for the difference. It asks whether the degrees of the follow network alone produce the difference.
+
+### 15.2 Before and after 6 February 2024
+
+Bluesky opened to everyone on 6 February 2024. The three contrasts are computed on posts published before and from that day, on the cohort of 13.2 and on all retained accounts, with the difference (after minus before) and the same bootstrap. Publication times come from the reposts, so a post without a retained repost is left out of reply minus quote and counted. Both periods use the follow snapshot of March 2024, so a difference can also come from its age.

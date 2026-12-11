@@ -34,6 +34,8 @@ All numbers are for Israel–Palestine.
 
 **RQ1.** If we mix all posts, people who reply look 4.5 points closer to the author. But that compares different posts. On the same post, the difference is only −0.8 points, and random follow networks give the same. So **replies look like reposts**. **Quotes are a bit different:** people who quote are about two points further away than people who reply, and random networks do not give that. Compared with people who repost, the gap is −1.8 points for accounts that use all three reactions, but only −0.4 for all accounts. These results on quotes are exploratory.
 
+**Conflict posts against ordinary posts.** On ordinary English posts, people who reply are about 2 points closer to the author than people who repost. On posts about the conflicts, this difference is gone. So posts about the conflicts seem to get replies from people who are further away. Random networks do not give that. This is also exploratory.
+
 ![RQ1: the real network against random networks](figures/follow_rq1_null_contrasts_israel_palestine_slide.png)
 
 **RQ2.** We rank accounts by how many far-away people they connect with. We do this on one half of the data and test it on the other half. Without the top 1% of these accounts, we lose 41% of the links between distant people. Without the 1% most connected accounts, we lose 38%. So **a few hubs carry much of the distant contact**.

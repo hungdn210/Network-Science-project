@@ -26,6 +26,11 @@ def test_final_lists_steps_and_resumes(monkeypatch, capsys):
         f"python -m wtad follow-null-exploratory --topic {topic} --population {population}"
         for population in ("cohort", "all") for topic in (first, second)
     ]
+    commands.append("python -m wtad comparison-extract")
+    commands += [
+        f"python -m wtad {name} --topic {topic}"
+        for name in ("comparison", "comparison-null", "period-split") for topic in (first, second)
+    ]
     commands += [f"python -m wtad follow-bridge-matched --topic {topic}" for topic in (first, second)]
     commands += ["python -m wtad follow-figures", "python scripts/topic_comparison.py",
                  "python -m wtad results-manifest"]
@@ -119,7 +124,8 @@ def submission(tmp_path, monkeypatch):
         "src/wtad/main.py", "tests/test_example.py", "tests/fixture/generate.py",
     )
     results = ("results/follow_only_israel_palestine.json", "results/follow_null_exploratory_all_israel_palestine.json",
-               "results/follow_communities_russia_ukraine.json", "results/live_2026_israel_palestine.json")
+               "results/follow_communities_russia_ukraine.json", "results/live_2026_israel_palestine.json",
+               "results/comparison_israel_palestine.json", "results/period_split_russia_ukraine.json")
     figure = "figures/follow_rq1_null_contrasts_russia_ukraine_slide.png"
     for name in (*sources, figure):
         _write(tmp_path, name, b"")
@@ -163,7 +169,8 @@ def test_package_members_and_reproducible_bytes(submission, capsys):
 def test_package_privacy_check_names_only_the_file(submission, capsys, name):
     project, names = submission
     _write(project, name, json.dumps({"estimate": _invented_identifier()}).encode())
-    _manifest(project, [member for member in names if member.startswith(("results/follow_", "results/live_", "figures/"))])
+    _manifest(project, [member for member in names if member.startswith("figures/")
+                        or member.startswith("results/") and member != "results/MANIFEST.json"])
     with pytest.raises(SystemExit) as failure:
         cli.main(["package"])
     assert failure.value.code == 1

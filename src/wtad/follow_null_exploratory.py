@@ -85,15 +85,40 @@ def _load_cohort(paths, topic, project):
     return _load_population(paths, topic, project, "cohort")
 
 
-def _population_network(index, accounts, population):
+def _indexed_network(index, users, positions):
+    lists = [index.outgoing(pos) for pos in positions]
+    offsets = np.r_[0, np.cumsum([len(row) for row in lists], dtype=np.int64)]
+    # An inverse sort of all links would need several arrays as large as the network.
+    ordered = np.concatenate(lists) if lists else np.empty(0, dtype=index.users.dtype)
+    ordered.sort()
+    first = np.empty(len(ordered), dtype=bool)
+    first[:1] = True
+    np.not_equal(ordered[1:], ordered[:-1], out=first[1:])
+    columns = ordered[first]
+    del ordered, first
+    links = np.empty(offsets[-1], dtype=np.int32)
+    degrees = np.zeros(len(columns), dtype=np.int32)
+    for start, row in zip(offsets[:-1], lists, strict=True):
+        for i in range(0, len(row), 1_000_000):
+            targets = columns.searchsorted(row[i:i + 1_000_000])
+            links[start + i:start + i + len(targets)] = targets
+            degrees[targets] += 1
+    own = columns.searchsorted(users).astype(np.int32)
+    present = own < len(columns)
+    present[present] = columns[own[present]] == users[present]
+    own[~present] = -1
+    return null._Network(links, offsets, own, degrees)
+
+
+def _population_network(index, accounts, population, *, allow_empty=False):
     users = np.asarray(sorted(accounts), dtype=np.uint32)
     positions = index.users.searchsorted(users)
     present = positions < len(index.users)
     present[present] = index.users[positions[present]] == users[present]
     users = users[present]
-    if len(users) < 2:
+    if len(users) < 2 and (accounts or not allow_empty):
         raise ValueError(f"The follow null requires at least two {population} accounts with followees.")
-    network = null._network(users, [index.outgoing(pos) for pos in positions[present]])
+    network = _indexed_network(index, users, positions[present])
     return network, {int(user): i for i, user in enumerate(users)}
 
 
@@ -102,7 +127,11 @@ def _cohort_network(index, cohort):
 
 
 def _reference_pairs(verified, rows, population="cohort"):
-    scored = sorted(pair for pair, (_, percentile) in verified.items() if percentile is not None)
+    return _indexed_pairs((pair for pair, (_, percentile) in verified.items() if percentile is not None), rows, population)
+
+
+def _indexed_pairs(reference, rows, population):
+    scored = sorted(reference)
     if any(a not in rows or b not in rows for a, b in scored):
         raise ValueError(f"A scored {population} pair has an account without followees.")
     pairs = np.asarray([(rows[a], rows[b]) for a, b in scored], dtype=np.int32).reshape(-1, 2)
@@ -131,10 +160,11 @@ def _gaps(percentiles, cells, weights):
     return gaps, undefined
 
 
-def _replay_draws(network, pairs, schedule, seed):
+def _replay_draws(network, pairs, schedule, seed, *, links=None):
     offsets, own = network.offsets, network.self_columns
     row_degrees = np.diff(offsets)
-    links = network.links.copy()
+    if links is None:
+        links = network.links.copy()
     rng = np.random.default_rng(seed)
     marks = np.zeros(len(network.column_degrees), dtype=np.uint8)
     pool = np.empty(2 * row_degrees.max(initial=0), dtype=np.int32)
@@ -150,10 +180,10 @@ def _replay_draws(network, pairs, schedule, seed):
             break
 
 
-def _sample_chain(network, pairs, minimum, cells, schedule, seed, *, strict=True):
+def _sample_chain(network, pairs, minimum, cells, schedule, seed, *, strict=True, links=None):
     weights = _weights(cells, len(pairs))
     draws = []
-    for links, pairs, order, checks in _replay_draws(network, pairs, schedule, seed):
+    for links, pairs, order, checks in _replay_draws(network, pairs, schedule, seed, links=links):
         if not all(checks.values()):
             if strict:
                 raise ValueError("An exploratory null draw failed a network invariant check.")
@@ -184,12 +214,14 @@ def _map_network(network, scratch):
     return paths
 
 
-def _open_network(paths):
-    return null._Network(*(np.load(path, mmap_mode="r", allow_pickle=False) for path in paths))
+def _open_network(paths, *, link_mode="r"):
+    return null._Network(*(np.load(path, mmap_mode=mode, allow_pickle=False)
+                           for path, mode in zip(paths, (link_mode, "r", "r", "r"), strict=True)))
 
 
 def _mapped_chain(paths, pairs, minimum, cells, schedule, seed):
-    return _sample_chain(_open_network(paths), pairs, minimum, cells, schedule, seed, strict=False)
+    network = _open_network(paths, link_mode="c")
+    return _sample_chain(network, pairs, minimum, cells, schedule, seed, strict=False, links=network.links)
 
 
 def enumeration_check():
