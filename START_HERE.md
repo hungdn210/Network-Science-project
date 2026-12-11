@@ -32,7 +32,7 @@ All numbers are for Israel–Palestine.
 
 **The reaction networks (Nicola).** 22% of reply links go both ways. In random networks with the same degrees, it is only 2%. For reposts it is 4% against 1%. So replies look like conversations.
 
-**RQ1.** If we mix all posts, people who reply look 4.5 points closer to the author. But that compares different posts. On the same post, the difference is only −0.8 points, and random follow networks give the same. So **replies look like reposts**. **Quotes are different:** people who quote are 1.8 points further away than people who repost, and random networks do not give that. This result is exploratory.
+**RQ1.** If we mix all posts, people who reply look 4.5 points closer to the author. But that compares different posts. On the same post, the difference is only −0.8 points, and random follow networks give the same. So **replies look like reposts**. **Quotes are a bit different:** people who quote are about two points further away than people who reply, and random networks do not give that. Compared with people who repost, the gap is −1.8 points for accounts that use all three reactions, but only −0.4 for all accounts. These results on quotes are exploratory.
 
 ![RQ1: the real network against random networks](figures/follow_rq1_null_contrasts_israel_palestine_slide.png)
 
@@ -46,11 +46,13 @@ All numbers are for Israel–Palestine.
 |---|---|---|
 | Claudio | Communities in the follow network, then bridging accounts and centralities | 16 and 20 December |
 | Nicola | Compare Russia–Ukraine with Israel–Palestine | 20 December |
+| Harry | Collect new Bluesky posts (11–17 December) and test the quote result again | 21 December |
 | All | First draft of the report | 27 December |
 
 ## Where to read more
 
 - [RQ1 methods](report/final/methods_rq1.md) and [RQ1 results](report/final/results_rq1.md): drafts for the report. Tags like `{{res:...}}` show where a number comes from.
+- [Israel–Palestine and Russia–Ukraine side by side](docs/topic_comparison.md): for Nicola's comparison of the two topics.
 - [Analysis plan](analysis_plan.md), section 13: the rules we fixed before we saw the results.
 - `results/follow_only_*.json` and `results/follow_null_*.json`: all numbers for both topics.
 - The files in `report/draft/` describe our **old** design with political sides. Please don't use them to understand the project.
