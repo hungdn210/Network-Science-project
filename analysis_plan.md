@@ -213,6 +213,8 @@ Append a dated entry whenever an implementation, eligibility rule, result defini
 | 2026-12-10 | Harry | Deviation (added description) | §13.3: each post weighted equally. | The same-post gap (reply lower) and the pooled pair shares (reply higher) point in opposite directions. Add an exploratory table that shows the gap on the same posts under equal post weights and under equal reactor weights, and by the number of reactors per post. The primary estimate does not change. | Seen: all results of `follow_only_*.json`. | RQ1, both topics. | Marked exploratory. |
 | 2026-12-10 | Harry | Deviation (added description) | §13.5: the null covers the tier (a) reply minus repost gap. | On Israel–Palestine the fixed-degree null reproduces the primary gap (observed -0.84, null mean -1.00, 95% null interval -1.80 to -0.23). The no-direct-link and quote contrasts are larger, so the same rewired networks are also used for them. Three same-post descriptions are added because the pooled gap (+4.5) has the opposite sign: the gap with post fixed effects, the same-post difference in direct follow links, and the gap among directly linked pairs. The primary estimate and the primary null do not change. | Seen: all results of `follow_only_*.json`, `follow_null_*.json` and `follow_exploratory_*.json`, and a reviewer calculation of the three added descriptions. | RQ1, both topics. | `results/follow_null_exploratory_*.json`, `results/follow_exploratory_*.json`. Marked exploratory. |
 | 2026-12-10 | Harry | Deviation (added description) | §13.4: the secondary contrasts are reported without a separate significance claim. | The exploratory null of the row above places quote minus repost (observed -1.83) outside its 95% null interval (-1.06 to 0.39) on Israel–Palestine, while the primary reply minus repost gap stays inside. The descriptions of the primary gap are therefore repeated for quote minus repost: by the number of reactors, with post fixed effects, direct follow links, linked pairs only, and reactors who used only one of the two reactions. The layer means on posts that have all three reactions are added. A table of posts, replies, reposts and layer means by the number of scored reposters is added to explain the sign of the pooled gap. The primary test does not change, and the quote result stays secondary and exploratory. | Seen: all results of the rows above, the Israel–Palestine exploratory null, and a reviewer calculation of every added description. | RQ1, both topics. | `results/follow_exploratory_*.json`. Marked exploratory. |
+| 2026-12-11 | Harry | Deviation (added description) | §13.7: random removals matched on training degree, which collapsed to one bin (row of 2026-12-10). | Add a test among accounts with similar numbers of partners. Accounts with at least five scored partners in each fold are grouped by training partners (5–7, 8–15, 16–31 and so on), and groups with fewer than 30 accounts are reported and left out. In each group, the third with the highest training share of distant partners is compared with the lowest third on the held-out share. The headline is the weighted mean difference, averaged over both fold orders. The fixed-degree follow null of §13.5 is replayed for it. The removal curve stays the main RQ2 result. | Seen: all results of `follow_only_*.json`, `follow_null_*.json` and `follow_exploratory_*.json`. The last include the rank correlation of each account's distant share between the folds (0.78 and 0.73), so a positive difference is expected. The comparison with the null had not been computed. | RQ2, both topics. | `python -m wtad follow-bridge-matched`, `results/follow_bridge_matched_*.json`. Marked exploratory. Report how many top-1% accounts have no comparison group. |
+| 2026-12-11 | Harry | Deviation (added check) | §13.2: quote minus repost on the common cohort only. §14.3: all sample accounts. | Compute the archive contrast on all retained accounts, which §14.3 names as the comparison value, and its fixed-degree follow null. Add a cohort contrast to the new sample (§14.8). | Seen: all archive results, and the new check on all retained accounts: quote minus repost −0.41 (95% interval −1.05 to 0.27) in Israel–Palestine and −1.22 (−2.53 to 0.34) in Russia–Ukraine. From the new sample, only counts from its first four hours (posts, accounts and cohort size). No follow list had been downloaded. | RQ1, both topics. | `python -m wtad follow-null-exploratory --population all` and `python -m wtad live-analysis`. Exploratory for the archive. The quote gap shrinks when accounts outside the cohort count too, so both groups are tested and reported. |
 
 G2 FOLLOW_ONLY israel_palestine 2026-12-10
 
@@ -295,3 +297,63 @@ Dropped: stance prediction and all estimands that need stance labels, held-out s
 5. A timing test on 10 December that shuffled follow lists and used no layer information.
 
 Seen feedback: on 7 December the TA asked for more of the course's network methods. The network description, null model, communities and centralities respond to that. Teammates received renumbered edge lists on 10 December, reactions to one and follow links to the other. No same-post contrast, null, community, tier (b) estimate or removal curve had been computed.
+
+## 14. Amendment 2 · A sample that we collect ourselves (11 December 2026)
+
+Status: **requested by Harry on 2026-12-11**. The rules below were written before any closeness score existed for this sample. Section 13 does not change, and the archive stays the main data.
+
+### 14.1 Purpose
+
+The quote result of section 13 is exploratory, because its null test was added after the first results. This sample tests it again on new posts, with rules fixed in advance. It also removes one weakness of the archive, where the follow snapshot can be more than a year younger than the post. The question is RQ1, unchanged.
+
+- **Primary contrast:** quote minus repost, Israel–Palestine.
+- **Secondary:** reply minus repost and reply minus quote, Israel–Palestine, and all three for Russia–Ukraine if its follow lists can be downloaded in time.
+- RQ2 is not tested on this sample.
+
+### 14.2 Collection
+
+- **Posts.** The public Bluesky stream (Jetstream). Posts published from 11 December 2026, 00:00 UTC up to but not including 18 December, 00:00 UTC, tagged as English, with at least one term of the strict dictionary of the topic. Root posts, replies and quotes all count, as in the archive. The text is checked in memory and not stored.
+- **Reactions.** Direct replies, reposts and quotes by other accounts, in the 48 hours after the post. Each account counts once per post and layer. Deleted posts and deleted reactions are excluded.
+- **Accounts.** The authors of posts that have at least two of the three reactions, and their reactors, at most 10 per post and layer, drawn at random with seed `20261212`.
+- **Follow lists.** Downloaded from the public API from 13 December on. Accounts that follow more than 50,000 accounts are left out and counted.
+
+### 14.3 Score, estimand and null
+
+As in 13.2, 13.3 and 13.5, with these differences:
+
+- All accounts of the sample, because seven days are too short to ask that every account takes part in all three layers. The comparison value from the archive is therefore the contrast on all retained accounts.
+- The reference for the percentile is the distinct pairs of the sample.
+- Null rows are the sample accounts with a follow list.
+
+### 14.4 How we will read the primary contrast
+
+- **Repeated:** the 95% author interval lies below zero, and the observed gap lies below the central 95% null interval.
+- **Partly repeated:** the gap is negative and exactly one of the two conditions holds.
+- **Not repeated:** anything else.
+
+We report the result in every case. The archive result keeps its wording.
+
+### 14.5 Checks before the estimate
+
+Counts only, without any score. We run the estimate if at least 500 posts by at least 300 authors have a scored quoter and a scored reposter, and at least 85% of the needed accounts have a follow list. If not, the post window is extended once, by up to three days, and the result is reported with its support. If the follow lists are still incomplete on 23 December, the estimate uses the posts whose accounts are complete, and says so.
+
+### 14.6 What had been seen
+
+Counts from 35.6 hours of the stream (10–11 December), without follow lists or scores. Among Israel–Palestine posts at least 12 hours old, 234 posts by 139 authors had a quote and a repost. The median account followed 825 accounts, and 10% followed more than about 10,000. All archive results of section 13 were known.
+
+### 14.7 Ethics
+
+Public data only. We store account identifiers privately, for this analysis, and publish totals only. We do not publish posts, names, identifiers or follow lists, and we infer no political position. The private files are deleted after the project is graded. The collection code and these rules are public, so that anyone can collect a new sample.
+
+### 14.8 Addition on the same day
+
+Added on 11 December, after 14.1 to 14.7 and before any follow list of this sample was downloaded. Two facts led to it:
+
+- The archive value for all retained accounts (14.3) is −0.41 points (95% interval −1.05 to 0.27) for quote minus repost. In the common cohort of 13.2 it is −1.80.
+- On the posts with both reactions, 46% of the reposters and 19% of the quoters are outside the cohort, as a mean over posts. These accounts score lower in both layers, so they lower the repost mean more.
+
+The contrast of 14.1 on all accounts is therefore not a like-for-like test of the archive result. It stays the primary contrast, and we add one reading:
+
+- **Cohort contrast.** Accounts that take part in all three reactions of the sample, as author or as reactor, as in 13.2. All undeleted reactions to the topic posts whose 48 hours have passed count for this, before the cap of 10. The author and the scored reactors of a post must be in the cohort. The percentile reference and the null draws are those of 14.3.
+- The wording of 14.4 applies to it if at least 200 posts by at least 100 authors remain. With fewer, we give the number and draw no conclusion.
+- Reply minus repost and reply minus quote are reported for the cohort too. In the archive, reply minus quote is above zero and above its null interval on all retained accounts in both topics (1.65 and 1.58 points). In the new sample we read it with the wording of 14.4, with the signs reversed, as a secondary result.
