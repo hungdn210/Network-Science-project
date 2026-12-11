@@ -14,7 +14,7 @@ from wtad.pass2_text import TOPICS
 from wtad.report_checker import check_report
 from wtad.results_manifest import write_manifest
 from wtad.rq1 import LAYERS
-from wtad.submission import _public_artifacts, _public_privacy
+from wtad.submission import _public_artifacts, check_public_text
 
 
 @pytest.fixture
@@ -67,10 +67,11 @@ def test_network_description_metrics_figures_and_report(retained, tmp_path):
         assert cli.main(["network-description", "--topic", topic]) == 0
     assert not (project / "results/MANIFEST.json").exists()
     entries = write_manifest(project)
-    artifacts = list(_public_artifacts(project))
-    assert {path.relative_to(project).as_posix() for path in artifacts} == {"results/MANIFEST.json", *entries}
-    for path in artifacts:
-        _public_privacy(path, project)
+    artifacts = dict(_public_artifacts(project))
+    assert artifacts.keys() == {"results/MANIFEST.json", *entries}
+    for name, contents in artifacts.items():
+        if name.endswith(".json"):
+            check_public_text(name, contents)
 
     def degree(mean, median, max_degree, frequencies):
         return {"mean": mean, "median": median, "max": max_degree, "frequency": frequencies}

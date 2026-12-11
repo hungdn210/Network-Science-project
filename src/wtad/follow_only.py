@@ -192,16 +192,22 @@ def _low_overlap_concentration(edges, cohort, far_pairs):
     }
 
 
+def _load_inputs(paths, topic, project):
+    interactions, _, _, pass2_digest, reuse_key = require_retained_interfaces(paths, topic, project=project)
+    path, receipt = require_proximity(paths, topic, project, pass2_digest)
+    fields = (PRIMARY, "overlap_percentile", *ROBUSTNESS_STRATA)
+    scores = {pair: values for pair, values in pair_strata(path, fields).items() if values[1] is not None}
+    inputs = dict(pass1_reuse_key=reuse_key, pass2_manifest_sha256=pass2_digest,
+                  proximity_sha256=receipt["pairs_sha256"])
+    return interactions, retained_edges(interactions), scores, inputs
+
+
 def run_follow_only(topic, *, project=PROJECT_ROOT, command=None):
     plan = (project / "analysis_plan.md").read_bytes()
     analysis_freeze.require_follow_amendment(plan.decode("utf-8-sig"))
     role = ROLES[topic]
     paths = load_paths(project)
-    interactions, _, _, pass2_digest, reuse_key = require_retained_interfaces(paths, topic, project=project)
-    path, receipt = require_proximity(paths, topic, project, pass2_digest)
-    fields = (PRIMARY, "overlap_percentile", *ROBUSTNESS_STRATA)
-    scores = {pair: values for pair, values in pair_strata(path, fields).items() if values[1] is not None}
-    edges = retained_edges(interactions)
+    interactions, edges, scores, inputs = _load_inputs(paths, topic, project)
     cohorts = cohort_variants(edges)["common"]
     induced, cohort = induce(edges, cohorts), cohorts["reply"]
     authors, scored = _scored_posts(induced, scores)
@@ -221,8 +227,7 @@ def run_follow_only(topic, *, project=PROJECT_ROOT, command=None):
         "common_cohort_accounts": len(cohort), "low_overlap_bridges": bridges,
         "generation": generation_record(project, command or f"python -m wtad follow-only --topic {topic}",
                                         config_names=("pass2.toml",), plan_sha256=sha256(plan).hexdigest(),
-                                        pass1_reuse_key=reuse_key, pass2_manifest_sha256=pass2_digest,
-                                        proximity_sha256=receipt["pairs_sha256"]),
+                                        **inputs),
         "rq1": rq1,
         "rq2": {"low_overlap_bridges": bridges, "concentration": _low_overlap_concentration(induced, cohort, far_pairs),
                 "interpretation": BRIDGE_LIMIT},

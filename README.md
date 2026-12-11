@@ -23,30 +23,18 @@ uv run --locked python -m wtad test --all   # adds the slow tests
 
 ## Reproduce the results
 
-The source is the [Bluesky Social Dataset, version 3](https://doi.org/10.5281/zenodo.14669616) by Failla and Rossetti (about 22 GB). Download it into `Failla_Rossetti_v3/` in a data folder outside this repository. [docs/REBUILD.md](docs/REBUILD.md) gives the full steps and times.
+Download the Bluesky Social Dataset v3 (about 22 GB). Set `WTAD_DATA_ROOT` and save a copy of the committed `results/`
+as `../wtad-baseline` before running the analysis.
+[Dataset on Zenodo](https://zenodo.org/records/14669616)
+[Full setup, checksum and timing instructions](docs/REBUILD.md)
 
 ```sh
-export WTAD_DATA_ROOT=/path/to/data            # PowerShell: $env:WTAD_DATA_ROOT = 'D:/data'
-
-uv run --locked python -m wtad data            # check the download
-uv run --locked python -m wtad pass1           # read the archive (about 1.5 hours)
-uv run --locked python -m wtad pass2           # select the topics (about 3 hours)
-uv run --locked python -m wtad follow-index    # index the follow network
-uv run --locked python -m wtad proximity --topic israel_palestine            # overlap scores
-
-uv run --locked python -m wtad follow-only --topic israel_palestine          # RQ1 and RQ2
-uv run --locked python -m wtad follow-null --topic israel_palestine          # null model, about 8 minutes
-uv run --locked python -m wtad follow-exploratory --topic israel_palestine   # added checks
-uv run --locked python -m wtad follow-null-exploratory --topic israel_palestine  # null for the other contrasts, 8 minutes
-uv run --locked python scripts/verify_follow_only.py --topic israel_palestine  # independent check of the numbers
+uv run --locked python -m wtad final --dry-run
+uv run --locked python -m wtad final
+uv run --locked python -m wtad compare-results --baseline ../wtad-baseline
 ```
 
-Repeat the `--topic` commands with `russia_ukraine`. Then draw the figures and list the results:
-
-```sh
-uv run --locked python -m wtad follow-figures
-uv run --locked python -m wtad results-manifest
-```
+Resume a failed rebuild with `final --from STEP` using the step name from the listing.
 
 ## What is where
 

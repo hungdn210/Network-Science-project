@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 
 from .coding_roster import INTAKE_STAGES
 from .config import PROJECT_ROOT, load_paths, load_project
+from .final import FINAL_STEPS, run_final
 
 ANALYSIS_TARGETS = ("core", "supporting", "figures", "all")
 
@@ -49,15 +50,41 @@ def main(argv: list[str] | None = None) -> int:
                            help="Add the follow edge count to an existing aggregate without scoring pairs")
     follow = subcommands.add_parser("follow-only", help="Run the approved follow-only RQ1 and RQ2 analyses")
     follow.add_argument("--topic", required=True, choices=topics)
+    subcommands.add_parser("topic-overlap", help="Count shared cohort accounts, posts, authors and directed pairs")
     follow_null = subcommands.add_parser("follow-null", help="Run the fixed-degree follow null for RQ1")
     follow_null.add_argument("--topic", required=True, choices=topics)
     follow_null.add_argument("--pilot", action="store_true", help="Time two draws per chain without estimating the gap")
+    subcommands.add_parser("live-harvest", help="Collect the December Jetstream sample")
+    live_follows = subcommands.add_parser("live-follows", help="Download the sampled accounts' public follow lists")
+    live_follows.add_argument("--topic", choices=topics, default=topics[0])
+    live_follows.add_argument("--limit", type=int)
+    live_support = subcommands.add_parser("live-support", help="Count December sample support without scoring pairs")
+    live_support.add_argument("--topic", required=True, choices=topics)
+    live_analysis = subcommands.add_parser("live-analysis", help="Estimate the December sample contrasts")
+    live_analysis.add_argument("--topic", required=True, choices=topics)
+    live_mode = live_analysis.add_mutually_exclusive_group()
+    live_mode.add_argument("--incomplete", action="store_true", help="Allow pending accounts from 23 December UTC")
+    live_mode.add_argument("--pilot", action="store_true", help="Run a short analysis on a marked synthetic sample")
     exploratory_null = subcommands.add_parser("follow-null-exploratory", help="Replay the follow null for exploratory RQ1 contrasts")
     exploratory_null.add_argument("--topic", required=True, choices=topics)
+    exploratory_null.add_argument("--population", choices=("cohort", "all"), default="cohort")
     exploratory = subcommands.add_parser("follow-exploratory", help="Run exploratory follow-only RQ1 and RQ2 checks")
     exploratory.add_argument("--topic", required=True, choices=topics)
+    bridge_matched = subcommands.add_parser("follow-bridge-matched", help="Compare distant partner shares within training degree bins")
+    bridge_matched.add_argument("--topic", required=True, choices=topics)
+    communities = subcommands.add_parser("follow-communities", help="Measure reaction crossing between follow communities")
+    communities.add_argument("--topic", required=True, choices=topics)
+    communities.add_argument("--communities", required=True, type=Path)
+    communities.add_argument("--runs", type=Path)
+    communities.add_argument("--output-dir", type=Path, help="Result directory (default: results/)")
     follow_figures = subcommands.add_parser("follow-figures", help="Plot the aggregate follow-only results")
     follow_figures.add_argument("--output-dir", type=Path, help="Figure directory (default: figures/)")
+    final = subcommands.add_parser("final", help="Rebuild the final archive analysis for both topics")
+    final.add_argument("--dry-run", action="store_true", help="Print the commands without running them")
+    final.add_argument("--from", dest="start", metavar="STEP", choices=[name for name, _ in FINAL_STEPS],
+                       help="Start at the named step shown in the run listing")
+    compare = subcommands.add_parser("compare-results", help="Compare rebuilt JSON with the saved result values")
+    compare.add_argument("--baseline", required=True, type=Path, metavar="DIR")
     dry_run = subcommands.add_parser("dry-run", help="Time production stages using only random labels")
     dry_run.add_argument("--topic", choices=topics, required=True)
     dry_run.add_argument("--random-labels", action="store_true", required=True)
@@ -78,11 +105,9 @@ def main(argv: list[str] | None = None) -> int:
                            help="Check only this JSON file (repeatable)")
     selection.add_argument("--synthetic", action="store_true",
                            help="Check all synthetic results and figures in the manifest")
-    package = subcommands.add_parser("package", help="Validate and list the submission contents")
-    package.add_argument("--dry-run", required=True, action="store_true")
-    package.add_argument("--allow-draft", action="store_true", help="Skip the freeze and report checks")
-    package.add_argument("--staging-dir", type=Path, help="Directory containing the prepared private bundle")
-    package.add_argument("--report-source", type=Path, default=Path("report/final.md"), help="Final Markdown or LaTeX source")
+    package = subcommands.add_parser("package", help="Write the public submission archive")
+    package.add_argument("--dry-run", action="store_true", help="List the validated members and their sizes")
+    package.add_argument("--report", type=Path, metavar="PATH.pdf", help="Include the final report PDF")
     diagnostics = subcommands.add_parser("null-diagnostics", help="Run synthetic directed-null diagnostics")
     mode = diagnostics.add_mutually_exclusive_group(required=True)
     mode.add_argument("--synthetic", action="store_true", help="Run and plot the synthetic chains")
@@ -173,15 +198,21 @@ def main(argv: list[str] | None = None) -> int:
         from .g2_rehearsal import rehearse
 
         return rehearse(args.source, args.workspace, args.mode, keep=args.keep)
-    if args.target in {"rebuild-check", "package"}:
+    if args.target == "final":
+        return run_final(PROJECT_ROOT, start=args.start, dry_run=args.dry_run)
+    if args.target in {"rebuild-check", "compare-results", "package"}:
         try:
             if args.target == "rebuild-check":
                 from .rebuild import rebuild_check
 
                 return rebuild_check(args.manifest, args.results_dir, args.only, synthetic=args.synthetic)
-            from .submission import package_listing
+            if args.target == "compare-results":
+                from .rebuild import compare_results
 
-            return package_listing(args.staging_dir, args.report_source, allow_draft=args.allow_draft)
+                return compare_results(PROJECT_ROOT / "results", args.baseline)
+            from .submission import write_package
+
+            return write_package(PROJECT_ROOT, args.report, dry_run=args.dry_run)
         except (OSError, ValueError, KeyError, ArithmeticError) as error:
             parser.exit(1, f"{args.target}: {error}\n")
     if args.target == "dry-run":
@@ -240,6 +271,29 @@ def main(argv: list[str] | None = None) -> int:
         except (OSError, ValueError, KeyError) as error:
             parser.exit(1, f"follow-figures: {error}\n")
         return 0
+    if args.target in {"live-harvest", "live-follows", "live-support", "live-analysis"}:
+        from sqlite3 import Error as SQLiteError
+
+        try:
+            if args.target == "live-harvest":
+                from .live.harvest import run
+
+                run(PROJECT_ROOT)
+            elif args.target == "live-follows":
+                from .live.follows import run
+
+                run(args.topic, limit=args.limit, project=PROJECT_ROOT)
+            elif args.target == "live-support":
+                from .live.support import run
+
+                run(args.topic, project=PROJECT_ROOT)
+            else:
+                from .live.analysis import run
+
+                print(run(args.topic, incomplete=args.incomplete, pilot=args.pilot, project=PROJECT_ROOT).name)
+        except (OSError, ValueError, RuntimeError, SQLiteError) as error:
+            parser.exit(1, f"{args.target}: {error}\n")
+        return 0
     if args.target == "follow-null":
         from .follow_null import run_follow_null
 
@@ -252,9 +306,28 @@ def main(argv: list[str] | None = None) -> int:
         from .follow_null_exploratory import run_follow_null_exploratory
 
         try:
-            print(run_follow_null_exploratory(args.topic, project=PROJECT_ROOT))
+            print(run_follow_null_exploratory(args.topic, population=args.population, project=PROJECT_ROOT))
         except (OSError, ValueError, RuntimeError, KeyError) as error:
             parser.exit(1, f"follow-null-exploratory: {error}\n")
+        return 0
+    if args.target == "follow-communities":
+        from .follow_communities import run_follow_communities
+
+        try:
+            output = run_follow_communities(args.topic, args.communities, args.runs,
+                                            project=PROJECT_ROOT, output_dir=args.output_dir)
+            print(f"follow-communities: wrote {output.name}")
+        except (OSError, ValueError, RuntimeError, KeyError) as error:
+            parser.exit(1, f"follow-communities: {error}\n")
+        return 0
+    if args.target == "follow-bridge-matched":
+        from .follow_bridge_matched import run_follow_bridge_matched
+
+        try:
+            output = run_follow_bridge_matched(args.topic, project=PROJECT_ROOT)
+            print(f"results/{output.name}")
+        except (OSError, ValueError, RuntimeError, KeyError) as error:
+            parser.exit(1, f"follow-bridge-matched: {error}\n")
         return 0
     if args.target in {"follow-index", "proximity"}:
         import json
@@ -276,7 +349,7 @@ def main(argv: list[str] | None = None) -> int:
         except (OSError, ValueError, RuntimeError, KeyError, DuckDBError) as error:
             parser.exit(1, f"{args.target}: {error}\n")
         return 0
-    if args.target in {"core", "follow-only", "follow-exploratory", "kappa-validation", "results-manifest",
+    if args.target in {"core", "follow-only", "topic-overlap", "follow-exploratory", "kappa-validation", "results-manifest",
                        "check-report", "supporting"}:
         command = subprocess.list2cmdline(["python", "-m", "wtad", *invocation])
         try:
@@ -284,6 +357,11 @@ def main(argv: list[str] | None = None) -> int:
                 from .follow_only import run_follow_only
 
                 run_follow_only(args.topic, project=PROJECT_ROOT, command=command)
+                return 0
+            if args.target == "topic-overlap":
+                from .topic_overlap import run_topic_overlap
+
+                run_topic_overlap(project=PROJECT_ROOT, command=command)
                 return 0
             if args.target == "follow-exploratory":
                 from .follow_exploratory import run_follow_exploratory

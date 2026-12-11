@@ -137,7 +137,7 @@ def test_proximity_publishes_aggregate_manifest_and_brief(tmp_path, monkeypatch,
     assert rebuild_check(manifest, results, filenames) == 0
     rebuild_output = capsys.readouterr().out.splitlines()[-1]
     assert "2 expected results, 0 discrepancies" in rebuild_output
-    assert {path.name for path in _public_artifacts(project)} == {"MANIFEST.json", *filenames}
+    assert {name.split("/")[1] for name, _ in _public_artifacts(project)} == {"MANIFEST.json", *filenames}
 
     # The proximity lines render even while the independent CP1 inputs are pending.
     assert cli.main(["cp1-brief", "--results-dir", str(results)]) == 3
@@ -301,9 +301,10 @@ def test_stratified_coding_is_blind_and_keeps_controls(tmp_path):
         rq2._prepare_frame(db, files["events"], files["sides"], files["proximity"], files["users"], 3)
         sample, counts = rq2._draw_cells(db, IP, by_overlap=True)
     assert {row["cell"] for row in sample} == {"reply:A→B:far", "reply:A→B:near", "reply:within:far", "reply:within:near"}
-    sample = [row | {"actor_text": "Example", "target_text": "Another example", "recovery_status": "recovered",
-                     "actor_text_status": "recovered", "position": "other", "hostility": "no",
-                     "context_sufficient": "yes"} for row in sample]
+    texts = dict(zip(("actor_text", "target_text"), ("Example", "Another example"), strict=True))
+    sample = [row | texts | {"recovery_status": "recovered",
+                             "actor_text_status": "recovered", "position": "other", "hostility": "no",
+                             "context_sufficient": "yes"} for row in sample]
     keys = tmp_path / "keys"
     keys.mkdir()
     manifest = {"topic": IP, "teammate_mode": "half", "cells": counts, "overlap_stratified": True}

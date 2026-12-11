@@ -170,8 +170,10 @@ def _log_size(size):
 
 
 @njit(cache=True, nogil=True)
-def _percentiles(sizes, common, minimum):
+def _percentiles(sizes, common, minimum, far=None):
     result = np.full(len(common), np.nan)
+    if far is not None:
+        far[:] = False
     valid = np.flatnonzero((sizes[:, 0] > 0) & (sizes[:, 1] > 0))
     if len(valid) < minimum:
         return result
@@ -211,15 +213,19 @@ def _percentiles(sizes, common, minimum):
                 group = reference[starts[key]:starts[key + 1]]
                 rank = np.searchsorted(group, common[i], "left") + np.searchsorted(group, common[i], "right")
                 result[i] = rank / (2 * counts[key])
+                if far is not None:
+                    # The median cut includes ties even when their midrank is above one half.
+                    middle = counts[key] // 2
+                    far[i] = 2 * common[i] <= group[(counts[key] - 1) // 2] + group[middle]
                 pending -= 1
         width *= 2
     return result
 
 
-def _score(network, links, pairs, order, minimum):
+def _score(network, links, pairs, order, minimum, far=None):
     sizes, common = _overlaps(links, network.offsets, network.self_columns,
                               len(network.column_degrees), pairs, order)
-    return _percentiles(sizes, common, minimum)
+    return _percentiles(sizes, common, minimum, far)
 
 
 @njit(cache=True, nogil=True)

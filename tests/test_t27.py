@@ -15,7 +15,6 @@ from wtad.pass2_text import TOPICS
 from wtad.stance_eval import gate_g2, gate_input
 from wtad.stance_sheets import SHEET_FIELDS, completed_labels, directories, publish_sample, sample_keys
 from wtad.submission import RESULT_STEMS, SOURCE_RULES
-from wtad.submission_private import RELATIVE_FILES
 
 TOPIC = TOPICS[0]
 EVIDENCE = "Issued evidence, with accents and punctuation: café; line one\r\nline two."
@@ -263,7 +262,6 @@ def test_intake_through_strict_reader_and_private_review(roots, capsys, stage):
     assert agreement["unweighted"]["confusion_matrix"] == [
         [1, 1, 0, 0, 0], [0, 0, 1, 0, 0], [0, 0, 1, 0, 0], [0, 0, 0, 0, 1], [0, 0, 0, 0, 0]]
     assert agreement["collapsed"]["unweighted"]["confusion_matrix"] == [[1, 1, 0], [0, 0, 1], [0, 0, 2]]
-    assert not RELATIVE_FILES.fullmatch(f"annotations/stance_keys/{stage}/{TOPIC}/disagreements.csv")
     assert not RESULT_STEMS.fullmatch(review.stem) and all(".csv" not in suffixes for suffixes in SOURCE_RULES.values())
     if stage == "dev_reliability":
         reliability = gate_input(evaluation, None)

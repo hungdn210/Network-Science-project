@@ -1,0 +1,54 @@
+{
+  "generation": {
+    "config_files": {
+      "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27"
+    },
+    "config_sha256": "548dc04b178e4df0614415c88d1d78fa5a0218ad4632a756b83d0d0b261853c2",
+    "generating_command": "python -m wtad topic-overlap",
+    "git": {
+      "branch": "main",
+      "diff_sha256": "1b94e580756ad074cbd6d1446535eaca42e8008302f1749a61346394ec66d8b0",
+      "dirty": true,
+      "head": null
+    },
+    "pass1_reuse_key": null,
+    "pass2_manifest_sha256": null,
+    "plan_sha256": "2d5a5a24337f811c9bd6a5db8b9031d55757fa5c0df9a3c5a14bba400f0a7951",
+    "topic_inputs": {
+      "israel_palestine": {
+        "follow_only_sha256": "b304e4f14eef52d4e0df579bc925bfe611d6642991599970b6fe620d39b695c5",
+        "pass1_reuse_key": "90a2e007885ad41fe2c6e642cc902e8620dd1e6ec08b9f0e4cfde2412c8043cb",
+        "pass2_manifest_sha256": "479517621beb4295484fc600451c1f2808ac62b281ee1d4a5a17c89d5738c0c6",
+        "proximity_sha256": "609eaa064ad7e81dfd59f4e5c02ae9df1ad806032bc9b257266200aec01d24bb"
+      },
+      "russia_ukraine": {
+        "follow_only_sha256": "0eede33805ba50d7eff85a80636c289b6f34da83925fa9ae74520109ca4fbf62",
+        "pass1_reuse_key": "90a2e007885ad41fe2c6e642cc902e8620dd1e6ec08b9f0e4cfde2412c8043cb",
+        "pass2_manifest_sha256": "479517621beb4295484fc600451c1f2808ac62b281ee1d4a5a17c89d5738c0c6",
+        "proximity_sha256": "ad26573f55c6be7b23c611988dd88d5fdd274bd05e886478e11db321b722d573"
+      }
+    },
+    "utc_time": "2026-12-11T10:25:10.746225+00:00"
+  },
+  "intersection": {
+    "accounts": 1157,
+    "authors": 274,
+    "directed_pairs": 2921,
+    "posts": 102
+  },
+  "status": "descriptive",
+  "topics": {
+    "israel_palestine": {
+      "accounts": 7222,
+      "authors": 2519,
+      "directed_pairs": 156404,
+      "posts": 11984
+    },
+    "russia_ukraine": {
+      "accounts": 2557,
+      "authors": 817,
+      "directed_pairs": 26273,
+      "posts": 4793
+    }
+  }
+}
