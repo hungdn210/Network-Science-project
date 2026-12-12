@@ -105,7 +105,10 @@ To make the zip with a report, run `uv run --locked python -m wtad package --rep
 
 After `follow-only`, use Claudio's private partition with
 `uv run --locked python -m wtad follow-communities --topic TOPIC --communities PATH.csv`.
-Add `--runs PATH.csv` if you have the ten-run file. Allow TIME? for this step.
+Add `--runs PATH.csv` if you have the ten-run file. Allow 4 to 11 minutes for
+Israel–Palestine and 1 minute for Russia–Ukraine. On 12 December the ten-run file was
+rebuilt from Claudio's notebook (networkx 3.7, same input order). Its ten modularity
+values equal his exactly, and its highest-modularity run equals his partition.
 
 In January, use the December database under the data root at `live_2026/sample.sqlite`.
 During collection, harvest within Jetstream's retention window. Follows start
