@@ -2,7 +2,7 @@
 
 *For Nicola and Claudio. Written on 10 December 2026.*
 
-The same story with pictures: [slides for 14 December](report/slides/check_in_2_2026-12-14.pdf). The results below are first results and may still change a little.
+The same story with pictures: [slides for 14 December](report/slides/check_in_2_2026-12-14.pdf) and [what Harry says, with likely questions](report/slides/check_in_2_script_2026-12-14.md). The results below are first results and may still change a little.
 
 ## What we ask
 
