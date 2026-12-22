@@ -19,7 +19,7 @@
       "generating_command": null,
       "git": {
         "branch": "main",
-        "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
         "dirty": true,
         "head": null
       },
@@ -750,7 +750,7 @@
       "generating_command": "python -m wtad rq1 --synthetic",
       "git": {
         "branch": "main",
-        "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
         "dirty": true,
         "head": null
       },
@@ -789,7 +789,7 @@
       "generating_command": "python -m wtad rq1 --synthetic",
       "git": {
         "branch": "main",
-        "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
         "dirty": true,
         "head": null
       },
@@ -902,7 +902,7 @@
       "generating_command": "python -m wtad null-diagnostics --synthetic",
       "git": {
         "branch": "main",
-        "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
         "dirty": true,
         "head": null
       },
@@ -931,7 +931,7 @@
       "generating_command": "python -m wtad null-diagnostics --synthetic",
       "git": {
         "branch": "main",
-        "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
         "dirty": true,
         "head": null
       },
@@ -970,7 +970,7 @@
       "generating_command": "python scripts/plot_release_gap.py results/release_gap.json figures/release_gap_monthly.png",
       "git": {
         "branch": "main",
-        "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
         "dirty": true,
         "head": null
       },
@@ -1009,7 +1009,7 @@
       "generating_command": "python -m wtad rq1 --synthetic",
       "git": {
         "branch": "main",
-        "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
         "dirty": true,
         "head": null
       },
@@ -1048,7 +1048,7 @@
       "generating_command": "python -m wtad rq1 --synthetic",
       "git": {
         "branch": "main",
-        "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
         "dirty": true,
         "head": null
       },
@@ -1087,7 +1087,7 @@
       "generating_command": "python -m wtad rq2 --synthetic",
       "git": {
         "branch": "main",
-        "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
         "dirty": true,
         "head": null
       },
@@ -1126,7 +1126,7 @@
       "generating_command": "python -m wtad rq3 --synthetic",
       "git": {
         "branch": "main",
-        "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
         "dirty": true,
         "head": null
       },
@@ -1165,7 +1165,7 @@
       "generating_command": "python -m wtad rq3 --synthetic",
       "git": {
         "branch": "main",
-        "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
         "dirty": true,
         "head": null
       },
@@ -1204,7 +1204,7 @@
       "generating_command": "python -m wtad supporting --s2",
       "git": {
         "branch": "main",
-        "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
         "dirty": true,
         "head": null
       },
@@ -1407,7 +1407,7 @@
       "generating_command": null,
       "git": {
         "branch": "main",
-        "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
         "dirty": true,
         "head": null
       },
@@ -1443,7 +1443,7 @@
       "generating_command": null,
       "git": {
         "branch": "main",
-        "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
         "dirty": true,
         "head": null
       },
@@ -1809,7 +1809,7 @@
       "generating_command": "python -m wtad rq1 --synthetic",
       "git": {
         "branch": "main",
-        "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
         "dirty": true,
         "head": null
       },
@@ -1838,6 +1838,70 @@
       "provenance_sources": "producer",
       "sha256": "1bd7660839e7e55c36629b4370015a45c0dc7a22995e3932b76d9722f1677281",
       "utc_time": null
+    },
+    "results/live_2026_exploratory_israel_palestine.json": {
+      "database_sha256": "7c55341f83a26e62b425b5df2a848626df41329cfda39a88d86144cfc3dabddc",
+      "day_utc": "2026-12-22",
+      "package_versions": {
+        "networkx": "3.7",
+        "numba": "0.68.1",
+        "numpy": "2.5.5",
+        "pyarrow": "26.0.1",
+        "python": "3.12.14",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1",
+        "wtad": "0.1.0"
+      },
+      "plan_sha256": "a885a6dce86d67a870b763f565fb0bce287123f0894515adc4431a8ebf2f7319",
+      "provenance_sources": "producer",
+      "sha256": "89bc7cca874f49831cfbef7f7ddb2da22a6b23f2337b9c7878957e0ae5c4c984"
+    },
+    "results/live_2026_exploratory_russia_ukraine.json": {
+      "database_sha256": "7c55341f83a26e62b425b5df2a848626df41329cfda39a88d86144cfc3dabddc",
+      "day_utc": "2026-12-22",
+      "package_versions": {
+        "networkx": "3.7",
+        "numba": "0.68.1",
+        "numpy": "2.5.5",
+        "pyarrow": "26.0.1",
+        "python": "3.12.14",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1",
+        "wtad": "0.1.0"
+      },
+      "plan_sha256": "a885a6dce86d67a870b763f565fb0bce287123f0894515adc4431a8ebf2f7319",
+      "provenance_sources": "producer",
+      "sha256": "c3f38e552ba64bc0a43a64433464a3cd872e2b015e4f62e6f7e897ce56596f7c"
+    },
+    "results/live_2026_israel_palestine.json": {
+      "database_sha256": "7c55341f83a26e62b425b5df2a848626df41329cfda39a88d86144cfc3dabddc",
+      "day_utc": "2026-12-22",
+      "package_versions": {
+        "numba": "0.68.1",
+        "numpy": "2.5.5",
+        "pyarrow": "26.0.1",
+        "python": "3.12.14",
+        "scipy": "1.18.1",
+        "wtad": "0.1.0"
+      },
+      "plan_sha256": "a885a6dce86d67a870b763f565fb0bce287123f0894515adc4431a8ebf2f7319",
+      "provenance_sources": "producer",
+      "sha256": "ef67b3ace5d0c1e06d6a144560e572cdc4869da3b1b37263783c215ca4a03c3b"
+    },
+    "results/live_2026_russia_ukraine.json": {
+      "database_sha256": "7c55341f83a26e62b425b5df2a848626df41329cfda39a88d86144cfc3dabddc",
+      "day_utc": "2026-12-22",
+      "package_versions": {
+        "numba": "0.68.1",
+        "numpy": "2.5.5",
+        "pyarrow": "26.0.1",
+        "python": "3.12.14",
+        "scipy": "1.18.1",
+        "wtad": "0.1.0"
+      },
+      "plan_sha256": "a885a6dce86d67a870b763f565fb0bce287123f0894515adc4431a8ebf2f7319",
+      "provenance_sources": "producer",
+      "sha256": "b680073a4f0d3ba21194a04691bd8af82ac148815b48a851bb374b99ac10dc4f"
     },
     "results/network_description_israel_palestine.json": {
       "config_files": {
@@ -1884,7 +1948,7 @@
       "generating_command": "python -m wtad null-diagnostics --synthetic",
       "git": {
         "branch": "main",
-        "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
         "dirty": true,
         "head": null
       },
@@ -1910,7 +1974,7 @@
       "generating_command": "python -m wtad pass1-reconcile",
       "git": {
         "branch": "main",
-        "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
         "dirty": true,
         "head": null
       },
@@ -1936,7 +2000,7 @@
       "generating_command": "python -m wtad pass1-reconcile --limit-members 2000 --trial-suffix tthreee",
       "git": {
         "branch": "main",
-        "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
         "dirty": true,
         "head": null
       },
@@ -2020,6 +2084,42 @@
       "sha256": "ff18ad530b9073a0cb21a9bafea2c9c803ce121617555cac44672b60245171a6",
       "utc_time": "2026-12-11T16:54:16.858297+00:00"
     },
+    "results/plain_overlap.json": {
+      "config_files": {
+        "config/coders.toml": "2f28d92ca77198f8c0e723861bb54372185cfcc88191cfeaf317457b6247fa3a",
+        "config/dictionaries_v0.toml": "2d64ee364b0197b329c0a9ba69947d8688df42205d2d9d935d0e7c3f600d7f59",
+        "config/nulls.toml": "fcf16a51c92db7ae978727781985bd2e3585e65ceb2839f6717ea0684b01a1ba",
+        "config/pass1.toml": "af7c1b5b00a33f37508808ceee79cab46b41d694da542281b662c031a5946e81",
+        "config/pass2.toml": "e265afb6f5961808ebfea68af7495dc9ff1ccd358cf2b566fca55203060d8d27",
+        "config/paths.example.toml": "b4133a0e5668547ea5faa07d93a928ee38cb1d7236054e6259583a45080e1efb",
+        "config/project.toml": "f3d1f8ef657fe7e96db9959a6c7424c9760d414800a55e2cb0cd36a5ac7bf2d5",
+        "config/propositions_v0.toml": "27377b4095890e93ca0ac46d84307265fbc91b9021a5145266c6b154c9ff41d4",
+        "config/rq2.toml": "c2cce1f8287844566ec80dcafbe6829b8c446e0bf951e8c25334187f87f5b006",
+        "config/stance.toml": "dcaf23e150fb580dd1fc7780a61dbd3bb02854999a9f387a32cc311ff7d2800a",
+        "config/stance_thresholds.toml": "bb818d94731d824aaa89782eef325da38656a60287e2192120096945734c5263",
+        "config/superset_terms.toml": "6378fdc41c840bcbd290cb6b7e38b8531d1a4090bee630140a1451ecc7f1c208"
+      },
+      "config_sha256": "fbbfce28cbdaf3e5e687e5b4ec3cccb145d306f9909742706b31fc98a701704d",
+      "generating_command": null,
+      "git": {
+        "branch": "main",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
+        "dirty": true,
+        "head": null
+      },
+      "pass1_reuse_key": null,
+      "pass2_manifest_sha256": null,
+      "provenance_sources": {
+        "config": "inventory snapshot",
+        "generating_command": "unavailable",
+        "git": "inventory snapshot",
+        "pass1_reuse_key": "not applicable",
+        "pass2_manifest_sha256": "not applicable",
+        "utc_time": "file modification time"
+      },
+      "sha256": "2834ae15197d560932e53a12b56c85f6082c25fa8204beae43f9b80eae9be350",
+      "utc_time": "2026-12-22T10:38:53.755619+00:00"
+    },
     "results/proximity_feasibility_israel_palestine.json": {
       "base_generating_command": "python -m wtad proximity --topic israel_palestine",
       "config_files": {
@@ -2079,7 +2179,7 @@
       "generating_command": "python -m wtad.release_gap --data-root D:/Network_Science_Data",
       "git": {
         "branch": "main",
-        "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
         "dirty": true,
         "head": null
       },
@@ -2136,7 +2236,7 @@
       "generating_command": "python -m wtad rq1 --synthetic",
       "git": {
         "branch": "main",
-        "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
         "dirty": true,
         "head": null
       },
@@ -2172,7 +2272,7 @@
       "generating_command": "python -m wtad rq2 --synthetic",
       "git": {
         "branch": "main",
-        "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
         "dirty": true,
         "head": null
       },
@@ -2208,7 +2308,7 @@
       "generating_command": "python -m wtad rq3 --synthetic",
       "git": {
         "branch": "main",
-        "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
         "dirty": true,
         "head": null
       },
@@ -2257,7 +2357,7 @@
       "generating_command": "python -m wtad supporting --s2",
       "git": {
         "branch": "main",
-        "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+        "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
         "dirty": true,
         "head": null
       },
@@ -2326,11 +2426,11 @@
     "config_sha256": "fbbfce28cbdaf3e5e687e5b4ec3cccb145d306f9909742706b31fc98a701704d",
     "git": {
       "branch": "main",
-      "diff_sha256": "81927138e7ababd3bc71eb1425fc1154ac47778ed8f84c119d64276077600347",
+      "diff_sha256": "89d7dc2f3f0b01e521d6551a7f9981d2db99fc8ab7f1accf4fd8c7b5acae9709",
       "dirty": true,
       "head": null
     },
-    "utc_time": "2026-12-12T10:32:04.687136+00:00"
+    "utc_time": "2026-12-22T12:58:37.931903+00:00"
   },
   "schema_version": 1
 }

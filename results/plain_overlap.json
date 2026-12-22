@@ -1,0 +1,536 @@
+{
+  "bootstrap_draws": 999,
+  "bootstrap_seed": 20261210,
+  "notes": [
+    "The headline sample is the retained common cohort. Percentiles use the reference of all retained pairs.",
+    "Full lists come from the follow index, which deduplicates edges and removes self-follows. Each focal account is removed from the other account's list. This is also the primary score's followee set. Top-1% trimming applies only to a separate robustness score, so Jaccard is computed once.",
+    "An empty union is assigned zero Jaccard. Empty unions are counted once per directed pair within each scope.",
+    "Layer length summaries give equal weight to each distinct reactor within a post and layer. Counts use the same focal-account exclusion as Jaccard. Contrasts give each matched post equal weight.",
+    "OLS uses one row per scored directed pair across all retained layers, an intercept, log1p of each followee count, and their product. Residual contrasts are exploratory. The OLS fit is fixed in the bootstrap.",
+    "Each outcome uses the headline contrast's author-block bootstrap stream and a 95% percentile interval."
+  ],
+  "topics": {
+    "israel_palestine": {
+      "contrasts": {
+        "quote_minus_repost": {
+          "empty_union_pairs": 0,
+          "jaccard": {
+            "authors": 1863,
+            "bootstrap_stream_name": "israel_palestine.secondary.quote_minus_repost",
+            "defined_bootstrap_draws": 999,
+            "estimate": -0.22022853270638748,
+            "interval95": [
+              -0.31091246026806907,
+              -0.1311725841259149
+            ],
+            "layer_means": {
+              "quote": 3.5311850834473844,
+              "repost": 3.751413616153772
+            },
+            "posts": 7013,
+            "units": "percentage points"
+          },
+          "length_adjusted_jaccard": {
+            "authors": 1863,
+            "bootstrap_stream_name": "israel_palestine.secondary.quote_minus_repost",
+            "defined_bootstrap_draws": 999,
+            "estimate": -0.15978371971243602,
+            "interval95": [
+              -0.24766387262968848,
+              -0.07566077530581933
+            ],
+            "layer_means": {
+              "quote": 0.24646421797948118,
+              "repost": 0.4062479376919172
+            },
+            "posts": 7013,
+            "units": "percentage points"
+          },
+          "length_by_layer": {
+            "quote": {
+              "mean_log_reactor_followees": 5.9176469008168535,
+              "mean_log_shorter_followee_list": 5.136298249101691,
+              "median_log_reactor_followees": 5.950642552587727,
+              "reactor_observations": 18115
+            },
+            "repost": {
+              "mean_log_reactor_followees": 6.010004553332555,
+              "mean_log_shorter_followee_list": 5.462938518340109,
+              "median_log_reactor_followees": 6.008813185442595,
+              "reactor_observations": 99938
+            }
+          },
+          "published_score": -1.8,
+          "reactor_log_followees": {
+            "authors": 1863,
+            "bootstrap_stream_name": "israel_palestine.secondary.quote_minus_repost",
+            "defined_bootstrap_draws": 999,
+            "estimate": -0.12464944993105528,
+            "interval95": [
+              -0.1551003888202686,
+              -0.0968463047819185
+            ],
+            "layer_means": {
+              "quote": 5.927666193386362,
+              "repost": 6.052315643317417
+            },
+            "posts": 7013,
+            "units": "log(1 + followees)"
+          },
+          "score": {
+            "authors": 1863,
+            "bootstrap_stream_name": "israel_palestine.secondary.quote_minus_repost",
+            "defined_bootstrap_draws": 999,
+            "estimate": -1.8001017927280352,
+            "interval95": [
+              -2.4340211012168047,
+              -1.1363744072524222
+            ],
+            "layer_means": {
+              "quote": 55.068013459371286,
+              "repost": 56.86811525209933
+            },
+            "posts": 7013,
+            "units": "percentile points"
+          }
+        },
+        "reply_minus_quote": {
+          "empty_union_pairs": 0,
+          "jaccard": {
+            "authors": 1660,
+            "bootstrap_stream_name": "israel_palestine.secondary.reply_minus_quote",
+            "defined_bootstrap_draws": 999,
+            "estimate": 0.2669706745467788,
+            "interval95": [
+              0.16015600483177217,
+              0.36068303648632855
+            ],
+            "layer_means": {
+              "quote": 3.3362187790144855,
+              "reply": 3.603189453561264
+            },
+            "posts": 4850,
+            "units": "percentage points"
+          },
+          "length_adjusted_jaccard": {
+            "authors": 1660,
+            "bootstrap_stream_name": "israel_palestine.secondary.reply_minus_quote",
+            "defined_bootstrap_draws": 999,
+            "estimate": 0.275220237113028,
+            "interval95": [
+              0.167396812645028,
+              0.37095655863653043
+            ],
+            "layer_means": {
+              "quote": 0.04800654600597831,
+              "reply": 0.3232267831190063
+            },
+            "posts": 4850,
+            "units": "percentage points"
+          },
+          "length_by_layer": {
+            "quote": {
+              "mean_log_reactor_followees": 5.913365331267467,
+              "mean_log_shorter_followee_list": 5.11048050133408,
+              "median_log_reactor_followees": 5.924255797414532,
+              "reactor_observations": 15030
+            },
+            "reply": {
+              "mean_log_reactor_followees": 5.86351640233298,
+              "mean_log_shorter_followee_list": 5.190498635209451,
+              "median_log_reactor_followees": 5.908082938168931,
+              "reactor_observations": 13979
+            }
+          },
+          "published_score": 2.147,
+          "reactor_log_followees": {
+            "authors": 1660,
+            "bootstrap_stream_name": "israel_palestine.secondary.reply_minus_quote",
+            "defined_bootstrap_draws": 999,
+            "estimate": -0.05019202170572414,
+            "interval95": [
+              -0.08907339580148112,
+              -0.011357453261942407
+            ],
+            "layer_means": {
+              "quote": 5.929122427251331,
+              "reply": 5.878930405545606
+            },
+            "posts": 4850,
+            "units": "log(1 + followees)"
+          },
+          "score": {
+            "authors": 1660,
+            "bootstrap_stream_name": "israel_palestine.secondary.reply_minus_quote",
+            "defined_bootstrap_draws": 999,
+            "estimate": 2.147172240340908,
+            "interval95": [
+              1.3575717532805482,
+              2.8819137039983893
+            ],
+            "layer_means": {
+              "quote": 52.60891678256093,
+              "reply": 54.75608902290183
+            },
+            "posts": 4850,
+            "units": "percentile points"
+          }
+        },
+        "reply_minus_repost": {
+          "empty_union_pairs": 0,
+          "jaccard": {
+            "authors": 2519,
+            "bootstrap_stream_name": "israel_palestine.primary",
+            "defined_bootstrap_draws": 999,
+            "estimate": -0.024887360633368133,
+            "interval95": [
+              -0.10251082150555874,
+              0.052324497207847605
+            ],
+            "layer_means": {
+              "reply": 4.25254823611501,
+              "repost": 4.277435596748378
+            },
+            "posts": 11984,
+            "units": "percentage points"
+          },
+          "length_adjusted_jaccard": {
+            "authors": 2519,
+            "bootstrap_stream_name": "israel_palestine.primary",
+            "defined_bootstrap_draws": 999,
+            "estimate": 0.0705162854379565,
+            "interval95": [
+              -0.010974207016908159,
+              0.14673997903246744
+            ],
+            "layer_means": {
+              "reply": 0.8729464231525121,
+              "repost": 0.8024301377145557
+            },
+            "posts": 11984,
+            "units": "percentage points"
+          },
+          "length_by_layer": {
+            "reply": {
+              "mean_log_reactor_followees": 5.896419296496063,
+              "mean_log_shorter_followee_list": 5.351736719820547,
+              "median_log_reactor_followees": 5.950642552587727,
+              "reactor_observations": 23637
+            },
+            "repost": {
+              "mean_log_reactor_followees": 6.021506557072999,
+              "mean_log_shorter_followee_list": 5.513935158397835,
+              "median_log_reactor_followees": 6.013715156042802,
+              "reactor_observations": 111688
+            }
+          },
+          "published_score": -0.823,
+          "reactor_log_followees": {
+            "authors": 2519,
+            "bootstrap_stream_name": "israel_palestine.primary",
+            "defined_bootstrap_draws": 999,
+            "estimate": -0.16247339090841206,
+            "interval95": [
+              -0.19043541359843907,
+              -0.1358772006233814
+            ],
+            "layer_means": {
+              "reply": 5.919807776749876,
+              "repost": 6.082281167658288
+            },
+            "posts": 11984,
+            "units": "log(1 + followees)"
+          },
+          "score": {
+            "authors": 2519,
+            "bootstrap_stream_name": "israel_palestine.primary",
+            "defined_bootstrap_draws": 999,
+            "estimate": -0.8231955412748622,
+            "interval95": [
+              -1.5954480065980647,
+              -0.07089613178042876
+            ],
+            "layer_means": {
+              "reply": 59.78904304751808,
+              "repost": 60.61223858879294
+            },
+            "posts": 11984,
+            "units": "percentile points"
+          }
+        }
+      },
+      "empty_union_scored_pairs": 0,
+      "length_adjustment": {
+        "coefficients_pp": {
+          "interaction": 0.4063852822598881,
+          "intercept": 10.379089331782007,
+          "log_author": -1.9089412316105792,
+          "log_reactor": -1.697697413772413
+        },
+        "fit_pairs": 396663,
+        "rank": 4
+      }
+    },
+    "russia_ukraine": {
+      "contrasts": {
+        "quote_minus_repost": {
+          "empty_union_pairs": 0,
+          "jaccard": {
+            "authors": 630,
+            "bootstrap_stream_name": "russia_ukraine.secondary.quote_minus_repost",
+            "defined_bootstrap_draws": 999,
+            "estimate": -0.0003431832489994148,
+            "interval95": [
+              -0.17529979859215228,
+              0.20851089826705352
+            ],
+            "layer_means": {
+              "quote": 3.6599727916777667,
+              "repost": 3.6603159749267657
+            },
+            "posts": 2568,
+            "units": "percentage points"
+          },
+          "length_adjusted_jaccard": {
+            "authors": 630,
+            "bootstrap_stream_name": "russia_ukraine.secondary.quote_minus_repost",
+            "defined_bootstrap_draws": 999,
+            "estimate": 0.0340073277510534,
+            "interval95": [
+              -0.15628525211342315,
+              0.2802483755383071
+            ],
+            "layer_means": {
+              "quote": 0.06848729975468654,
+              "repost": 0.034479972003633154
+            },
+            "posts": 2568,
+            "units": "percentage points"
+          },
+          "length_by_layer": {
+            "quote": {
+              "mean_log_reactor_followees": 5.987525670617997,
+              "mean_log_shorter_followee_list": 4.0575583184024175,
+              "median_log_reactor_followees": 5.981414211254481,
+              "reactor_observations": 3829
+            },
+            "repost": {
+              "mean_log_reactor_followees": 6.19193945049509,
+              "mean_log_shorter_followee_list": 4.372229206644985,
+              "median_log_reactor_followees": 6.212606095751519,
+              "reactor_observations": 12660
+            }
+          },
+          "published_score": -2.391,
+          "reactor_log_followees": {
+            "authors": 630,
+            "bootstrap_stream_name": "russia_ukraine.secondary.quote_minus_repost",
+            "defined_bootstrap_draws": 999,
+            "estimate": -0.21109457438033843,
+            "interval95": [
+              -0.25403953070594687,
+              -0.1628457418813695
+            ],
+            "layer_means": {
+              "quote": 5.993978762685375,
+              "repost": 6.2050733370657145
+            },
+            "posts": 2568,
+            "units": "log(1 + followees)"
+          },
+          "score": {
+            "authors": 630,
+            "bootstrap_stream_name": "russia_ukraine.secondary.quote_minus_repost",
+            "defined_bootstrap_draws": 999,
+            "estimate": -2.391163542976855,
+            "interval95": [
+              -4.002696476364792,
+              -0.45506484187457474
+            ],
+            "layer_means": {
+              "quote": 52.840848153792365,
+              "repost": 55.23201169676921
+            },
+            "posts": 2568,
+            "units": "percentile points"
+          }
+        },
+        "reply_minus_quote": {
+          "empty_union_pairs": 0,
+          "jaccard": {
+            "authors": 496,
+            "bootstrap_stream_name": "russia_ukraine.secondary.reply_minus_quote",
+            "defined_bootstrap_draws": 999,
+            "estimate": 0.2327632738497556,
+            "interval95": [
+              -0.0311591063914781,
+              0.5038147153890827
+            ],
+            "layer_means": {
+              "quote": 3.6526145344629266,
+              "reply": 3.885377808312683
+            },
+            "posts": 1480,
+            "units": "percentage points"
+          },
+          "length_adjusted_jaccard": {
+            "authors": 496,
+            "bootstrap_stream_name": "russia_ukraine.secondary.reply_minus_quote",
+            "defined_bootstrap_draws": 999,
+            "estimate": 0.25789455159028096,
+            "interval95": [
+              0.0023739276931051363,
+              0.5222030457143787
+            ],
+            "layer_means": {
+              "quote": -0.12519668170774886,
+              "reply": 0.13269786988253207
+            },
+            "posts": 1480,
+            "units": "percentage points"
+          },
+          "length_by_layer": {
+            "quote": {
+              "mean_log_reactor_followees": 6.012664521587377,
+              "mean_log_shorter_followee_list": 4.181599139678414,
+              "median_log_reactor_followees": 5.988961416889864,
+              "reactor_observations": 2541
+            },
+            "reply": {
+              "mean_log_reactor_followees": 6.073765185314911,
+              "mean_log_shorter_followee_list": 4.16244378728335,
+              "median_log_reactor_followees": 6.131226489483141,
+              "reactor_observations": 2817
+            }
+          },
+          "published_score": 1.286,
+          "reactor_log_followees": {
+            "authors": 496,
+            "bootstrap_stream_name": "russia_ukraine.secondary.reply_minus_quote",
+            "defined_bootstrap_draws": 999,
+            "estimate": 0.02612568188210631,
+            "interval95": [
+              -0.04087131763081607,
+              0.09209490586569129
+            ],
+            "layer_means": {
+              "quote": 6.0309868468531045,
+              "reply": 6.057112528735211
+            },
+            "posts": 1480,
+            "units": "log(1 + followees)"
+          },
+          "score": {
+            "authors": 496,
+            "bootstrap_stream_name": "russia_ukraine.secondary.reply_minus_quote",
+            "defined_bootstrap_draws": 999,
+            "estimate": 1.2858141442038604,
+            "interval95": [
+              0.04142718135318927,
+              2.760546580287635
+            ],
+            "layer_means": {
+              "quote": 52.391380265714304,
+              "reply": 53.67719440991816
+            },
+            "posts": 1480,
+            "units": "percentile points"
+          }
+        },
+        "reply_minus_repost": {
+          "empty_union_pairs": 0,
+          "jaccard": {
+            "authors": 817,
+            "bootstrap_stream_name": "russia_ukraine.primary",
+            "defined_bootstrap_draws": 999,
+            "estimate": 0.022815482886407962,
+            "interval95": [
+              -0.17528929271865307,
+              0.22427126637652753
+            ],
+            "layer_means": {
+              "reply": 4.5036621229573734,
+              "repost": 4.480846640070966
+            },
+            "posts": 4793,
+            "units": "percentage points"
+          },
+          "length_adjusted_jaccard": {
+            "authors": 817,
+            "bootstrap_stream_name": "russia_ukraine.primary",
+            "defined_bootstrap_draws": 999,
+            "estimate": 0.03208097816876074,
+            "interval95": [
+              -0.1418597682502582,
+              0.26111725449247186
+            ],
+            "layer_means": {
+              "reply": 0.7089572869325165,
+              "repost": 0.6768763087637557
+            },
+            "posts": 4793,
+            "units": "percentage points"
+          },
+          "length_by_layer": {
+            "reply": {
+              "mean_log_reactor_followees": 6.144127746044348,
+              "mean_log_shorter_followee_list": 4.12000297143848,
+              "median_log_reactor_followees": 6.171700597410915,
+              "reactor_observations": 7230
+            },
+            "repost": {
+              "mean_log_reactor_followees": 6.260791038822995,
+              "mean_log_shorter_followee_list": 4.322978432847805,
+              "median_log_reactor_followees": 6.269096283706261,
+              "reactor_observations": 19069
+            }
+          },
+          "published_score": -1.938,
+          "reactor_log_followees": {
+            "authors": 817,
+            "bootstrap_stream_name": "russia_ukraine.primary",
+            "defined_bootstrap_draws": 999,
+            "estimate": -0.16875050219154633,
+            "interval95": [
+              -0.20629209274847563,
+              -0.12709614591349805
+            ],
+            "layer_means": {
+              "reply": 6.144269551869566,
+              "repost": 6.313020054061112
+            },
+            "posts": 4793,
+            "units": "log(1 + followees)"
+          },
+          "score": {
+            "authors": 817,
+            "bootstrap_stream_name": "russia_ukraine.primary",
+            "defined_bootstrap_draws": 999,
+            "estimate": -1.9381025064195858,
+            "interval95": [
+              -4.99423218548503,
+              0.6563416013047438
+            ],
+            "layer_means": {
+              "reply": 56.618529088859404,
+              "repost": 58.556631595278986
+            },
+            "posts": 4793,
+            "units": "percentile points"
+          }
+        }
+      },
+      "empty_union_scored_pairs": 0,
+      "length_adjustment": {
+        "coefficients_pp": {
+          "interaction": 0.5193771444799203,
+          "intercept": 10.967628143520201,
+          "log_author": -2.19602552303445,
+          "log_reactor": -1.9294705769225282
+        },
+        "fit_pairs": 98568,
+        "rank": 4
+      }
+    }
+  }
+}

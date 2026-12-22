@@ -65,6 +65,9 @@ def main(argv: list[str] | None = None) -> int:
     live_mode = live_analysis.add_mutually_exclusive_group()
     live_mode.add_argument("--incomplete", action="store_true", help="Allow pending accounts from 23 December UTC")
     live_mode.add_argument("--pilot", action="store_true", help="Run a short analysis on a marked synthetic sample")
+    live_exploratory = subcommands.add_parser("live-exploratory", help="Run the section 16 December comparisons")
+    live_exploratory.add_argument("--topic", required=True, choices=topics)
+    live_exploratory.add_argument("--pilot", action="store_true", help="Use a marked synthetic sample")
     exploratory_null = subcommands.add_parser("follow-null-exploratory", help="Replay the follow null for exploratory RQ1 contrasts")
     exploratory_null.add_argument("--topic", required=True, choices=topics)
     exploratory_null.add_argument("--population", choices=("cohort", "all"), default="cohort")
@@ -276,7 +279,7 @@ def main(argv: list[str] | None = None) -> int:
         except (OSError, ValueError, KeyError) as error:
             parser.exit(1, f"follow-figures: {error}\n")
         return 0
-    if args.target in {"live-harvest", "live-follows", "live-support", "live-analysis"}:
+    if args.target in {"live-harvest", "live-follows", "live-support", "live-analysis", "live-exploratory"}:
         from sqlite3 import Error as SQLiteError
 
         try:
@@ -292,10 +295,14 @@ def main(argv: list[str] | None = None) -> int:
                 from .live.support import run
 
                 run(args.topic, project=PROJECT_ROOT)
-            else:
+            elif args.target == "live-analysis":
                 from .live.analysis import run
 
                 print(run(args.topic, incomplete=args.incomplete, pilot=args.pilot, project=PROJECT_ROOT).name)
+            else:
+                from .live.exploratory import run
+
+                print(run(args.topic, pilot=args.pilot, project=PROJECT_ROOT).name)
         except (OSError, ValueError, RuntimeError, SQLiteError) as error:
             parser.exit(1, f"{args.target}: {error}\n")
         return 0

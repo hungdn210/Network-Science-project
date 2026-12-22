@@ -1,8 +1,19 @@
 # Start here: our project in five minutes
 
-*For Nicola and Claudio. Written on 10 December 2026.*
+*For Nicola and Claudio. Written on 10 December 2026, updated on 22 December.*
 
 The same story with pictures: [slides for 14 December](report/slides/check_in_2_2026-12-14.pdf) and [what Harry says, with likely questions](report/slides/check_in_2_script_2026-12-14.md). The results below are first results and may still change a little.
+
+## New on 22 December: our own December sample
+
+We collected one week of new posts (11–17 December) and the follow lists of their authors and reactors. The rules were fixed in the [analysis plan](analysis_plan.md), section 14, before any score. Section 16 adds two exploratory measures, plain overlap and community crossing, written before they were computed.
+
+- **Quote result: not repeated with all accounts, partly repeated in the cohort.** Israel–Palestine quote minus repost is −1.03 points (95% interval −2.63 to 0.52), inside the range of random networks. Among accounts that use all three reactions it is −1.41 (−4.29 to 1.05), below the random range. Russia–Ukraine shows nothing. As Nicola predicted, one week is short: both values lie within the weekly ranges of the archive.
+- **Reply minus quote: not repeated** in either topic.
+- **New:** in December, Israel–Palestine repliers are further from the author than reposters: −2.67 points, beyond the random range, and the same in plain overlap and in community crossing (replies cross 7.8 points more often than reposts). Not planned, so we only report it.
+- **Communities on December follows:** all reactions cross far less often than chance, as in the archive. Israel–Palestine reposts and quotes cross less than in any archive week; Russia–Ukraine replies and reposts cross more.
+
+Text: [own sample](report/final/own_sample.md) and the section "A second test on new posts" in [RQ1 results](report/final/results_rq1.md). Numbers: `results/live_2026_*.json`.
 
 ## What we ask
 
@@ -46,10 +57,12 @@ All numbers are for Israel–Palestine.
 
 | Who | What | Until |
 |---|---|---|
-| Claudio | Communities in the follow network, then bridging accounts and centralities | 16 and 20 December |
-| Nicola | Compare Russia–Ukraine with Israel–Palestine | 20 December |
-| Harry | Collect new Bluesky posts (11–17 December) and test the quote result again | 21 December |
-| All | First draft of the report | 27 December |
+| All | First draft of every report section | 27 December |
+| Harry | Full draft put together | 31 December |
+| Claudio | One reference list; comments on Nicola's sections | 3 January |
+| Harry | Clean rebuild of all numbers and figures | 3 January |
+| All | Slides 4 January, rehearsals 5 and 7 January, recording 8 January | 8 January |
+| All | Internal submission | 10 January |
 
 ## Where to read more
 

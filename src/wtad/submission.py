@@ -27,7 +27,7 @@ RESULT_STEMS = re.compile(
     rf"|(?:rq1|rq2_decomposition|rq2_evaluation|rq3|follow_only|g2|network_description){TOPIC_SUFFIX}"
     rf"|follow_(?:null|exploratory|null_exploratory(?:_all)?|bridge_matched|communities){TOPIC_SUFFIX}"
     rf"|(?:comparison(?:_null)?|period_split){TOPIC_SUFFIX}"
-    rf"|live_2026{TOPIC_SUFFIX}|topic_overlap"
+    rf"|live_2026(?:_exploratory)?{TOPIC_SUFFIX}|topic_overlap|plain_overlap"
 )
 FIGURE_STEMS = re.compile(
     r"rq1(?:_same_post)?(?:_synthetic)?|rq2(?:_synthetic)?|rq3_(?:removal|concentration)(?:_synthetic)?"

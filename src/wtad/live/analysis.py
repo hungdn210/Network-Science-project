@@ -112,7 +112,7 @@ def _decisions(estimates, contrasts):
             "cohort": _decision(cohort, contrasts[name]) if enough else "Too few posts"}
 
 
-def _prepare(db, topic, current, scratch, *, pilot, incomplete):
+def _prepare(db, topic, current, scratch, *, pilot, incomplete, exploratory=False):
     _check(db, current, pilot=pilot, incomplete=incomplete)
     posts, cohort = posts_and_cohort(db, topic, max(current, window()[1] + REACTION_AGE) if pilot else current)
     accounts = needed_accounts(posts)
@@ -138,6 +138,8 @@ def _prepare(db, topic, current, scratch, *, pilot, incomplete):
     cohort_pairs = {pair for pair in scorable if pair[0] in members and pair[1] in members}
     matched.update({name: follow_only._filter_posts(pairs, cohort_pairs.__contains__, layers)
                     for name, layers in COHORT_CONTRASTS.items()})
+    if exploratory:
+        return index, authors, pairs, scores, matched, members
     estimates = {name: _estimate(topic, name, matched[name], authors, scores, layers)
                  for name, layers in (CONTRASTS | COHORT_CONTRASTS).items()}
     for name in (PRIMARY, "reply_minus_repost"):
