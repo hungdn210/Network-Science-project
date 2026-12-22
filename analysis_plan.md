@@ -218,6 +218,8 @@ Append a dated entry whenever an implementation, eligibility rule, result defini
 | 2026-12-11 | Harry | Deviation (added check) | §13.2: quote minus repost on the common cohort only. §14.3: all sample accounts. | Compute the archive contrast on all retained accounts, which §14.3 names as the comparison value, and its fixed-degree follow null. Add a cohort contrast to the new sample (§14.8). | Seen: all archive results, and the new check on all retained accounts: quote minus repost −0.41 (95% interval −1.05 to 0.27) in Israel–Palestine and −1.22 (−2.53 to 0.34) in Russia–Ukraine. From the new sample, only counts from its first four hours (posts, accounts and cohort size). No follow list had been downloaded. | RQ1, both topics. | `python -m wtad follow-null-exploratory --population all` and `python -m wtad live-analysis`. Exploratory for the archive. The quote gap shrinks when accounts outside the cohort count too, so both groups are tested and reported. |
 | 2026-12-11 | Harry | Planned optional checks | §13.8: a general English comparison sample and a before-and-after check around 6 February 2024 are optional and exploratory. | Do both, with the rules of section 15. | All results of section 13. For the comparison posts, only their number. No score of a comparison post, and no split at 6 February. | RQ1, both topics. The primary estimate does not change. | Marked exploratory. `python -m wtad comparison` and `python -m wtad period-split`. |
 | 2026-12-12 | Harry | Decision (details fixed) | §13.7 descriptive: Spearman correlations of the bridging score with degree, betweenness and PageRank on the training graph, and the Freeman centralisation of betweenness. §13.6: comparison with degree-preserving random graphs. | Fixed before any of these values was computed. Training graph of fold *k* (fold seed 20261212): the simple undirected union of all reaction pairs in that fold, over all cohort accounts. Bridging score: distinct low-overlap partners in that fold, the rank of the removal test. Degree and exact normalised betweenness on that graph; PageRank (alpha 0.85) on its directed version. Spearman over accounts with at least one link in the fold, for both folds. Freeman centralisation: sum over accounts of (largest minus own normalised betweenness), divided by (accounts − 1). Concentration and Gini as in `follow_only` (all low-overlap directed links, pooled over layers and folds, all cohort accounts). The communities owner checks the crossing shares with 100 directed two-link swap randomisations per layer (in- and out-degrees kept, no self-links or repeated links, 10 × links swaps, seeds 1–100). | Seen: removal curves and concentration in `follow_only_*.json` (10 December), and the crossing results of `follow_communities_*.json` (12 December, not shared with the owner). Not computed: Spearman, PageRank, betweenness, centralisation. | Both topics, folds 1 and 2. | Owner's notebook on the bundle `claudio_task2_2026-12-12` (account numbers of 10 December). All descriptive. |
+| 2026-12-19 | Harry | Deviation | §14.2: posts and reactions come from the public Bluesky stream (Jetstream). | No harvest ran on 18 December, so the stream could no longer replay 17 December, 16:05 to 23:24 UTC (7.3 hours). On 19 and 20 December this span was filled from the Bluesky relay firehose (`com.atproto.sync.subscribeRepos`), which keeps about 72 hours, with the same filters and the same code (`scripts/backfill_relay_gap.py`). It added 1,440 Israel–Palestine and 2,405 Russia–Ukraine posts (36 in both), with their reactions up to the point the stream harvest had reached; later reactions came from the stream. The sample now covers all 216 hours. | Counts only. No follow list, score or result. | Both topics, the post window of 14.2. | `metadata.gap_backfill` in the private database. Methods states the gap and how it was filled. |
+| 2026-12-22 | Harry | Planned exploratory checks | §14: plain follow overlap and community crossing are not part of the December analysis. | Add section 16: both measures on the December sample, read against Nicola's weekly archive ranges of 16 December. | As listed in 16.5. | December sample, both topics. Section 14 does not change. | `python -m wtad live-exploratory`. Marked exploratory. |
 
 G2 FOLLOW_ONLY israel_palestine 2026-12-10
 
@@ -391,3 +393,56 @@ Posts need a scored reactor in at least two of the three layers. Pairs are drawn
 ### 15.2 Before and after 6 February 2024
 
 Bluesky opened to everyone on 6 February 2024. The three contrasts are computed on posts published before and from that day, on the cohort of 13.2 and on all retained accounts, with the difference (after minus before) and the same bootstrap. Publication times come from the reposts, so a post without a retained repost is left out of reply minus quote and counted. Both periods use the follow snapshot of March 2024, so a difference can also come from its age.
+
+## 16. Amendment 3 · Exploratory comparisons for the December sample (22 December 2026)
+
+Status: **exploratory**, requested by Harry on 2026-12-22. Written after the follow lists of section 14 were complete and the counts of 14.5 were known, and before any score, overlap, community or crossing share of the December sample was computed. Section 14 does not change. Its primary contrast, its reading (14.4) and the cohort reading (14.8) stay as written and are reported first.
+
+### 16.1 Purpose
+
+On 16 December Nicola applied two more measures to the archive, community crossing and plain follow overlap, and cut the archive into weeks with the rules of the December sample. This section applies the same two measures to the December sample and compares the results with those weeks. It asks whether the December week looks like an ordinary archive week. It is not a test.
+
+### 16.2 Plain follow overlap
+
+- **Measure.** The Jaccard overlap of the two follow lists of a pair: shared followees divided by all followees of either account, after each account is removed from the other's list. This is the measure of `scripts/rq1_plain_overlap.py`, which reproduces Nicola's archive values exactly.
+- **Posts and weights.** The posts, scored pairs, equal post weights and author bootstrap of 14.3 (all accounts) and of the cohort reading of 14.8.
+- **Contrasts.** Quote minus repost, reply minus repost and reply minus quote, in percentage points.
+- **Length check.** The same contrasts on the residual of a least-squares fit of the overlap on log(1 + author list length), log(1 + reactor list length) and their product, fitted on all scored pairs of the topic. Also the gap in the mean log list length of the reactors of the two layers.
+
+### 16.3 Communities and crossing
+
+- **Follow network.** Undirected follow links among the accounts of the topic sample that have a non-empty follow list. Two accounts are linked if either follows the other.
+- **Communities.** As in 13.6 and the communities owner's notebook: networkx `louvain_communities`, resolution 1, no weights, seeds 1–10, accounts added in ascending order of their private number. The run with the highest modularity is the partition, and a tie goes to the lower seed. Report modularity, the number and sizes of communities, and the adjusted Rand index between runs. Modularity is not compared with random graphs, because rewiring a network of this size would take days, and crossing has its own null below.
+- **Crossing.** For each layer, the share of the distinct reactor–author pairs of 14.3 whose two accounts lie in different communities. Chance is the mean of the reaction-pair null of 13.6: in- and out-degrees of the layer kept, communities fixed, settings of `config/nulls.toml`. The ratio is the real share divided by chance.
+- **Same post.** Reply minus repost, quote minus repost and reply minus quote in the crossing share, with equal post weights and the author bootstrap of 13.3.
+- **Groups.** All accounts first, then the cohort of 14.8: both accounts of a pair in the cohort, with the same partition.
+- **Seeds.** Every estimate is also given on each of the ten runs.
+
+### 16.4 The yardstick: an ordinary archive week
+
+Nicola's weekly ranges, computed on 16 December before any December result existed (`New_findings_2026-12-16`, section 12). Weeks run from Friday to Thursday, with at most 10 reactors per post and layer and scores ranked within the week. Crossing uses weeks with at least 300 posts. The score and overlap rows use weeks that meet the limits of 14.5 and 14.8, which no Russia–Ukraine week does. Score rows are in percentile points and overlap rows in percentage points.
+
+| Measure | Weeks | Median | Lowest to highest week | December value |
+| --- | --- | --- | --- | --- |
+| Israel–Palestine reply crossing, real / chance | 23 | 0.59 | 0.51 to 0.69 | 16.3, all accounts |
+| Israel–Palestine repost crossing, real / chance | 23 | 0.58 | 0.49 to 0.65 | 16.3, all accounts |
+| Israel–Palestine quote crossing, real / chance | 23 | 0.67 | 0.57 to 0.77 | 16.3, all accounts |
+| Russia–Ukraine reply crossing, real / chance | 24 | 0.51 | 0.43 to 0.61 | 16.3, all accounts |
+| Russia–Ukraine repost crossing, real / chance | 24 | 0.54 | 0.45 to 0.63 | 16.3, all accounts |
+| Russia–Ukraine quote crossing, real / chance | 24 | 0.60 | 0.40 to 0.71 | 16.3, all accounts |
+| Israel–Palestine quote minus repost, score, all accounts | 5 | −0.4 | −1.4 to 0.6 | 14.3 |
+| Israel–Palestine quote minus repost, score, accounts with all three reactions | 5 | −2.3 | −5.2 to 0.9 | 14.8 |
+| Israel–Palestine quote minus repost, plain overlap, all accounts | 5 | −0.06 | −0.14 to 0.04 | 16.2, all accounts |
+| Israel–Palestine quote minus repost, plain overlap, accounts with all three reactions | 5 | −0.25 | −0.60 to 0.16 | 16.2, cohort |
+
+**Reading.** A December value inside the range is *within the weekly range of the archive*, and a value outside it is *outside the weekly range*. With about 23 weeks a value outside the range can still happen by chance, so one value does not show a change. Three differences remain. The December communities come from December follows, the archive ones from the March 2024 snapshot. Nicola's chance came from 20 rewired networks, the December one from the null of 13.6. The 48-hour window cannot be applied to archive reposts.
+
+### 16.5 What had been seen when this was written
+
+- All archive results of sections 13 and 15. The plain overlap check of 20 December on the cohort of 13.2: quote minus repost −0.22 points in Israel–Palestine and 0.00 in Russia–Ukraine, and −0.16 and +0.03 after the length check. Nicola's results and weekly ranges of 16 December.
+- From the December sample: the counts of 14.5 (`live_2026/support_*.json`, 22 December), the follow-list statuses, and list lengths against the counts on the profiles (median 94%). Israel–Palestine has 1,327 posts by 592 authors with a quoter and a reposter whose lists are non-empty, and 583 posts by 217 authors in the cohort. Russia–Ukraine has 2,749 posts by 831 authors, and 1,498 by 380 in the cohort. Follow lists exist for 96.5% and 97.7% of the needed accounts.
+- Not computed for the December sample: any score, overlap, community, crossing share or null.
+
+### 16.6 Output
+
+`python -m wtad live-exploratory --topic TOPIC` writes `results/live_2026_exploratory_TOPIC.json` with totals only. Results are reported in whatever direction they point and marked exploratory.
