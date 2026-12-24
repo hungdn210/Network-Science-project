@@ -11,7 +11,7 @@ from .submission import check_public_text
 RESULT_NAME = re.compile(r"[a-zA-Z0-9_][a-zA-Z0-9_.-]*\.json")
 SYNTHETIC_NAME = re.compile(r"[a-zA-Z0-9_][a-zA-Z0-9_.-]*_synthetic\.[a-zA-Z0-9]+")
 VOLATILE_RESULT_FIELDS = frozenset({
-    "generation", "seconds", "input_seconds", "elapsed_seconds", "warmup_seconds", "replay_seconds",
+    "generation", "git", "seconds", "input_seconds", "elapsed_seconds", "warmup_seconds", "replay_seconds",
     "last_invocation_seconds", "completed_chunk_seconds", "extraction_chunk_seconds", "reconciliation_seconds",
     "seconds_by_phase", "runtime_seconds", "projected_real_runtime_seconds", "proposals_per_second",
     "peak_memory_bytes", "peak_rss_bytes", "peak_rss_upper_bound_bytes", "extraction_peak_rss_bytes",

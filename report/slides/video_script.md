@@ -170,7 +170,7 @@ We can now distinguish a recorded reply or quote from the language the coder jud
 
 **18:05–19:00 · Claudio**  
 **Message** · An independent run traces displayed numbers through locked code and frozen inputs.  
-**Visual** · Rebuild check card. Insert `[actual OS, revision, commands, discrepancy disposition and report-check output]` from Nicola's clean-machine log.
+**Visual** · Rebuild check card. Insert `[actual OS, revision, commands, discrepancy disposition and report-check output]` from Harry's clean-machine log.
 
 **Speaker notes**
 

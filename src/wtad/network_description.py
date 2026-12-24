@@ -1,4 +1,4 @@
-"""Describe the Pass 2 common cohort using only pre-label topology."""
+"""Describe the reaction layers of the follow-design cohort using only pre-label topology."""
 
 from collections import Counter
 from pathlib import Path
@@ -131,32 +131,31 @@ def run_network_description(topic, *, project=PROJECT_ROOT):
     if topic not in TOPICS:
         raise ValueError("Unknown topic.")
     paths = load_paths(project)
-    interactions, users, k, manifest_digest, reuse_key = require_retained_interfaces(
+    interactions, users, _, manifest_digest, reuse_key = require_retained_interfaces(
         paths, topic, project=project, pre_label=True)
-    if k != 3 or not isinstance(reuse_key, str) or not re.fullmatch(r"[0-9a-f]{64}", reuse_key):
-        raise ValueError("Expected the Pass 2 evidence threshold and Pass 1 reuse digest.")
+    if not isinstance(reuse_key, str) or not re.fullmatch(r"[0-9a-f]{64}", reuse_key):
+        raise ValueError("Expected the Pass 1 reuse digest.")
 
-    user_columns = ("user", "evidence_posts")
+    # Same population as follow-only (plan section 13): all retained actions without self-loops,
+    # no evidence threshold, then the accounts active in all three layers.
     interaction_columns = ("actor", "target_author", "layer")
     with ParquetFile(users) as user_file, ParquetFile(interactions) as event_file:
-        _check_schema(user_file, USERS, user_columns)
+        _check_schema(user_file, USERS, ("user",))
         _check_schema(event_file, INTERACTIONS, interaction_columns)
-        evidence = {row["user"] for batch in user_file.iter_batches(columns=user_columns)
-                    for row in batch.to_pylist() if row["evidence_posts"] >= k}
         eligible = {layer: [] for layer in LAYERS}
         for batch in event_file.iter_batches(columns=interaction_columns):
             for row in batch.to_pylist():
                 actor, target, layer = row["actor"], row["target_author"], row["layer"]
                 if layer not in eligible or actor is None or target is None:
                     raise ValueError("Expected a directed action in a retained interaction layer.")
-                if actor != target and actor in evidence and target in evidence:
+                if actor != target:
                     eligible[layer].append(Interaction(actor, target, layer, None))
 
     common = cohort_variants(eligible)["common"]
     layers, overlap = _summarize(induce(eligible, common))
     result = {
         "topic": topic,
-        "primary_k": k,
+        "population": "accounts active in all three layers, as in follow-only",
         "common_cohort_accounts": len(common[LAYERS[0]]),
         "layers": layers,
         "pooled_cross_layer_pair_share": overlap,

@@ -29,7 +29,16 @@ FINAL_STEPS = (
     *_topic_steps("follow-bridge-matched"),
     ("follow-figures", ("-m", "wtad", "follow-figures")),
     ("topic-comparison", ("scripts/topic_comparison.py",)),
+    ("plain-overlap", ("scripts/rq1_plain_overlap.py", "--topic", "all", "--output", "results/plain_overlap.json")),
     ("results-manifest", ("-m", "wtad", "results-manifest")),
+)
+PRIVATE_INPUT_STEPS = (
+    "Communities, with the private partition and ten-run CSV files, for each topic: "
+    "python -m wtad follow-communities --topic TOPIC --communities PATH.csv --runs PATH.csv",
+    "December sample, with the frozen private database, for each topic in this order: "
+    "python -m wtad live-support --topic TOPIC, then live-analysis --topic TOPIC, then live-exploratory --topic TOPIC",
+    "Gap record of the December sample: python scripts/live_gap_record.py",
+    "After any of these: python -m wtad results-manifest",
 )
 
 
@@ -53,8 +62,6 @@ def run_final(project, *, start=None, dry_run=False):
             print(f"final: {name} failed (exit {code}). Resume with --from {name}.", file=sys.stderr)
             return 1
 
-    print("Communities (with the private partition CSV, for each topic): "
-          "python -m wtad follow-communities --topic TOPIC --communities PATH.csv")
-    print("December sample (with the finished private database, for each topic): "
-          "python -m wtad live-analysis --topic TOPIC")
+    for line in PRIVATE_INPUT_STEPS:
+        print(line)
     return 0

@@ -28,8 +28,9 @@ def retained(tmp_path, monkeypatch):
     monkeypatch.setenv("WTAD_DATA_ROOT", str(data))
     monkeypatch.setattr(cli, "PROJECT_ROOT", project)
 
-    # Account 6 falls below k. Account 7 has no eligible repost or quote.
-    # Account 5 qualifies through its reply to 7 but goes inactive in reply after induction.
+    # Account 6 has only two evidence posts, which the follow design ignores, so it stays in.
+    # Account 7 has no repost or quote. Account 5 enters through its reposts and quotes,
+    # but its only reply goes to 7, so it is inactive in the reply layer after induction.
     pairs = {
         "reply": [(0, 1)] * 3 + [(1, 0), (2, 1), (3, 4), (3, 4), (4, 4), (5, 7)],
         "repost": [(0, 1), (1, 2), (1, 2), (2, 3), (4, 5), (5, 4)],
@@ -78,33 +79,33 @@ def test_network_description_metrics_figures_and_report(retained, tmp_path):
 
     expected = {
         "reply": {
-            "active_accounts": 5, "directed_pairs": 4, "events": 7, "reciprocity": 2 / 4,
-            "largest_weak_component_share": 3 / 5, "cross_layer_pair_share": 3 / 4,
-            "in_degree": degree(7 / 5, 1, 4, {"0": 2, "1": 1, "2": 1, "4": 1}),
-            "out_degree": degree(7 / 5, 1, 3, {"0": 1, "1": 2, "2": 1, "3": 1}),
+            "active_accounts": 6, "directed_pairs": 5, "events": 8, "reciprocity": 2 / 5,
+            "largest_weak_component_share": 4 / 6, "cross_layer_pair_share": 4 / 5,
+            "in_degree": degree(8 / 6, 1, 4, {"0": 3, "2": 2, "4": 1}),
+            "out_degree": degree(8 / 6, 1, 3, {"0": 1, "1": 3, "2": 1, "3": 1}),
         },
         "repost": {
-            "active_accounts": 6, "directed_pairs": 5, "events": 6, "reciprocity": 2 / 5,
-            "largest_weak_component_share": 4 / 6, "cross_layer_pair_share": 2 / 5,
-            "in_degree": degree(1, 1, 2, {"0": 1, "1": 4, "2": 1}),
-            "out_degree": degree(1, 1, 2, {"0": 1, "1": 4, "2": 1}),
+            "active_accounts": 7, "directed_pairs": 6, "events": 7, "reciprocity": 2 / 6,
+            "largest_weak_component_share": 5 / 7, "cross_layer_pair_share": 3 / 6,
+            "in_degree": degree(1, 1, 2, {"0": 1, "1": 5, "2": 1}),
+            "out_degree": degree(1, 1, 2, {"0": 1, "1": 5, "2": 1}),
         },
         "quote": {
-            "active_accounts": 6, "directed_pairs": 5, "events": 6, "reciprocity": 0,
-            "largest_weak_component_share": 1, "cross_layer_pair_share": 4 / 5,
-            "in_degree": degree(1, 1, 2, {"0": 2, "1": 2, "2": 2}),
-            "out_degree": degree(1, 1, 2, {"0": 1, "1": 4, "2": 1}),
+            "active_accounts": 7, "directed_pairs": 6, "events": 7, "reciprocity": 0,
+            "largest_weak_component_share": 1, "cross_layer_pair_share": 5 / 6,
+            "in_degree": degree(1, 1, 3, {"0": 3, "1": 2, "2": 1, "3": 1}),
+            "out_degree": degree(1, 1, 2, {"0": 1, "1": 5, "2": 1}),
         },
     }
     for topic in TOPICS:
         result = f"results/network_description_{topic}.json"
         public = read_json(project / result)
-        assert set(public) == {"topic", "primary_k", "common_cohort_accounts", "layers",
+        assert set(public) == {"topic", "population", "common_cohort_accounts", "layers",
                                "pooled_cross_layer_pair_share", "generation"}
-        assert public["topic"] == topic and public["primary_k"] == 3
-        assert public["common_cohort_accounts"] == 6 and public["pooled_cross_layer_pair_share"] == 4 / 9
+        assert public["topic"] == topic and "follow-only" in public["population"]
+        assert public["common_cohort_accounts"] == 7 and public["pooled_cross_layer_pair_share"] == 5 / 10
         assert public["layers"] == expected
-        assert _ccdf(public["layers"]["reply"]["in_degree"]["frequency"]) == ([1, 2, 3, 4], [.6, .4, .2, .2])
+        assert _ccdf(public["layers"]["reply"]["in_degree"]["frequency"]) == ([1, 3, 4], [.5, 1 / 6, 1 / 6])
         for extension, signature in (("png", b"\x89PNG"), ("pdf", b"%PDF-")):
             name = f"figures/network_degree_{topic}.{extension}"
             assert (project / name).read_bytes().startswith(signature)
@@ -118,9 +119,9 @@ def test_network_description_metrics_figures_and_report(retained, tmp_path):
     source, rendered = tmp_path / "network.md", tmp_path / "filled.md"
     source.write_text(section, encoding="utf-8")
     checked, issues = check_report(source, project, render_to=rendered)
-    assert checked == 75 and not issues
+    assert checked == 74 and not issues
     output = rendered.read_text(encoding="utf-8")
-    assert "| Israel–Palestine | Reply | 5 | 4 | 7 | 0.500 | 0.600 | 0.750 |" in output
+    assert "| Israel–Palestine | Reply | 6 | 5 | 8 | 0.400 | 0.667 | 0.800 |" in output
     assert "{{res:" not in output
 
 

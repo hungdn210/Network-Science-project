@@ -33,14 +33,17 @@ def test_final_lists_steps_and_resumes(monkeypatch, capsys):
     ]
     commands += [f"python -m wtad follow-bridge-matched --topic {topic}" for topic in (first, second)]
     commands += ["python -m wtad follow-figures", "python scripts/topic_comparison.py",
+                 "python scripts/rq1_plain_overlap.py --topic all --output results/plain_overlap.json",
                  "python -m wtad results-manifest"]
 
     monkeypatch.setattr(final, "_run_step", lambda *args: pytest.fail("A dry run must not run a step"))
     assert cli.main(["final", "--dry-run"]) == 0
     lines = capsys.readouterr().out.splitlines()
-    assert [line.split("] ", 1)[1] for line in lines[:-2]] == commands
-    assert "python -m wtad follow-communities --topic TOPIC --communities" in lines[-2]
-    assert "python -m wtad live-analysis --topic TOPIC" in lines[-1]
+    assert [line.split("] ", 1)[1] for line in lines[:-4]] == commands
+    assert "python -m wtad follow-communities --topic TOPIC --communities PATH.csv --runs PATH.csv" in lines[-4]
+    assert all(f"{name} --topic TOPIC" in lines[-3] for name in ("live-support", "live-analysis", "live-exploratory"))
+    assert "python scripts/live_gap_record.py" in lines[-2]
+    assert "python -m wtad results-manifest" in lines[-1]
 
     start = f"follow-null-exploratory-all-{second}"
     assert cli.main(["final", "--dry-run", "--from", start]) == 0
@@ -79,10 +82,10 @@ def test_compare_results_ignores_volatile_fields_and_reports_estimates(tmp_path,
     monkeypatch.setattr(cli, "PROJECT_ROOT", tmp_path)
     baseline = tmp_path / "baseline"
     name = "follow_only_israel_palestine.json"
-    before = {"generation": {"time": "first"}, "input_seconds": 1, "sampled_peak_duckdb_spill_bytes": 10,
+    before = {"generation": {"time": "first"}, "provenance": {"git": {"head": "aaa"}, "uv_lock_sha256": "x"}, "input_seconds": 1, "sampled_peak_duckdb_spill_bytes": 10,
               "chains": [{"seconds": {"trade": 1}, "peak_rss_bytes": 10, "estimate": 2.0}],
               "median_seconds": 3.0}
-    after = {"elapsed_seconds": 5, "seconds_by_phase": {"build": 7},
+    after = {"elapsed_seconds": 5, "seconds_by_phase": {"build": 7}, "provenance": {"git": {"head": None}, "uv_lock_sha256": "x"},
              "chains": [{"seconds": {"score": 2}, "peak_rss_bytes": 11, "estimate": 2.000000001}],
              "median_seconds": 3.0}
     _write_json(baseline, name, before)
@@ -120,7 +123,7 @@ def submission(tmp_path, monkeypatch):
     sources = (
         ".gitattributes", ".gitignore", ".python-version", "Makefile", "README.md", "START_HERE.md",
         "analysis_plan.md", "pyproject.toml", "uv.lock", ".github/workflows/test.yml", "config/project.toml",
-        "docs/notes.md", "report/final/summary.md", "report/references.bib", "scripts/produce.py",
+        "docs/notes.md", "docs/rebuild_carried_over.txt", "report/final/summary.md", "report/references.bib", "scripts/produce.py",
         "src/wtad/main.py", "tests/test_example.py", "tests/fixture/generate.py",
     )
     results = ("results/follow_only_israel_palestine.json", "results/follow_null_exploratory_all_israel_palestine.json",
@@ -201,4 +204,6 @@ def test_package_refuses_wrong_hash_and_unknown_name(submission, capsys):
 def test_real_repository_package_dry_run(monkeypatch, capsys):
     monkeypatch.setattr(cli, "PROJECT_ROOT", PROJECT_ROOT)
     assert cli.main(["package", "--dry-run"]) == 0
-    assert "results/MANIFEST.json" in capsys.readouterr().out
+    printed = capsys.readouterr().out
+    assert "results/MANIFEST.json" in printed
+    assert "docs/rebuild_carried_over.txt" in printed

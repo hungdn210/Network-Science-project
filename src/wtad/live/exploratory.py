@@ -198,25 +198,40 @@ def _by_run(runs, arcs, matched, positions):
     return {"same_post_units": "percentage points", "runs": reports}
 
 
-def _read_scores(path):
+def _read_scores(path, expected=None, *, required=False):
     try:
-        estimates = read_json(path)["estimates"]
+        result = read_json(path)
+    except FileNotFoundError:
+        if required:
+            raise RuntimeError(f"results/{path.name} is missing. Run live-analysis first.") from None
+        return None, None
+    except ValueError:
+        raise ValueError("The live-analysis result has invalid score estimates.") from None
+    if expected is not None:
+        generation = result.get("generation") if isinstance(result, dict) else None
+        if not isinstance(generation, dict):
+            raise RuntimeError("The live-analysis result has no generation record. Run live-analysis again first.")
+        if ([result.get(key) for key in ("topic", "mode")] != [expected["topic"], expected["mode"]]
+                or [generation.get(key) for key in ("database_sha256", "plan_sha256")]
+                != [expected["database_sha256"], expected["plan_sha256"]]):
+            raise RuntimeError("The live-analysis result belongs to another topic, mode, database or plan. "
+                               "Run live-analysis again first.")
+    try:
+        estimates = result["estimates"]
         values = [estimates[name]["estimate"] for name in (PRIMARY, COHORT_PRIMARY)]
         if any(value is not None and (type(value) not in (int, float) or not isfinite(value)) for value in values):
             raise ValueError
-    except FileNotFoundError:
-        return None, None
     except (ValueError, KeyError, TypeError, OverflowError):
         raise ValueError("The live-analysis result has invalid score estimates.") from None
     return values
 
 
-def _yardstick(topic, crossing, overlap, project):
+def _yardstick(topic, crossing, overlap, scores=(None, None)):
     values = {layer: crossing["all_accounts"][layer]["ratio"] for layer in LAYERS}
     if topic == "israel_palestine":
         values["overlap_all"] = overlap[PRIMARY]["estimate"]
         values["overlap_cohort"] = overlap[COHORT_PRIMARY]["estimate"]
-        values["score_all"], values["score_cohort"] = _read_scores(project / "results" / f"live_2026_{topic}.json")
+        values["score_all"], values["score_cohort"] = scores
     return [
         {"measure": measure, "weeks": weeks, "median": median, "lowest": lowest, "highest": highest,
          "december_value": values[key],
@@ -231,6 +246,8 @@ def run(topic, *, pilot=False, project=PROJECT_ROOT, now=now_us):
     if not database.is_file():
         raise ValueError("No live sample exists. Run live-harvest first.")
     current = now()
+    mode = "pilot" if pilot else "complete"
+    plan_digest = file_sha256(project / "analysis_plan.md")
     with run_lock(directory / f"exploratory_{topic}"), TemporaryDirectory(dir=directory) as workspace:
         with run_lock(directory / "harvest"), run_lock(directory / "follows"), closing(connect(database)) as db:
             index, authors, posts, scores, matched, members = _prepare(
@@ -239,6 +256,11 @@ def run(topic, *, pilot=False, project=PROJECT_ROOT, now=now_us):
                 raise RuntimeError("The live database is busy. Try analysis again after the current reader finishes.")
             with database.open("rb") as data:
                 digest = file_digest(data, "sha256").hexdigest()
+        registered = (None, None)
+        if topic == "israel_palestine":
+            registered = _read_scores(project / "results" / f"live_2026_{topic}.json", {
+                "topic": topic, "mode": mode, "database_sha256": digest, "plan_sha256": plan_digest},
+                required=not pilot)
 
         overlap = _plain_overlap(topic, index, scores, matched, authors)
         graph = _follow_graph(index)
@@ -252,7 +274,7 @@ def run(topic, *, pilot=False, project=PROJECT_ROOT, now=now_us):
         observed = _crossing_shares(arcs, codes)
         crossing = _crossing_nulls(arcs, codes, observed, follow_communities.load_nulls(project))
         result = {
-            "topic": topic, "status": "exploratory", "plan_section": "16", "mode": "pilot" if pilot else "complete",
+            "topic": topic, "status": "exploratory", "plan_section": "16", "mode": mode,
             "counts": {"eligible_posts": len(posts), "eligible_authors": len(set(authors.values())),
                        "distinct_scored_pairs": len(scores),
                        "posts_with_scored_pairs_by_layer": post_counts,
@@ -262,9 +284,9 @@ def run(topic, *, pilot=False, project=PROJECT_ROOT, now=now_us):
             "plain_overlap": overlap, "partition": partition,
             "crossing": {"pairs": crossing, "same_post": _contrasts(topic, matched, authors, _crosses(positions, codes)),
                          "by_run": _by_run(runs, arcs, matched, positions)},
-            "yardstick": _yardstick(topic, crossing, overlap["jaccard"], project),
+            "yardstick": _yardstick(topic, crossing, overlap["jaccard"], registered),
             "generation": {"day_utc": _day(current), "database_sha256": digest,
-                           "plan_sha256": file_sha256(project / "analysis_plan.md"),
+                           "plan_sha256": plan_digest,
                            "package_versions": {"python": platform.python_version(), **{
                                name: version(name) for name in (
                                    "wtad", "numpy", "numba", "scipy", "pyarrow", "networkx", "scikit-learn")}}},

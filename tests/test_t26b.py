@@ -149,3 +149,18 @@ def test_new_citation_keys_are_present_used_and_verified():
         assert f"@{key}" in methods
         assert re.search(rf"^\| `{key}` .*Accessed .*\| VERIFIED \|$", audit, re.MULTILINE)
     assert "[[CITE" not in methods
+
+def test_reviewed_warnings_do_not_block_render(project, capsys):
+    write_json(project / "results/toy.json", {"effect": 3.145, "other": 7.25})
+    write_manifest(project)
+    source = project / "draft.md"
+    source.write_text("Effect 3.15{{res:toy.effect|2}} and a coincidence 7.25.", encoding="utf-8")
+    output = project / "render.md"
+    assert cli.main(["check-report", str(source), "--render", str(output)]) == 1
+    assert not output.exists()
+    assert cli.main(["check-report", str(source), "--allow-warnings", "--render", str(output)]) == 0
+    captured = capsys.readouterr()
+    assert "untagged result number 7.25" in captured.err and "0 issues, 1 reviewed warnings" in captured.out
+    assert output.read_text(encoding="utf-8") == "Effect 3.15 and a coincidence 7.25."
+    source.write_text("Effect 3.14{{res:toy.effect|2}} and 7.25.", encoding="utf-8")
+    assert cli.main(["check-report", str(source), "--allow-warnings"]) == 1

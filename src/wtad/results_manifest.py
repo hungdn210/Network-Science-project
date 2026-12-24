@@ -17,7 +17,11 @@ PASS2_RESULTS = (
     "attrition_v0_israel_palestine", "attrition_v0_russia_ukraine", "deciding_number_v0", "pass2_diagnostics_v0",
 )
 LEGACY_COMMANDS = {
-    "release_gap": "python -m wtad.release_gap --data-root D:/Network_Science_Data",
+    "release_gap": "python -m wtad.release_gap --data-root DATA_ROOT",
+    "plain_overlap": "python scripts/rq1_plain_overlap.py --topic all --output results/plain_overlap.json",
+    "live_2026_gap_fill": "python scripts/live_gap_record.py",
+    **{f"live_2026_{topic}": f"python -m wtad live-analysis --topic {topic}" for topic in TOPICS},
+    **{f"live_2026_exploratory_{topic}": f"python -m wtad live-exploratory --topic {topic}" for topic in TOPICS},
     "s2_twitter2010": "python -m wtad supporting --s2",
     "rq1_synthetic": "python -m wtad rq1 --synthetic",
     "inference_coverage_synthetic": "python -m wtad rq1 --synthetic",
@@ -194,6 +198,8 @@ def _write_manifest(project):
             payload = {}
         if isinstance(payload.get("generation"), dict):
             provenance = payload["generation"] | {"provenance_sources": "producer" if is_result else "figure input"}
+            if is_result and not provenance.get("generating_command") and source in LEGACY_COMMANDS:
+                provenance["generating_command"] = LEGACY_COMMANDS[source]
             if not is_result and not source.startswith("network_description_"):
                 provenance["generating_command"] = f"python -m wtad {'follow-figures' if follow_inputs else 'figures'}"
         else:

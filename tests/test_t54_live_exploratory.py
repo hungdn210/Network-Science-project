@@ -180,19 +180,36 @@ def test_ratio_uses_last_trial_and_yardstick_flags(tmp_path, monkeypatch):
     crossing = exploratory._crossing_nulls(arcs, np.empty(0), shares, None)
     assert [crossing["all_accounts"][layer]["ratio"] for layer in sample.LAYERS] == [.51, 1.5, None]
     overlap = {"quote_minus_repost": {"estimate": .04}, "cohort_quote_minus_repost": {"estimate": -.61}}
-    rows = exploratory._yardstick(IP, crossing, overlap, tmp_path)
-    assert [row["within_weekly_range"] for row in rows] == [True, False, None, None, None, True, False]
+    rows = exploratory._yardstick(IP, crossing, overlap)
     assert rows[0] == {"measure": "Israel–Palestine reply crossing, real / chance", "weeks": 23, "median": .59,
                        "lowest": .51, "highest": .69, "december_value": .51, "within_weekly_range": True}
     assert rows[3]["december_value"] is None and rows[4]["december_value"] is None
     results = tmp_path / "results"
     results.mkdir()
+    path = results / f"live_2026_{IP}.json"
+    assert exploratory._read_scores(path) == (None, None)
+    expected = {"topic": IP, "mode": "complete", "database_sha256": "a", "plan_sha256": "b"}
+    with pytest.raises(RuntimeError, match="is missing. Run live-analysis first"):
+        exploratory._read_scores(path, expected, required=True)
     scores = {"quote_minus_repost": {"estimate": -.4}, "cohort_quote_minus_repost": {"estimate": 1}}
-    (results / f"live_2026_{IP}.json").write_text(json.dumps({"estimates": scores}), encoding="utf-8")
-    rows = exploratory._yardstick(IP, crossing, overlap, tmp_path)
+    path.write_text(json.dumps({"estimates": scores}), encoding="utf-8")
+    rows = exploratory._yardstick(IP, crossing, overlap, exploratory._read_scores(path))
     assert [row["december_value"] for row in rows[3:5]] == [-.4, 1]
     assert [row["within_weekly_range"] for row in rows[3:5]] == [True, False]
-    assert [row["weeks"] for row in exploratory._yardstick(RU, crossing, {}, tmp_path)] == [24] * 3
+    assert [row["weeks"] for row in exploratory._yardstick(RU, crossing, {})] == [24] * 3
+    for generation in (None, "x"):
+        path.write_text(json.dumps({"topic": IP, "mode": "complete", "estimates": scores, "generation": generation}),
+                        encoding="utf-8")
+        with pytest.raises(RuntimeError, match="no generation record"):
+            exploratory._read_scores(path, expected, required=True)
+    stale = {"topic": IP, "mode": "complete", "estimates": scores,
+             "generation": {"database_sha256": "a", "plan_sha256": "old"}}
+    path.write_text(json.dumps(stale), encoding="utf-8")
+    with pytest.raises(RuntimeError, match="Run live-analysis again"):
+        exploratory._read_scores(path, expected, required=True)
+    stale["generation"]["plan_sha256"] = "b"
+    path.write_text(json.dumps(stale), encoding="utf-8")
+    assert exploratory._read_scores(path, expected, required=True) == [-.4, 1]
 
 
 def test_cli_exploratory_pilot_guard_and_locks(live, project, capsys):

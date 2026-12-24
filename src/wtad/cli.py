@@ -103,6 +103,8 @@ def main(argv: list[str] | None = None) -> int:
     report = subcommands.add_parser("check-report", help="Verify numeric result citations in Markdown or LaTeX")
     report.add_argument("source", type=Path)
     report.add_argument("--allow-missing", action="store_true", help="List missing tag paths without failing")
+    report.add_argument("--allow-warnings", action="store_true",
+                        help="List untagged-number warnings without failing, after you have reviewed them")
     report.add_argument("--render", type=Path, metavar="OUTPUT",
                         help="Write a filled report, using the frozen branch for conditional blocks")
     rebuild = subcommands.add_parser("rebuild-check", help="Compare rebuilt outputs with a saved manifest")
@@ -415,14 +417,17 @@ def main(argv: list[str] | None = None) -> int:
                 write_manifest()
                 return 0
             if args.target == "check-report":
-                from .report_checker import check_report, is_unresolved
+                from .report_checker import check_report, is_unresolved, is_warning
 
-                checked, issues = check_report(args.source, allow_missing=args.allow_missing, render_to=args.render)
+                checked, issues = check_report(args.source, allow_missing=args.allow_missing, render_to=args.render,
+                                               allow_warnings=args.allow_warnings)
                 for issue in issues:
                     print(issue, file=sys.stderr)
                 unresolved = sum(map(is_unresolved, issues))
-                errors = len(issues) - unresolved
+                warnings = sum(map(is_warning, issues)) if args.allow_warnings else 0
+                errors = len(issues) - unresolved - warnings
                 suffix = f", {unresolved} unresolved" if args.allow_missing else ""
+                suffix += f", {warnings} reviewed warnings" if args.allow_warnings else ""
                 print(f"check-report: {checked} markers, {errors} issues{suffix}")
                 return int(bool(errors))
             if args.s1:

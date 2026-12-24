@@ -1,0 +1,97 @@
+{
+  "gap_row": {
+    "kept_in": "metadata.gap_backfill.removed_gap_rows",
+    "removed_utc": "2026-12-20T13:37Z",
+    "stream_gaps_now": 0
+  },
+  "gap_utc": [
+    "2026-12-17T16:05:08Z",
+    "2026-12-17T23:24:00Z"
+  ],
+  "generation": {
+    "database_sha256": "7c55341f83a26e62b425b5df2a848626df41329cfda39a88d86144cfc3dabddc",
+    "day_utc": "2026-12-22",
+    "generating_command": "python scripts/live_gap_record.py"
+  },
+  "hours": {
+    "covered_after_fill": 216.0,
+    "covered_before_fill": 208.6855836772222,
+    "gap": 7.314416322777777,
+    "post_intake": 168.0,
+    "reactions_after_last_post": 48.0
+  },
+  "membership_time": "Stream event time (Jetstream time_us) for stream events; the relay commit time for events replayed from the relay. Post creation times do not decide membership.",
+  "notes": [
+    "Phase A replayed every post and repost event of the gap with the harvest code. Phase B added reactions to posts recovered in phase A and applied deletions until the stream harvest's position at the time.",
+    "In each run the logs count one malformed operation, at the first commit after the gap end, which was read before the recovered posts were known (fixed on 22 December). The logs do not show which event or target it was. It matters only if it was a reaction to a recovered post.",
+    "The database entry combines both runs but keeps the malformed count of one run.",
+    "The phase counters count qualifying operations that the replay attempted. Rows are stored with INSERT OR IGNORE, so a repeated row is stored once.",
+    "posts_by_topic and posts_in_gap count the stored posts whose stream or relay time lies inside the gap span; before_fill is the current total minus these posts. reactions_to_gap_posts splits the stored reactions to these posts, including rows marked deleted, by time. These are counts of stored rows, not of inserts by source.",
+    "After the fill the gap row was removed with the owner's approval, so the coverage count reads 216 hours."
+  ],
+  "post_window_utc": [
+    "2026-12-11T00:00:00+00:00",
+    "2026-12-18T00:00:00+00:00"
+  ],
+  "posts_by_topic": {
+    "israel_palestine": {
+      "after_fill": 33668,
+      "before_fill": 32228,
+      "from_relay": 1440
+    },
+    "russia_ukraine": {
+      "after_fill": 57072,
+      "before_fill": 54667,
+      "from_relay": 2405
+    }
+  },
+  "posts_in_gap": {
+    "all": 3809,
+    "deleted": 92,
+    "in_both_topics": 36
+  },
+  "reactions_to_gap_posts": {
+    "quote": {
+      "reaction_time_after_relay_end": 20,
+      "reaction_time_up_to_relay_end": 935
+    },
+    "reply": {
+      "reaction_time_after_relay_end": 44,
+      "reaction_time_up_to_relay_end": 2765
+    },
+    "repost": {
+      "reaction_time_after_relay_end": 320,
+      "reaction_time_up_to_relay_end": 15864
+    }
+  },
+  "relay": {
+    "database_entry": {
+      "a_events": 2795533,
+      "b_reactions": 9550,
+      "malformed": 1
+    },
+    "malformed_total": 2,
+    "phase_b_until_utc": "2026-12-19T12:15:09Z",
+    "runs": [
+      {
+        "malformed": 1,
+        "phase_a_events": 2795533,
+        "phase_b_reactions": 9375,
+        "relay_from_utc": "2026-12-17T16:05:08Z",
+        "relay_to_utc": "2026-12-19T07:32:52Z",
+        "run": 1,
+        "run_on_utc_day": "2026-12-19"
+      },
+      {
+        "malformed": 1,
+        "phase_a_events": 0,
+        "phase_b_reactions": 175,
+        "relay_from_utc": "2026-12-19T07:32:52Z",
+        "relay_to_utc": "2026-12-19T12:15:09Z",
+        "run": 2,
+        "run_on_utc_day": "2026-12-20"
+      }
+    ],
+    "source": "wss://bsky.network/xrpc/com.atproto.sync.subscribeRepos"
+  }
+}

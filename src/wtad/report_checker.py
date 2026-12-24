@@ -103,6 +103,10 @@ def is_unresolved(issue):
     return issue.startswith("unresolved ")
 
 
+def is_warning(issue):
+    return issue.startswith("warning ")
+
+
 def _report_branches(project, payloads):
     from .analysis_freeze import G2_TOPICS, follow_only_topic, has_frozen_marker, require_topic_decision
 
@@ -134,7 +138,7 @@ def _report_branches(project, payloads):
     return branches
 
 
-def check_report(report: Path, project=PROJECT_ROOT, *, allow_missing=False, render_to=None):
+def check_report(report: Path, project=PROJECT_ROOT, *, allow_missing=False, render_to=None, allow_warnings=False):
     if report.suffix.lower() not in {".md", ".tex"}:
         raise ValueError("Expected a .md or .tex report source.")
     payloads, issues = _verify_inventory(project)
@@ -226,7 +230,7 @@ def check_report(report: Path, project=PROJECT_ROOT, *, allow_missing=False, ren
         if matches:
             line = source.count("\n", 0, literal.start()) + 1
             issues.append(f"warning line {line}: untagged result number {literal[0]} ({', '.join(matches)})")
-    if render_to is not None and all(is_unresolved(issue) for issue in issues):
+    if render_to is not None and all(is_unresolved(issue) or allow_warnings and is_warning(issue) for issue in issues):
         if render_to.resolve() == report.resolve():
             raise ValueError("Write the rendered report to a different path from its source.")
         rendered = MARKER.sub(lambda marker: replacements.get(marker.start(), marker[0]), source)
