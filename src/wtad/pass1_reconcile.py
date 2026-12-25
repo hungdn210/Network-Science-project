@@ -12,7 +12,7 @@ import duckdb
 
 from .config import PROJECT_ROOT, DataPaths, load_pass1
 from .pass1 import MEMBERS_PER_CHUNK, SCHEMAS, load_pass1_manifest, read_completed
-from .pass1_state import RELEASE_MANIFEST, peak_rss_bytes, release_inputs, write_json
+from .pass1_state import RELEASE_MANIFEST, peak_rss_bytes, release_inputs, run_lock, write_json
 from .pass1_text import Superset
 
 
@@ -42,12 +42,17 @@ def literal(value: str | Path) -> str:
 
 @contextmanager
 def scratch_directory(directory: Path):
-    scratch = directory / f"reconcile-{uuid4().hex}"
-    scratch.mkdir()
-    try:
-        yield scratch
-    finally:
-        shutil.rmtree(scratch)
+    with run_lock(directory / "_reconcile"):
+        for orphan in directory.glob("reconcile-*"):
+            if orphan.is_dir() and not orphan.is_symlink():
+                # A run killed by a restart leaves its scratch behind (several GB on the full release).
+                shutil.rmtree(orphan, ignore_errors=True)
+        scratch = directory / f"reconcile-{uuid4().hex}"
+        scratch.mkdir()
+        try:
+            yield scratch
+        finally:
+            shutil.rmtree(scratch)
 
 
 def count_csv(path: Path, scoped_users: set[bytes] | None = None, scoped_csv: Path | None = None) -> int:

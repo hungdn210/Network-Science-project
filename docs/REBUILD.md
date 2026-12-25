@@ -68,7 +68,8 @@ Use the downloader to fetch the release and check the publisher's checksums.
 It checks each file's size and MD5 and saves a receipt with its SHA-256.
 If you already downloaded the release into `Failla_Rossetti_v3/` under the
 data folder, add `--verify-only` to check the files and write the receipt.
-Wait for eight `OK` lines and a successful exit. Allow TIME? for download and checks.
+Wait for eight `OK` lines and a successful exit. The checks take about 2 minutes. The download time
+depends on the connection.
 
 ```sh
 uv run --locked python scripts/download.py ../wtad-data/Failla_Rossetti_v3 --check-publisher --manifest ../wtad-data/derived/manifests/failla_v3_t2_verified.json
@@ -84,25 +85,33 @@ uv run --locked python -m wtad final
 The first command lists the steps. The second runs them and prints minutes for
 each step. After the steps it prints the steps that need private inputs (section 5). If a step fails, read its error message. After fixing it, use `final --from STEP` with the step name in brackets.
 
-| Step | Time |
+The times below come from the rehearsal of 24 December on a desktop with a 6-core processor, 32 GB of
+RAM and the data folder on a hard disk (not an SSD). The whole `final` run took about 6 h 10 min and
+section 5 about 4 h more, so start in the morning. A restart of the computer kills the running step.
+Before you start, pause Windows updates, keep the computer on mains power and switch off sleep. After
+an interruption, `final --from STEP` runs that step again from its beginning and keeps the finished
+steps. A killed `pass1-reconcile` leaves a scratch folder `derived/pass1/reconcile-…` of several GB,
+which the next run removes.
+
+| Step | Time on 24 December |
 | --- | --- |
-| `data` checks the downloaded files again | TIME? |
-| `pass1` reads the archive with four workers | About 1 h 34 min |
-| `pass1-reconcile` checks it against the publisher's CSV | About 53 min |
-| `pass2` builds the two topic populations | About 3 h 7 min |
-| `follow-index` builds the follow network index | TIME? |
-| `proximity` scores pairs and `follow-only` runs RQ1 and RQ2 | TIME? each |
-| `topic-overlap` and `network-description` describe the data | TIME? each |
-| `follow-null` runs the main null | About 8 min for Israel–Palestine, 3 min for Russia–Ukraine |
-| `follow-exploratory` runs the added checks | TIME? |
-| `follow-null-exploratory --population cohort` runs the cohort null | About 8 min per topic |
-| `follow-null-exploratory --population all` runs the all-retained null | About 22 min for Israel–Palestine, 11 min for Russia–Ukraine |
-| `comparison-extract` extracts private comparison posts and reactions | About 1 min |
+| `data` checks the downloaded files again | About 2 min |
+| `pass1` reads the archive with four workers | About 1 h 33 min |
+| `pass1-reconcile` checks it against the publisher's CSV | About 21 min (53 min in an earlier run) |
+| `pass2` builds the two topic populations | About 2 h 11 min (3 h 7 min in an earlier run) |
+| `follow-index` builds the follow network index | Under 1 min |
+| `proximity` scores pairs and `follow-only` runs RQ1 and RQ2 | Under 1 min each |
+| `topic-overlap` and `network-description` describe the data | Under 1 min each |
+| `follow-null` runs the main null | About 4 min for Israel–Palestine, 1.5 min for Russia–Ukraine |
+| `follow-exploratory` runs the added checks | Under 1 min |
+| `follow-null-exploratory --population cohort` runs the cohort null | About 3 min for Israel–Palestine, 1.5 min for Russia–Ukraine |
+| `follow-null-exploratory --population all` runs the all-retained null | About 17 min for Israel–Palestine, 10 min for Russia–Ukraine |
+| `comparison-extract` extracts private comparison posts and reactions | About 2 min |
 | `comparison` compares retained topic posts with other English posts | About 2 min for Israel–Palestine, 1 min for Russia–Ukraine |
-| `comparison-null` runs the fixed-degree follow null on the paired comparison posts | About 30 min for Israel–Palestine, 19 min for Russia–Ukraine |
+| `comparison-null` runs the fixed-degree follow null on the paired comparison posts | About 33 min per topic |
 | `period-split` compares topic posts before and from 6 February 2024 | Under 1 min |
-| `follow-bridge-matched` compares bridges within degree bins | TIME? |
-| `follow-figures`, `topic-comparison.py`, `rq1_plain_overlap.py` and `results-manifest` publish the outputs | TIME? each |
+| `follow-bridge-matched` compares bridges within degree bins | About 6 min for Israel–Palestine, 2 min for Russia–Ukraine |
+| `follow-figures`, `topic-comparison.py`, `rq1_plain_overlap.py` and `results-manifest` publish the outputs | Under 1 min each |
 
 ## 4. Compare and log the results
 
@@ -124,6 +133,18 @@ by a relative tolerance of 1e-9. `DIFFERENT` shows up to five paths with both va
 `MISSING` and `NEW` show files that exist on one side only. All three give exit status 1.
 Check input hashes and software provenance. Trace changes in estimates, intervals,
 and counts back to the step that made them.
+
+Four files of `pass2` show `DIFFERENT` even in a correct rebuild: `attrition_v0_israel_palestine.json`,
+`attrition_v0_russia_ukraine.json`, `deciding_number_v0.json` and `pass2_diagnostics_v0.json`. An
+earlier version of the pass2 code wrote the published files, so the five hashes under
+`provenance.file_sha256` (`config/coders.toml`, `config/project.toml`, `src/wtad/pass2.py`,
+`src/wtad/pass2_sheets.py`, `src/wtad/pass2_tables.py`) differ. `pass2_diagnostics_v0.json` also lists
+other byte sizes for the four private parquet files under `private_output_bytes`. In the rehearsal of
+24 December no other path differed, and the parquet files held the same rows as the originals. Treat
+any other differing path in these files as a real difference.
+
+On Windows the rebuild writes `docs/attrition_v0_*.md` with Windows line endings, so `git status`
+lists them as changed. `git diff --ignore-cr-at-eol` shows that their text is the same.
 
 To check that the comparison catches a skipped step, move one rebuilt file out of `results/` and run
 the comparison again. It must report `MISSING` for that file and exit with status 1. Put the file back.
@@ -155,6 +176,7 @@ not a real source.
 
 Log the revision, OS, Python version, hardware, checksum receipt, and step times.
 Save the comparison output. Explain each difference you can trace and mark those still open.
+[The rehearsal log of 24 December](rebuild_rehearsal_2026-12-24.md) shows the expected form.
 The `results-manifest` step writes `results/MANIFEST.json` for the files in this folder. Because the
 rebuild rewrites result files, it records a changed tree. The clean source revision is the one saved
 in `../wtad-rebuild-revision.txt` in section 1. Keep that file with the log, and make the package from
@@ -175,6 +197,9 @@ back from the baseline before section 4 and say so in the log.
 `derived/outbox/team_bundle_2026-12-10/claudio/follows_TOPIC.csv`. They are the files of the team
 bundle of 10 December. The step records the SHA-256 of each input in the `generation` block of
 `results/follow_communities_TOPIC.json`. Compare them with the same fields in `../wtad-baseline/`.
+The hashes of the four private inputs (`bundle_follows`, `bundle_key`, `communities`, `runs`) and of
+`config` and `proximity` must match. Those of `follow_only`, `interactions`, `pass2_manifest` and `plan`
+change with every rebuild: the first three files are written again, and the plan has new rows.
 After `follow-only`, use Claudio's private partition and ten-run file:
 `uv run --locked python -m wtad follow-communities --topic TOPIC --communities PATH.csv --runs PATH.csv`.
 Allow 4 to 11 minutes for Israel–Palestine and 1 minute for Russia–Ukraine. On 12 December the
@@ -203,8 +228,10 @@ uv run --locked python -m wtad results-manifest
 `live-exploratory` refuses a score file from another topic, mode, database or plan, so run
 `live-analysis` first. The published December results record the SHA-256 of the plan at the time of the
 run. The plan has since gained the rows of 22 and 24 December in section 12 and a note at the end of section 16,
-so a rebuild records a different plan hash. The comparison ignores this field; note both hashes in the log. Allow about 75 minutes for `live-analysis` and 25 minutes for
-`live-exploratory` per topic on a laptop. The collection itself (`live-harvest` within the
+so a rebuild records a different plan hash. The comparison ignores this field; note both hashes in the log. On 24 December
+`live-analysis` took 59 minutes for Israel–Palestine and 2 h 17 min for Russia–Ukraine, and
+`live-exploratory` 12 and 31 minutes. Russia–Ukraine takes longer because its random networks are
+about twice as large (69.7 million follow links against 31.9 million). The collection itself (`live-harvest` within the
 stream's retention window, then `live-follows`) and the relay fill of the 17 December gap
 (`scripts/backfill_relay_gap.py`) are recorded in the plan, section 12, and in
 `results/live_2026_gap_fill.json`. They cannot be replayed, because the stream and the relay keep

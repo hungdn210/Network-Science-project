@@ -35,6 +35,8 @@ uv run --locked python -m wtad compare-results --baseline ../wtad-baseline
 ```
 
 Resume a failed rebuild with `final --from STEP` using the step name from the listing.
+The archive steps took about 6 hours on a 6-core desktop in the rehearsal of 24 December, and the
+steps with private inputs about 4 hours more. [Rehearsal log](docs/rebuild_rehearsal_2026-12-24.md)
 
 ## What is where
 

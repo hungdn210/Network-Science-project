@@ -17,7 +17,7 @@ import pytest
 from tests.fixture.generate import fixture_rows, write_fixture
 from wtad.config import DataPaths, PROJECT_ROOT
 from wtad.pass1 import SCHEMAS, Settings, decode_row, pass1_directory, row_fingerprint, run_pass1
-from wtad.pass1_reconcile import count_csv, reconcile
+from wtad.pass1_reconcile import count_csv, reconcile, scratch_directory
 from wtad.pass1_state import (
     CONFIG_FILES, PASS1_MODULES, RELEASE_MANIFEST, git_state, read_json, release_inputs,
     run_lock, run_provenance, write_json,
@@ -240,6 +240,20 @@ def test_provenance_and_lock(tmp_path):
         stream.write(b"synthetic mutation")
     with pytest.raises(ValueError, match="verified manifest entry"):
         release_inputs(paths.raw, source)
+
+
+def test_reconcile_scratch_removes_killed_runs_but_not_a_live_one(tmp_path):
+    orphan = tmp_path / "reconcile-killed"
+    (orphan / "duckdb").mkdir(parents=True)
+    (orphan / "duckdb" / "spill.tmp").write_bytes(b"synthetic")
+    (tmp_path / "posts").mkdir()
+    with scratch_directory(tmp_path) as scratch:
+        assert not orphan.exists() and (tmp_path / "posts").is_dir()
+        assert scratch.is_dir() and scratch.name.startswith("reconcile-")
+        with pytest.raises(RuntimeError, match="active writer"), scratch_directory(tmp_path):
+            pass
+        assert scratch.is_dir()
+    assert not scratch.exists()
 
 
 @pytest.mark.slow
