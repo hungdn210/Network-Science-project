@@ -1,10 +1,10 @@
 # Team update, 25 December 2026
 
-*From Phi Hung Nguyen to Nicola and Claudio. Please read it and do the points in section 1 by 27 December if you can.*
+*From Phi Hung Nguyen to Nicola and Claudio. Please read it and do the points in section 1 before our meeting on 29 or 30 December.*
 
 Thanks, Nicola, for the three PDFs and the careful work. Everything below is on GitHub. Please pull before you start writing.
 
-**1. What to check, by 27 December if you can**
+**1. What to do before our meeting on 29 or 30 December**
 
 Nicola:
 - `report/final/author_contributions.md`: is the sentence about you right? It lists only finished work; the note at the top lists what we add once it is done.
@@ -52,13 +52,13 @@ Both of you:
 
 **5. Dates**
 
-- 27 December: first drafts of all sections
+- 29 or 30 December: first drafts of all sections, then a short meeting
 - 31 December: I put the full draft together
 - 3 January: I run the clean rebuild of all numbers and figures; Claudio's reference list; Nicola's scripts; comments on each other's sections. A test rebuild on 24 December went through: from the raw archive it took about 10 hours, 47 of the 51 result files came out identical, and the other 4 differ only in code hashes and file sizes.
 - 4 January slides: I made a draft deck that follows the video outline, with my slides and a draft frame for each of yours (only numbers and figures from our results, marked DRAFT), and I will send it separately. Your slides and what you say on them are yours to write.
 - 5 and 7 January rehearsals, 8 January recording
 - 10 January: internal submission (the deadline is 11 January)
 
-Could we have a short call to agree on the storyline? Any day from 27 December works for me.
+Could we have a short call on 29 or 30 December to agree on the storyline? Tell me which day suits you.
 
 Phi Hung Nguyen
