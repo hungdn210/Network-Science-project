@@ -1,6 +1,6 @@
 # Stance codebook
 
-**v0, to be frozen on 6 December by Harry**
+**v0, to be frozen on 6 December by Phi Hung Nguyen**
 
 | Topic | Proposition | A | B |
 | --- | --- | --- | --- |

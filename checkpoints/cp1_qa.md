@@ -128,7 +128,7 @@ Identical raw reserved texts share one slot before the cap. We keep its lowest n
 
 ### Why blind both the coders and the topic decision?
 
-Nicola (coder A) and Claudio (coder B) code the full pilot and development reliability subsets independently. Nicola also codes the development training remainder and the topicality audit. For held-out stance and RQ2, Nicola codes all sampled rows and Claudio codes a seeded stratified half. The held-out half prioritises the predicted minority, while the RQ2 half is drawn within its sampling strata. Harry reviews the hand traces and repost text mismatches.
+Nicola (coder A) and Claudio (coder B) code the full pilot and development reliability subsets independently. Nicola also codes the development training remainder and the topicality audit. For held-out stance and RQ2, Nicola codes all sampled rows and Claudio codes a seeded stratified half. The held-out half prioritises the predicted minority, while the RQ2 half is drawn within its sampling strata. Phi Hung Nguyen reviews the hand traces and repost text mismatches.
 
 Coders work without seeing model scores, network roles or each other’s judgments, and we archive original returns before discussion. For topic selection, the width projection uses the eligible network and predicted side totals with shuffled assignments, so the observed contrast cannot steer the choice. [Coder roster](../config/coders.toml) · [Stance workflow](../analysis_plan.md)
 

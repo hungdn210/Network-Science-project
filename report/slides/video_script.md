@@ -6,7 +6,7 @@ The recording runs 20:00. Bracketed prompts are replaced with checked aggregates
 
 ## Slide 1 · Who talks across the divide?
 
-**0:00–2:00 · Harry**  
+**0:00–2:00 · Phi Hung Nguyen**  
 **Message** · Compare interaction layers, then test what could account for their differences.  
 **Visual** · Research-question slide with an invented actor-to-target schematic. See exhibit 2.
 
@@ -24,7 +24,7 @@ In the drawing, read the arrow from the reacting account to the target author. T
 
 ## Slide 2 · From a record to an arrow
 
-**2:00–3:45 · Harry**  
+**2:00–3:45 · Phi Hung Nguyen**  
 **Message** · Every layer uses the same target direction and an explicit archive clock.  
 **Visual** · Exhibit 2 schematic. Annotate with the aggregate target-join audit from `pass2_diagnostics_v0.json` when needed.
 
@@ -40,7 +40,7 @@ Before counting edges, we account for duplicates, conflicting identifiers, unres
 
 ## Slide 3 · Where the eligible cohort changes
 
-**3:45–5:25 · Harry**  
+**3:45–5:25 · Phi Hung Nguyen**  
 **Message** · The attrition exhibit ties topic selection and coverage to recorded eligibility rules.  
 **Visual** · Exhibit 1 attrition and decision panels. Use the two `attrition_v0_*` JSON files and `deciding_number_v0.json`.
 
@@ -54,7 +54,7 @@ Show [the two candidate topic totals], then [the recorded measurement and feasib
 
 ## Slide 4 · What a stance assignment measures
 
-**5:25–7:00 · Harry**  
+**5:25–7:00 · Phi Hung Nguyen**  
 **Message** · Assignments describe a predefined proposition using independent authored evidence.  
 **Visual** · Exhibit 1 evidence split and assignment coverage; show the approved proposition from the frozen plan as a slide cue.
 
@@ -94,11 +94,11 @@ The classifier's evaluation uses a separate set of accounts. Those accounts were
 
 Precision asks how often a prediction for a side agrees with the reference among accounts predicted to be on that side. Recall asks how often the classifier finds that side among accounts the reference puts there. Coverage asks how many evaluated accounts receive either binary assignment at all. Read [each side's numerator and denominator] and [coverage] from the slide. Compare them with [the recorded baseline] and mention [the largest difference between the independent references] if it matters to the conclusion.
 
-Use the abstention row to show which cases are missing from the binary network comparison. If an interval is wide or a side is sparse, say which claims the available evidence supports. This is important even when the two coders reach acceptable agreement. Agreement measures the rubric on the sampled material, while the classifier metrics help us decide how to read the layer comparison. Harry will now show that comparison.
+Use the abstention row to show which cases are missing from the binary network comparison. If an interval is wide or a side is sparse, say which claims the available evidence supports. This is important even when the two coders reach acceptable agreement. Agreement measures the rubric on the sampled material, while the classifier metrics help us decide how to read the layer comparison. Phi Hung Nguyen will now show that comparison.
 
 ## Slide 7 · What differs across layers?
 
-**10:00–11:30 · Harry**  
+**10:00–11:30 · Phi Hung Nguyen**  
 **Message** · Compare the layers on one eligible cohort using the directed pair denominator.  
 **Visual** · Exhibits 2 and 3 contrast panel. Use `{{res:rq1.pooled_pair_lpm.contrasts.reply_minus_repost.effect_pp|2}}` only after the real result exists.
 
@@ -112,7 +112,7 @@ At this point we have described the observed differences. The layers may have un
 
 ## Slide 8 · How much crossing follows from degree?
 
-**11:30–13:00 · Harry**  
+**11:30–13:00 · Phi Hung Nguyen**  
 **Message** · Compare each observed share with the corresponding directed reference and inspect its diagnostics.  
 **Visual** · Exhibit 3 observed-versus-reference panel. Use `results/rq1.json` under `null_references`.
 
@@ -126,7 +126,7 @@ Degree is only one explanation. Two layers might preferentially reach different 
 
 ## Slide 9 · What changes on the same post?
 
-**13:00–14:40 · Harry**  
+**13:00–14:40 · Phi Hung Nguyen**  
 **Message** · The ladder shows how target matching and post weighting change the comparison and its coverage.  
 **Visual** · Exhibit 4. Use the same-post panel from `figures/rq1.png` and `results/rq1.json` under `same_post`.
 
@@ -140,7 +140,7 @@ Then trace [how the estimate changed across the ladder] and read [the equal-post
 
 ## Slide 10 · Do bridge accounts generalise?
 
-**14:40–16:30 · Harry**  
+**14:40–16:30 · Phi Hung Nguyen**  
 **Message** · Evaluate training-ranked accounts on held-out directed relations with a fixed denominator.  
 **Visual** · Exhibit 5. Use `figures/rq3_removal.png` and `results/rq3.json` for both fold orders.
 
@@ -170,7 +170,7 @@ We can now distinguish a recorded reply or quote from the language the coder jud
 
 **18:05–19:00 · Claudio**  
 **Message** · An independent run traces displayed numbers through locked code and frozen inputs.  
-**Visual** · Rebuild check card. Insert `[actual OS, revision, commands, discrepancy disposition and report-check output]` from Harry's clean-machine log.
+**Visual** · Rebuild check card. Insert `[actual OS, revision, commands, discrepancy disposition and report-check output]` from Phi Hung Nguyen's clean-machine log.
 
 **Speaker notes**
 
@@ -182,7 +182,7 @@ I started with [the actual clean checkout or extracted archives] and recorded [t
 **Message** · Close with one supported takeaway per presenter.  
 **Visual** · Three short takeaway lines drawn from exhibits 1, 3–6 and the rebuild log.
 
-**Harry · 19:00–19:20**
+**Phi Hung Nguyen · 19:00–19:20**
 
 The main network result is [the checked layer contrast and same-post conclusion]. It applies to the eligible accounts and recorded interactions in this archive. The held-out bridge comparison adds [the supported takeaway about the ranking]. Together they describe the structure of the observed interactions.
 

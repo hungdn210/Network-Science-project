@@ -1,6 +1,6 @@
 # Team update, 25 December 2026
 
-*From Harry to Nicola and Claudio. Please read it and do the points in section 1 by 27 December if you can.*
+*From Phi Hung Nguyen to Nicola and Claudio. Please read it and do the points in section 1 by 27 December if you can.*
 
 Thanks, Nicola, for the three PDFs and the careful work. Everything below is on GitHub. Please pull before you start writing.
 
@@ -61,4 +61,4 @@ Both of you:
 
 Could we have a short call to agree on the storyline? Any day from 27 December works for me.
 
-Harry
+Phi Hung Nguyen

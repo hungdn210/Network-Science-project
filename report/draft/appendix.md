@@ -17,7 +17,7 @@
 | Step | Rule |
 | --- | --- |
 | Topic anchor | Match strict words and phrases in nonblank authored `eng` targets. A target can match both topics. Use the broad tier for audit and sensitivity. [Dictionary rules](../../docs/dictionaries.md) |
-| Topicality audit | Sample strict, broad-only, near-miss and English remainder strata with registered seeds. Weight precision among hits and recall among topical posts by inverse inclusion probability. Nicola codes topicality. Harry checks traces and repost hash discrepancies. [Audit settings](../../config/pass2.toml) |
+| Topicality audit | Sample strict, broad-only, near-miss and English remainder strata with registered seeds. Weight precision among hits and recall among topical posts by inverse inclusion probability. Nicola codes topicality. Phi Hung Nguyen checks traces and repost hash discrepancies. [Audit settings](../../config/pass2.toml) |
 | Evidence split | Hash 20261130{{cfg:project.seeds.label_split}} and the post ID, joined by a colon, using the lower half of DuckDB’s MD5 number. Take the remainder modulo the percentage scale and reserve values below 30{{cfg:pass2.evidence_percent}}. Exclude reserved IDs and exact authored-text copies from sources and targets across both topics, using `sha1` after Unicode and newline normalisation. |
 | Evidence and matching | The primary evidence floor is 3{{cfg:pass2.primary_threshold}} distinct reserved posts per endpoint. Tabulate the prelabelling both-endpoint and actors-only counts for reply plus repost and all layers, with and without the final 14{{cfg:pass2.late_target_days}} target publication days. Keep the proxy separate from the later labelled matched count. [Prelabelling counts](../../results/deciding_number_v0.json) |
 
@@ -33,7 +33,7 @@ We code the account’s own view, including explicit endorsement or rejection of
 | Neutral, substantive discussion with no position | “Which agencies would be responsible for monitoring an immediate Gaza ceasefire?” | “Which governments are voting this week on continuing military assistance to Ukraine?” |
 | Insufficient, tangential or unclear evidence | “Gaza again. Well, that's just brilliant.” | “They said ‘stop sending arms to Ukraine’” with no personal reaction or context. |
 
-All examples in the appendix are synthetic. [[PENDING: Harry’s post-pilot approval of the propositions and stance codebook]]
+All examples in the appendix are synthetic. [[PENDING: Phi Hung Nguyen’s post-pilot approval of the propositions and stance codebook]]
 
 | Stage | Unit and strata per topic | Allocation and coding |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ Draw without replacement within strata using seed 20261206{{cfg:stance.seed|0}} 
 | Interim precision and final fit | Retune inside each outer training fold using its own grouped out-of-fold predictions. Pool outer evaluation predictions. Infeasible nesting leaves interim precision undefined. Refit on binary development labels and freeze cutoffs before held-out sampling. |
 | Evaluate | Report side-specific precision and recall with raw and weighted numerators and denominators, binary assignment coverage and majority baselines for all and binary reference labels. |
 
-[[PENDING: Harry’s approval of the roster, cutoff procedure and fitted cutoffs]]
+[[PENDING: Phi Hung Nguyen’s approval of the roster, cutoff procedure and fitted cutoffs]]
 
 | G2 item | Blinded criterion or reporting rule |
 | --- | --- |
@@ -128,7 +128,7 @@ $$
 | Sender composition | Compare persistent senders’ pre/post shares. Split their change into the shift in event weights at average crossing rates and the shift in crossing rates at average event weights. Add the change in the full-minus-persistent gaps to the event-weight component for entry and exit. |
 | Historical benchmark | Reverse Conover retweets to actor → author and retain mention/reply direction. Align components on the shared user index. Give separate pair and event shares among published-labelled endpoints in each released largest weak component, plus the early-retweet community hold-out. For An et al., divide the sum of both cross-party cells by the sum of all partisan cells for each published layer. Compare periods, topics, platforms, layers and label sources explicitly. [@conover2011; @conoverArchive; @an2024] · [Benchmark and hold-out cutoff](../../docs/benchmark_s2.md) |
 
-[[PENDING: Harry’s approval of the event-series protocol, subject to the minimum viable result gate]]
+[[PENDING: Phi Hung Nguyen’s approval of the event-series protocol, subject to the minimum viable result gate]]
 
 ## I. Sensitivity and reproducibility
 
@@ -153,7 +153,7 @@ Change one design choice at a time unless specified. Record scope, unit, crossin
 | Late targets | Exclude the final 14{{cfg:pass2.late_target_days}} target publication days. Recompute the labelled cohort, contrast and matched counts. |
 | Release coverage | Exclude known omission accounts as both actors and targets, keeping the original cohort for comparison. Report defensible fixed-cohort coverage bounds by layer and unit. |
 
-[[PENDING: Harry’s approval of the label-source, cutoff and language sensitivities]]
+[[PENDING: Phi Hung Nguyen’s approval of the label-source, cutoff and language sensitivities]]
 
 | Reproducibility checklist | Record |
 | --- | --- |

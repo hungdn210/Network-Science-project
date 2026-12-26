@@ -1,10 +1,10 @@
-# Harry's checklist · 1–8 December 2026
+# Phi Hung Nguyen's checklist · 1–8 December 2026
 
-Shengliang Zhu agreed by email to the formal check-in on **Monday 7 December**. Confirm the time and meeting point with him. Nicola is coder A and codes topicality. Claudio is coder B. Harry reviews the hand traces and repost text mismatches. [Coder roster](../config/coders.toml) · [Team guide](../docs/TEAM_GUIDE_NICOLA_CLAUDIO.md)
+Shengliang Zhu agreed by email to the formal check-in on **Monday 7 December**. Confirm the time and meeting point with him. Nicola is coder A and codes topicality. Claudio is coder B. Phi Hung Nguyen reviews the hand traces and repost text mismatches. [Coder roster](../config/coders.toml) · [Team guide](../docs/TEAM_GUIDE_NICOLA_CLAUDIO.md)
 
-On the approved machine, set `WTAD_DATA_ROOT` to the archive root and use the existing private writable coding root for `WTAD_CODING_ROOT`. If the old stance sheets are under the archive root and Harry can write there, use that same directory for both variables. Send each coder only their own `derived/outbox/<person>/` folder and keep the keys private. Each coder sends the completed CSVs to Harry through the same private channel. Harry files them in `derived/inbox/<person>/`.
+On the approved machine, set `WTAD_DATA_ROOT` to the archive root and use the existing private writable coding root for `WTAD_CODING_ROOT`. If the old stance sheets are under the archive root and Phi Hung Nguyen can write there, use that same directory for both variables. Send each coder only their own `derived/outbox/<person>/` folder and keep the keys private. Each coder sends the completed CSVs to Phi Hung Nguyen through the same private channel. Phi Hung Nguyen files them in `derived/inbox/<person>/`.
 
-| When | Harry | Nicola | Claudio |
+| When | Phi Hung Nguyen | Nicola | Claudio |
 |---|---|---|---|
 | Before coding starts | Confirm the meeting arrangements. From main, run the commands below and distribute the three outboxes privately. | Read the stance codebook in your outbox. | Read the stance codebook in your outbox. |
 | Fri 4 Dec, 20:00 | After both independent returns, run `python -m wtad stance-eval --stage pilot --topic <topic>` for each topic. Review the codebook using the archived pilot. | Fill `label` in both pilot sheets (40 rows total). | Fill `label` in both pilot sheets (40 rows total). |
@@ -34,7 +34,7 @@ foreach ($topic in $reliabilityPassingTopics) {
 }
 ```
 
-Harry approves all applicable numeric tables and sets their status to `frozen` in one save. Both prediction receipts bind to the same file hash.
+Phi Hung Nguyen approves all applicable numeric tables and sets their status to `frozen` in one save. Both prediction receipts bind to the same file hash.
 
 ```powershell
 foreach ($topic in $reliabilityPassingTopics) {

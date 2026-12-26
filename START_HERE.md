@@ -2,7 +2,7 @@
 
 *For Nicola and Claudio. Written on 10 December 2026, updated on 24 December.*
 
-The same story with pictures: [slides for 14 December](report/slides/check_in_2_2026-12-14.pdf) and [what Harry says, with likely questions](report/slides/check_in_2_script_2026-12-14.md). The results below are first results and may still change a little.
+The same story with pictures: [slides for 14 December](report/slides/check_in_2_2026-12-14.pdf) and [what Phi Hung Nguyen says, with likely questions](report/slides/check_in_2_script_2026-12-14.md). The results below are first results and may still change a little.
 
 ## New on 22 December: our own December sample
 
@@ -58,10 +58,10 @@ All numbers are for Israel–Palestine.
 | Who | What | Until |
 |---|---|---|
 | All | First draft of every report section | 27 December |
-| Harry | Full draft put together | 31 December |
+| Phi Hung Nguyen | Full draft put together | 31 December |
 | Claudio | One reference list; comments on Nicola's sections | 3 January |
 | Nicola | Add the scripts behind the network table and the weekly archive ranges to the repository, so that a rebuild can reproduce them | 3 January |
-| Harry | Clean rebuild of all numbers and figures | 3 January |
+| Phi Hung Nguyen | Clean rebuild of all numbers and figures | 3 January |
 | All | Slides 4 January, rehearsals 5 and 7 January, recording 8 January | 8 January |
 | All | Internal submission | 10 January |
 

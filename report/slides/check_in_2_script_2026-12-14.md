@@ -6,7 +6,7 @@ Monday 14 December 2026 · Main talk 8:24 · Backups only if asked
 
 ### Slide 1 · Who Talks Across the Divide? · 0:15
 
-> Hi, I'm Harry. I worked with Nicola and Claudio. We study who talks to whom on Bluesky around two wars. Our main case is Israel and Palestine. We repeat the same study for Russia and Ukraine.
+> Hi, I'm Phi Hung Nguyen. I worked with Nicola and Claudio. We study who talks to whom on Bluesky around two wars. Our main case is Israel and Palestine. We repeat the same study for Russia and Ukraine.
 
 ### Slide 2 · One post, three ways to react · 0:20
 

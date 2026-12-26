@@ -1,4 +1,4 @@
-# CP1 walkthrough (Harry presents)
+# CP1 walkthrough (Phi Hung Nguyen presents)
 
 ## Where we started and what changed
 

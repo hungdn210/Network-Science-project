@@ -2,22 +2,22 @@
 
 These files describe the follow-only design of `analysis_plan.md`, section 13. They replace the older drafts in `report/draft/`, which still describe the stance design.
 
-The course asks for 7,000 to 8,500 words, or 12 to 15 pages in the OLAT template, ending with an authorship statement. On 23 December Harry's sections were cut to the budget below and their details moved to `supplement.md`. "Now" counts the words of the rendered prose on 24 December, without table lines, comments and the draft note in `author_contributions.md`. The budget leaves about 3,900 words for the sections still to write, so please keep to your rows.
+The course asks for 7,000 to 8,500 words, or 12 to 15 pages in the OLAT template, ending with an authorship statement. On 23 December Phi Hung Nguyen's sections were cut to the budget below and their details moved to `supplement.md`. "Now" counts the words of the rendered prose on 24 December, without table lines, comments and the draft note in `author_contributions.md`. The budget leaves about 3,900 words for the sections still to write, so please keep to your rows.
 
 | Section | File | Owner | Budget | Now |
 |---|---|---|---:|---:|
-| Abstract | `abstract.md` | Harry | 205 | 203 |
-| 1 Introduction | `introduction.md` | Harry | 665 | 662 |
+| Abstract | `abstract.md` | Phi Hung Nguyen | 205 | 203 |
+| 1 Introduction | `introduction.md` | Phi Hung Nguyen | 665 | 662 |
 | 2 Related work | to write | Claudio | 750 | — |
 | 3 Data and networks | to write | Nicola | 650 | — |
-| 3 Data: our own sample | `own_sample.md` | Harry | 490 | 486 |
-| 4 Methods: embeddedness, same-post comparison, null model | `methods_rq1.md` | Harry | 785 | 785 |
+| 3 Data: our own sample | `own_sample.md` | Phi Hung Nguyen | 490 | 464 |
+| 4 Methods: embeddedness, same-post comparison, null model | `methods_rq1.md` | Phi Hung Nguyen | 785 | 785 |
 | 4 Methods: communities and bridging accounts | to write | Claudio | 750 | — |
 | 5 Results: network description, Russia–Ukraine | to write | Nicola | 500 | — |
-| 5 Results: RQ1, including December | `results_rq1.md` | Harry | 1,135 | 1,135 |
+| 5 Results: RQ1, including December | `results_rq1.md` | Phi Hung Nguyen | 1,135 | 1,135 |
 | 5 Results: communities and RQ2 | to write | Claudio | 700 | — |
-| 6 Discussion | `discussion.md` | Harry, Claudio | 630 + 130 | 629 |
-| 6 Conclusion | `conclusion.md` | Harry, Claudio | 140 | 139 |
+| 6 Discussion | `discussion.md` | Phi Hung Nguyen, Claudio | 630 + 130 | 629 |
+| 6 Conclusion | `conclusion.md` | Phi Hung Nguyen, Claudio | 140 | 139 |
 | 7 Limitations, ethics and availability | to write | Nicola | 450 | — |
 | Author contributions | `author_contributions.md` | all | 130 | 125 |
 | **Total** | | | **8,110** | |

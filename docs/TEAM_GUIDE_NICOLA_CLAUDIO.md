@@ -64,11 +64,11 @@ Our three research questions are:
 
 **Notes on the schedule**
 
-- **This week only tasks 2–4 (Nicola) and 2–3 (Claudio) are due.** Their files are in your folder now. Harry sends the files for later tasks when they are ready.
+- **This week only tasks 2–4 (Nicola) and 2–3 (Claudio) are due.** Their files are in your folder now. Phi Hung Nguyen sends the files for later tasks when they are ready.
 - If both topics pass on 8 December, the held-out task covers both topics. Nicola's task 7 then becomes about 10 h and Claudio's task 5 about 5 h.
 - **Pilot and development rows overlap on purpose.** Nicola and Claudio receive the same texts in a different order and with different IDs. This is how agreement is measured. Do not compare files with each other.
 - **The held-out and RQ2 overlap is hidden.** In each stage, a seeded rule selects Claudio's half from Nicola's rows. The sheets use different IDs and row orders and have no overlap markers.
-- **If you might miss a deadline, tell Harry as early as possible.** The Sunday 6 December deadline matters most, because Tuesday's check depends on it.
+- **If you might miss a deadline, tell Phi Hung Nguyen as early as possible.** The Sunday 6 December deadline matters most, because Tuesday's check depends on it.
 
 ---
 
@@ -127,11 +127,11 @@ The file has the columns `display_id`, `text` and `topical_yes_no`. The topic is
 3. **Save as CSV:**
    - in Excel: *File → Save As → "CSV UTF-8 (Comma delimited)"*;
    - in LibreOffice: *Keep current format*, character set *UTF-8*.
-4. **Send the completed files to Harry** through the same private channel Harry used to send them.
-   - The `README` in your folder mentions `derived/inbox/...`. That is Harry's folder; you just send the files to Harry.
+4. **Send the completed files to Phi Hung Nguyen** through the same private channel Phi Hung Nguyen used to send them.
+   - The `README` in your folder mentions `derived/inbox/...`. That is Phi Hung Nguyen's folder; you just send the files to Phi Hung Nguyen.
 5. **Do not change a label after you have sent it.**
-   - If you notice a mistake later, tell Harry; do not resend a corrected file.
-   - Disagreements are discussed only after Harry has archived both original files.
+   - If you notice a mistake later, tell Phi Hung Nguyen; do not resend a corrected file.
+   - Disagreements are discussed only after Phi Hung Nguyen has archived both original files.
 
 ---
 
@@ -139,7 +139,7 @@ The file has the columns `display_id`, `text` and `topical_yes_no`. The topic is
 
 These texts are real posts by real people about sensitive political topics. Our ethics plan depends on these rules.
 
-- **Work alone.** Do not discuss rows or labels with each other or anyone else until Harry says both returns are archived.
+- **Work alone.** Do not discuss rows or labels with each other or anyone else until Phi Hung Nguyen says both returns are archived.
 - **Keep the files private.**
   - Store them only on your own laptop or in your UZH OneDrive.
   - Do not use Google Drive, Dropbox or other personal cloud storage.
@@ -147,14 +147,14 @@ These texts are real posts by real people about sensitive political topics. Our 
   - Do not forward the files to anyone.
 - **Do not paste any text into ChatGPT, DeepL, Google Translate or any other online tool.** Doing so breaks both privacy and independence.
 - **Do not search for the users or their posts.**
-- **Delete your local copies** once Harry confirms that your files arrived and are complete.
+- **Delete your local copies** once Phi Hung Nguyen confirms that your files arrived and are complete.
 
 ---
 
 ## 7. Practical tips
 
 - **Pace yourself.** Development rows are about 160 words each, so expect about 1.5 minutes per row. Split the work into two or three sittings and take breaks; tired coders agree less.
-- **Start the pilot early.** It is short, and Harry checks it on Friday evening. If the pilot shows a misunderstanding, the codebook is clarified for everyone before the development rows count.
-- **Message Harry for technical problems** (a file will not open, the encoding looks wrong, a row seems broken). Do not ask anyone how to label a specific row.
+- **Start the pilot early.** It is short, and Phi Hung Nguyen checks it on Friday evening. If the pilot shows a misunderstanding, the codebook is clarified for everyone before the development rows count.
+- **Message Phi Hung Nguyen for technical problems** (a file will not open, the encoding looks wrong, a row seems broken). Do not ask anyone how to label a specific row.
 
 Thank you. This labelling is the foundation of the whole project.

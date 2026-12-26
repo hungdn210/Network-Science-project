@@ -10,8 +10,8 @@ The repository contains code, configuration, the dependency lockfile, synthetic 
 
 ## Author contributions
 
-[[PENDING: contributions, Harry]]
+[[PENDING: contributions, Phi Hung Nguyen]]
 
 ## AI assistance
 
-[[PENDING: course AI-use rule from OLAT, Harry]]
+[[PENDING: course AI-use rule from OLAT, Phi Hung Nguyen]]

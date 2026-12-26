@@ -4,15 +4,15 @@ Network Science HS26 · Group final project (60% of the grade) · Three members 
 
 This plan combines the research design and project schedule drafted on 29 November. Record later changes in section 12 with a date and a reason.
 
-Harry (Phi Hung Nguyen) leads the three work streams covering data, stance and meaning, and network comparisons. Section 4.1 assigns independent coding, checks and presentation roles to the teammates. Section 0 gives the next actions and questions for review.
+Phi Hung Nguyen leads the three work streams covering data, stance and meaning, and network comparisons. Section 4.1 assigns independent coding, checks and presentation roles to the teammates. Section 0 gives the next actions and questions for review.
 
-**Sources.** The assessment requirements come from the organisation slides in Session 01 and the project brief in Session 05 (slides 11–29), available in the course materials. The research design draws on L01–L11, the data audit and the pilot results. Harry still needs to confirm the registration, template and checkpoint record on OLAT.
+**Sources.** The assessment requirements come from the organisation slides in Session 01 and the project brief in Session 05 (slides 11–29), available in the course materials. The research design draws on L01–L11, the data audit and the pilot results. Phi Hung Nguyen still needs to confirm the registration, template and checkpoint record on OLAT.
 
 ---
 
 ## 0. Work remaining on 1 December 2026
 
-Start with the human coding and checkpoint scheduling while technical work proceeds in parallel. Harry owns the analysis decisions. Paths below are relative to this repository. Each coder works with sheets shared privately by Harry. The coding keys and completed returns live in private storage.
+Start with the human coding and checkpoint scheduling while technical work proceeds in parallel. Phi Hung Nguyen owns the analysis decisions. Paths below are relative to this repository. Each coder works with sheets shared privately by Phi Hung Nguyen. The coding keys and completed returns live in private storage.
 
 ### Verified starting point
 
@@ -31,33 +31,33 @@ G1 has implementation-level sampler evidence. G2, G3 and G4 are open. T18 regene
 
 ### People and deadlines
 
-- [ ] **Harry, before CP1.** Confirm the time and meeting point with Shengliang Zhu for the formal check-in agreed by email for Monday 7 December. Confirm registered scope, template, example papers, upload format and time, AI disclosure rules, prior attendance and eligible Q&A sessions on OLAT. Arrange CP2 (target 10 Dec, fallback 14 Dec). Confirm who will code stance, who will code RQ2, and who will rebuild the project independently. Track the licence enquiry and the two optional data enquiries in section 3.3.
+- [ ] **Phi Hung Nguyen, before CP1.** Confirm the time and meeting point with Shengliang Zhu for the formal check-in agreed by email for Monday 7 December. Confirm registered scope, template, example papers, upload format and time, AI disclosure rules, prior attendance and eligible Q&A sessions on OLAT. Arrange CP2 (target 10 Dec, fallback 14 Dec). Confirm who will code stance, who will code RQ2, and who will rebuild the project independently. Track the licence enquiry and the two optional data enquiries in section 3.3.
 - [ ] **Both stance coders, internal target Wed 2 Dec.** Independently label 20 statements per topic with `docs/codebook_v0.md`. Save as `harry.completed.csv` and `teammate.completed.csv` beside private templates. Run `stance-eval --stage pilot` per topic before discussion. Resolve codebook issues before bulk development coding. Bring available pilot evidence, an invented ambiguous example and the aggregate brief to CP1 on 7 Dec.
-- [ ] **Harry, recommended reduced schedule.** By 6 Dec review 100 topicality rows, the six diagnostic hand traces and the repost mismatch. Finish both 400-row returns and all 66 traces by 12 Dec. This moves 700 topicality rows and 60 routine traces past G2. Preserve the full audit and matching keys.
-- [ ] **Harry, by 6 Dec.** Resolve the seven decision questions in `analysis_plan.md` and record the approved design and conditional G2 rules. Confirm the codebook and allocation before development coding. Record learned numeric cutoffs and the blinded topic verdict on their actual dates. Set up private version history separately.
-- [ ] **Both stance coders, by 7 Dec.** Complete the independent returns for the same 60 development users per topic. Harry additionally codes up to 40 users per topic. Archive originals with `stance-eval --stage dev`. If needed, Harry can predeclare one registered topic before coding and apply the same thresholds.
-- [ ] **Harry and analyst, Tue 8 Dec.** Fit the development classifiers. Harry approves the proposed numeric cutoffs. Run `stance-predict`, `g2-feasibility` and `gate-g2` per candidate. Record the dated blinded decision before running outcome commands.
+- [ ] **Phi Hung Nguyen, recommended reduced schedule.** By 6 Dec review 100 topicality rows, the six diagnostic hand traces and the repost mismatch. Finish both 400-row returns and all 66 traces by 12 Dec. This moves 700 topicality rows and 60 routine traces past G2. Preserve the full audit and matching keys.
+- [ ] **Phi Hung Nguyen, by 6 Dec.** Resolve the seven decision questions in `analysis_plan.md` and record the approved design and conditional G2 rules. Confirm the codebook and allocation before development coding. Record learned numeric cutoffs and the blinded topic verdict on their actual dates. Set up private version history separately.
+- [ ] **Both stance coders, by 7 Dec.** Complete the independent returns for the same 60 development users per topic. Phi Hung Nguyen additionally codes up to 40 users per topic. Archive originals with `stance-eval --stage dev`. If needed, Phi Hung Nguyen can predeclare one registered topic before coding and apply the same thresholds.
+- [ ] **Phi Hung Nguyen and analyst, Tue 8 Dec.** Fit the development classifiers. Phi Hung Nguyen approves the proposed numeric cutoffs. Run `stance-predict`, `g2-feasibility` and `gate-g2` per candidate. Record the dated blinded decision before running outcome commands.
 
 ### Technical work that can start before labels arrive
 
-Harry owns these work packages and can assign their implementation to Codex. Claude can review the changes against the acceptance checks below.
+Phi Hung Nguyen owns these work packages and can assign their implementation to Codex. Claude can review the changes against the acceptance checks below.
 
 | Priority and owner | Action and acceptance check |
 |---|---|
-| Before pilot and development coding · Harry and analyst | Restore private-file read access. T18 could enumerate the CSVs and Parquet and read JSON manifests. Opening the CSVs and Parquet returned access denied. Copy each original pilot sheet and its key through authorized access into a separate writable `WTAD_CODING_ROOT`. |
+| Before pilot and development coding · Phi Hung Nguyen and analyst | Restore private-file read access. T18 could enumerate the CSVs and Parquet and read JSON manifests. Opening the CSVs and Parquet returned access denied. Copy each original pilot sheet and its key through authorized access into a separate writable `WTAD_CODING_ROOT`. |
 | Before G2 · analyst | Generate both samples using `stance-sheets --stage dev` as soon as the archive and pilot keys are readable. Fixture verification covered the 60/40 split and separately shuffled blind copies. |
 | Before report validation · analyst | The refreshed aggregate manifest links each full Pass 2 JSON to the original full-run manifest and generating command. |
 | Before G3/G4 · analyst | Run approved real `core` for G3. Use `rq1 --real`, `rq2-sheets`, `rq2-eval`, `rq3 --real`, `figures` and `all` as documented. Verify production runs after the blinded decision. |
 
-**After G2.** Harry leads the real analyses. At CP2, record feedback on the selected scope, cohort losses and first estimates. By G3 (13 Dec), reproduce the real primary contrast and its dyadic 95% interval from `make core`. By G4 (20 Dec), finish independent held-out stance validation, RQ2 coding, RQ3, the prespecified sensitivity checks and the supported core exhibits. Apply the cut rules in section 5 if a gate fails. Carry the release-coverage limitation into RQ1 and, if run, S1. Use sections 8–10 and 13 for the report, individual contributions, rebuild by a teammate, recording, slides and upload receipts.
+**After G2.** Phi Hung Nguyen leads the real analyses. At CP2, record feedback on the selected scope, cohort losses and first estimates. By G3 (13 Dec), reproduce the real primary contrast and its dyadic 95% interval from `make core`. By G4 (20 Dec), finish independent held-out stance validation, RQ2 coding, RQ3, the prespecified sensitivity checks and the supported core exhibits. Apply the cut rules in section 5 if a gate fails. Carry the release-coverage limitation into RQ1 and, if run, S1. Use sections 8–10 and 13 for the report, individual contributions, rebuild by a teammate, recording, slides and upload receipts.
 
-**T18 review.** See `docs/audit_T18.md`, `docs/task_reports/T18.md` and `checkpoints/HARRY_TODO_1-8_DEC.md`.
+**T18 review.** See `docs/audit_T18.md`, `docs/task_reports/T18.md` and `checkpoints/PHI_HUNG_NGUYEN_TODO_1-8_DEC.md`.
 
 ---
 
 ## 1. What the course requires, how we meet it, and how we check it
 
-In the owner column, **A, B and C are work streams** (data, stance and meaning, network comparisons), all led by Harry since 29 November. Rows marked "All" need every member: the video, the checkpoints and the authorship statement.
+In the owner column, **A, B and C are work streams** (data, stance and meaning, network comparisons), all led by Phi Hung Nguyen since 29 November. Rows marked "All" need every member: the video, the checkpoints and the authorship statement.
 
 | # | Requirement (source) | How we meet it | Acceptance check | Owner | Due |
 |---|---|---|---|---|---|
@@ -114,7 +114,7 @@ In the owner column, **A, B and C are work streams** (data, stance and meaning, 
 | S2 | How do the Bluesky layer contrasts compare with Twitter benchmarks? | Conover et al. 2011 (replicated); An et al. 2024 (published counts) | Supporting |
 | X | One mechanism or simulation | Section 3.10 | Optional, gate G4 |
 
-The proposed primary contrast is the reply minus repost cross-side share on directed actor–target pairs in the common cohort. The secondary contrasts are quote minus repost and reply minus quote. Harry will confirm the proposed smallest difference of interest of 5 percentage points at the `plan-v1` freeze.
+The proposed primary contrast is the reply minus repost cross-side share on directed actor–target pairs in the common cohort. The secondary contrasts are quote minus repost and reply minus quote. Phi Hung Nguyen will confirm the proposed smallest difference of interest of 5 percentage points at the `plan-v1` freeze.
 
 **If matched posts are scarce:** the same-post estimate is reported for the eligible subset only, and the three-layer comparison plus the bridge test become the main axis.
 
@@ -164,21 +164,21 @@ Freeze one proposition per topic with examples of both poles, mixed, neutral and
 **Separate the evidence.** Split each user's own authored posts by a fixed hash of the post ID; reserve about 30% as stance evidence. Exclude evidence posts (and exact text copies) from every evaluated action and target. Label users from their own words only, never from what they repost or quote.
 
 **Validation protocol.**
-- Development set: up to 100 users per topic in three activity strata. Both coders independently code the seeded 60-user subset. Harry codes the remainder. Fit the development-only TF–IDF model with grouped calibration and nested cutoffs for G2 precision.
-- Held-out validation: up to 200 new users for the main topic, stratified by prediction, uncertainty and activity. Exclude pilot and development users from either topic. Retain inclusion probabilities. Additional classifier designs require Harry's approval.
-- Two coders label independently, blind to scores, network position, the layer being evaluated and each other: Harry and one teammate (section 4.1). Disagreements are resolved by discussion only after both labels are saved, and the pre-adjudication labels are kept.
+- Development set: up to 100 users per topic in three activity strata. Both coders independently code the seeded 60-user subset. Phi Hung Nguyen codes the remainder. Fit the development-only TF–IDF model with grouped calibration and nested cutoffs for G2 precision.
+- Held-out validation: up to 200 new users for the main topic, stratified by prediction, uncertainty and activity. Exclude pilot and development users from either topic. Retain inclusion probabilities. Additional classifier designs require Phi Hung Nguyen's approval.
+- Two coders label independently, blind to scores, network position, the layer being evaluated and each other: Phi Hung Nguyen and one teammate (section 4.1). Disagreements are resolved by discussion only after both labels are saved, and the pre-adjudication labels are kept.
 - Report full and collapsed confusion matrices, raw agreement, weighted held-out precision and recall, coverage and the majority baseline. Report κ when each coder has at least 10 assignments per category. Give paired 2,000-draw BCa limits when defined.
 
 ### 3.6 Choosing the topic at G2 and validating it afterwards
 
 The topic rule must not look at the outcome. **Cross-side counts, layer differences and their stability are results, not selection criteria.** Apply the same window, joins, language rule, coding procedure, cohort definition and feasibility table to Israel–Palestine and Russia–Ukraine.
 
-The proposed design separates the 8 December blinded decision from independent validation on 14–20 December. Harry approves the rules by the 6 December freeze. The pilot checks the propositions and codebook.
+The proposed design separates the 8 December blinded decision from independent validation on 14–20 December. Phi Hung Nguyen approves the rules by the 6 December freeze. The pilot checks the propositions and codebook.
 
 | Blinded G2 criterion | Proposed rule |
 |---|---|
 | Development reliability | At least 60 independently double-coded development users per topic by 7 Dec. Require unweighted pre-adjudication κ ≥ 0.60 on A, B and not-assignable, with at least 10 assignments per category per coder. Report paired BCa 95% limits when defined. A sparse table leaves the criterion unmet. |
-| Minority-side precision on development users | Grouped out-of-fold precision ≥ 0.80 and lower 95% Wilson bound ≥ 0.65. Learn the cutoffs within each training fold. Report numerator and denominator against Harry’s original labels. |
+| Minority-side precision on development users | Grouped out-of-fold precision ≥ 0.80 and lower 95% Wilson bound ≥ 0.65. Learn the cutoffs within each training fold. Report numerator and denominator against Phi Hung Nguyen’s original labels. |
 | Minority accounts available for verification | At least 100 distinct accounts on the smaller predicted A/B side of the common cohort. For a tie, assess precision on both sides. Report separately how many double-coded development users both coders assigned to the minority side. |
 | Attainable precision of the primary contrast | Hold the pair sets and side totals fixed. Use 999 seeded uniform permutations of account labels (seed `20261209`, independent stream). Require median projected dyadic 95% interval half-width ≤ 5 percentage points. Count undefined widths as infinite, save the number of defined draws and encode an infinite median as `null`. |
 | Emphasis of the same-post comparison | After restricting both endpoints to the common A/B-labelled cohort, count distinct targets receiving both eligible replies and reposts, irrespective of crossing. At least 300 makes the comparison central. Below 300 report the eligible subset and prioritise the three-layer comparison and bridge test. This row sets emphasis separately from topic qualification. |
@@ -213,7 +213,7 @@ Show four estimates side by side: (1) all-post actor–author pairs; (2) actor-o
 
 The comparison controls the content and author of each target post. Users still choose whether to reply or repost, so the result remains observational.
 
-**D. Meaning of crossing (RQ2).** Randomly sample retained cross-side reply and quote events by layer and direction: 30 per non-empty cell (up to 120; reduced from 50 for a one-person workload), plus 40 within-side reference events drawn by the same rules. Harry codes all items; a teammate independently codes the approved full sample or a seeded random half. Coders read the actor's text with the parent or quoted text where recoverable. Categories: agreement/support, disagreement/rebuttal, information-seeking, other, unclear; hostility coded separately from position. Report sampling fractions, agreement before adjudication, weighted proportions with intervals, and missing context. A reply counts as cross-side contact even if it rejects the post.
+**D. Meaning of crossing (RQ2).** Randomly sample retained cross-side reply and quote events by layer and direction: 30 per non-empty cell (up to 120; reduced from 50 for a one-person workload), plus 40 within-side reference events drawn by the same rules. Phi Hung Nguyen codes all items; a teammate independently codes the approved full sample or a seeded random half. Coders read the actor's text with the parent or quoted text where recoverable. Categories: agreement/support, disagreement/rebuttal, information-seeking, other, unclear; hostility coded separately from position. Report sampling fractions, agreement before adjudication, weighted proportions with intervals, and missing context. A reply counts as cross-side contact even if it rejects the post.
 
 **E. Bridges on held-out relations (RQ3, L03, L07, L11).**
 - Split unordered user pairs into folds, keeping both directions, repeated actions and all layers of a pair together.
@@ -271,24 +271,24 @@ Choose one, if the core can already be rebuilt:
 
 ### 4.1 Who does what
 
-**Harry leads and carries all work streams:** A (data freeze, target-post joins, attrition tables, API samples, reproducibility package), B (stance propositions, codebook, labels, validation, conversation coding) and C (mixing, null samplers, same-post contrasts, bridge test, inference, report, checkpoint briefs, slides).
+**Phi Hung Nguyen leads and carries all work streams:** A (data freeze, target-post joins, attrition tables, API samples, reproducibility package), B (stance propositions, codebook, labels, validation, conversation coding) and C (mixing, null samplers, same-post contrasts, bridge test, inference, report, checkpoint briefs, slides).
 
 **What each teammate must still do,** because the brief requires it of every member or because the method needs a second person:
 
 | Task | Why it cannot be skipped | Time per teammate |
 |---|---|---|
 | Attend both checkpoints and explain the question and the part they checked | Checkpoints test whether *the group* understands; a weak grasp can lower the grade or fail (brief s28–29) | about 2 h |
-| The stance teammate independently codes the pilot, the 60-user development subset per topic, and up to 200 new held-out users. The RQ2 teammate independently codes Harry's approved allocation. | Independent returns support validation. | Reserve 4 h for the two development subsets and 40 min for the pilot pending a real timing check. |
+| The stance teammate independently codes the pilot, the 60-user development subset per topic, and up to 200 new held-out users. The RQ2 teammate independently codes Phi Hung Nguyen's approved allocation. | Independent returns support validation. | Reserve 4 h for the two development subsets and 40 min for the pilot pending a real timing check. |
 | Clean-machine rebuild from the README (one teammate) and the final reading test (both) | "Full reproducibility"; an independent check of the report | 2–3 h |
 | Present their own segment in the video | "Every group member presents" (brief s19) | 2 h incl. rehearsal |
 
 The authorship statement and `CONTRIBUTIONS.md` record exactly who did what. Each member is graded on their own contribution (brief s12).
 
-**Message for Harry to send privately**
+**Message for Phi Hung Nguyen to send privately**
 
 > Could one of you take the stance coding and the other the conversation coding and independent rebuild? The first stance task is 20 statements per topic, with an internal target of 2 December so we can confirm the codebook before the development round of 60 users per topic by 7 December. I’ll send the codebook and separate private sheets. Please save your independent judgements before we discuss any ambiguous cases. Later we’ll validate stance on up to 200 new users and code up to 160 conversations. Shengliang has agreed to our formal check-in on Monday 7 December. I’ll confirm the time and meeting point with him. We’re aiming for the 10 December Q&A for our second checkpoint, and each of us will present our own contribution in January. Please let me know which role and dates you can cover.
 
-### 4.2 Hour budget for Harry (estimate)
+### 4.2 Hour budget for Phi Hung Nguyen (estimate)
 
 | Block | Hours |
 |---|---:|
@@ -323,7 +323,7 @@ The final scheduled discussion is Monday 14 December. Q&A on Zoom on Thursdays 1
 
 ### Week 1 · 29 Nov – 6 Dec · start, freeze definitions and prepare CP1
 
-| Day | Tasks (Harry) | Long jobs running |
+| Day | Tasks (Phi Hung Nguyen) | Long jobs running |
 |---|---|---|
 | Sun 29 | Data freeze completed. Open administrative items are listed in section 0. | Eight files verified |
 | Mon 30 | Full Pass 1 and Pass 2 completed. Attrition tables, CP1 brief and private pilot sheets generated. | See full-run manifests |
@@ -335,7 +335,7 @@ The final scheduled discussion is Monday 14 December. Q&A on Zoom on Thursdays 1
 ### Week 2 · 7 – 13 Dec · main push: topic decision, labels, first comparisons
 
 - **Mon 7: formal CP1 check-in with Shengliang Zhu**, agreed by email. Confirm the time and meeting point. Present the attrition tables, available pilot evidence and open questions. Record attendance, feedback and actions. Log any changes the TA recommends before running G2.
-- Mon 7: finish both independent development returns and Harry's remainder. Tue 8: fit, approve numeric cutoffs, score both frames and assess G2 under the approved rule.
+- Mon 7: finish both independent development returns and Phi Hung Nguyen's remainder. Tue 8: fit, approve numeric cutoffs, score both frames and assess G2 under the approved rule.
 - G1 exact sampler validation is complete. Check acceptance, convergence and effective sample sizes again on each real layer before reporting its null interval.
 - Wed 9 – Sat 12, use the completed full extraction for the selected topic. Build the labelled cohort and real layer tables, directed mixing estimates, null comparisons and same-post estimates.
 - **Thu 10: CP2** (fallback Mon 14): bring the blinded decision or unresolved blockers. Bring preliminary analyses if outcome commands have been authorised. Finish the deferred dictionary audit and routine traces by Sat 12.
@@ -345,7 +345,7 @@ The final scheduled discussion is Monday 14 December. Q&A on Zoom on Thursdays 1
 
 - Mon 14: discussion session (fallback CP2).
 - Held-out validation: both coders independently label up to 200 new users. Budget additional independent minority verification if required.
-- RQ2: Harry codes up to 120 cross-side and 40 within-side events. The teammate independently codes the full sample or seeded half under Harry's approved allocation.
+- RQ2: Phi Hung Nguyen codes up to 120 cross-side and 40 within-side events. The teammate independently codes the full sample or seeded half under Phi Hung Nguyen's approved allocation.
 - RQ3 held-out bridge test; sensitivity table; S2 benchmark paragraph; S1 weekly series only if time allows.
 - Sun 20: **results freeze**; gate G4.
 
@@ -366,7 +366,7 @@ Mon 4 slides v1 and video script sent to teammates · Tue 5 rehearsal 1 (all thr
 | Gate | Date | Passes when | If it fails |
 |---|---|---|---|
 | G1 | Passed ahead of 9 Dec | Exact sampler tests documented in `docs/task_reports/T5.md` and the event-sampler checks in T7 | Where a real-layer diagnostic fails, show the observed share and analytic benchmark and withhold the uncalibrated interval |
-| G2 | Tue 8 Dec, pending | Blinded development and feasibility criteria in section 3.6 under Harry's approved rule | Use the predeclared branch in section 3.6 and bring the evidence to CP2 |
+| G2 | Tue 8 Dec, pending | Blinded development and feasibility criteria in section 3.6 under Phi Hung Nguyen's approved rule | Use the predeclared branch in section 3.6 and bring the evidence to CP2 |
 | G3 | Sun 13 Dec | RQ1 with intervals rebuilds from scratch | Cut S1 and the same-post ladder to estimates 1 and 4; finish RQ1–RQ3 core only |
 | G4 | Sun 20 Dec | Core exhibits rebuild and independent held-out precision and minority verification are reported | Record unresolved measurement and withhold affected conclusions. Keep the extension dropped. |
 
@@ -374,7 +374,7 @@ Mon 4 slides v1 and video script sent to teammates · Tue 5 rehearsal 1 (all thr
 
 ## 6. Work packages and definitions of done
 
-All work packages are led by Harry. "Teammate" marks the parts that need another member.
+All work packages are led by Phi Hung Nguyen. "Teammate" marks the parts that need another member.
 
 | WP | Done when |
 |---|---|
@@ -438,7 +438,7 @@ data/                git-ignored local raw and derived data
 
 ## 8. Report blueprint (7,000–8,500 words or 12–15 pages; OLAT template)
 
-All sections are written by Harry; teammates review sections 3–7 in the final reading test.
+All sections are written by Phi Hung Nguyen; teammates review sections 3–7 in the final reading test.
 
 | Section | Words |
 |---|---:|
@@ -475,20 +475,20 @@ Captions state population, unit, denominator, window and the meaning of interval
 
 | Time | Presenter | Content |
 |---|---|---|
-| 0:00–2:00 | Harry | The question and what is new |
-| 2:00–7:00 | Harry | Data, population construction, topic decision, stance proposition |
+| 0:00–2:00 | Phi Hung Nguyen | The question and what is new |
+| 2:00–7:00 | Phi Hung Nguyen | Data, population construction, topic decision, stance proposition |
 | 7:00–10:00 | Teammate 1 | Stance validation and reliability: how the independent second coding was done and what agreement it reached |
-| 10:00–16:30 | Harry | Main contrast, null, same-post check, bridge test |
+| 10:00–16:30 | Phi Hung Nguyen | Main contrast, null, same-post check, bridge test |
 | 16:30–19:00 | Teammate 2 | What cross-side replies and quotes meant (RQ2, which they double-coded) and the reproducibility check they ran |
 | 19:00–20:00 | All three | One take-away each |
 
-Teammates present the parts they actually contributed to, so the video shows each person's contribution honestly. Harry sends the script and slides on 4 January; rehearsals on 5 and 7 January. One question and one readable result per analytical slide. Rehearse explaining a raw 2×2 matrix and a null interval without notes. Recording: headset or external microphone, quiet room, 1080p, 16:9 slides with the presenter's name in the footer, MP4 (H.264), slides exported to PDF in the same order.
+Teammates present the parts they actually contributed to, so the video shows each person's contribution honestly. Phi Hung Nguyen sends the script and slides on 4 January; rehearsals on 5 and 7 January. One question and one readable result per analytical slide. Rehearse explaining a raw 2×2 matrix and a null interval without notes. Recording: headset or external microphone, quiet room, 1080p, 16:9 slides with the presenter's name in the footer, MP4 (H.264), slides exported to PDF in the same order.
 
 ---
 
 ## 10. Checkpoint briefs
 
-**CP1 (Mon 7 Dec, agreed with Shengliang Zhu).** Time and meeting point remain to be confirmed. Harry leads. Each teammate explains the main question and the part they will check. The aggregate handout covers RQ1–RQ3, the stance propositions, population, topic rule, null model and ethics. Bring the attrition tables, available results from the 20-statement pilot per topic, one ambiguous coding example and the three-edge example. Ask the instructors the following questions.
+**CP1 (Mon 7 Dec, agreed with Shengliang Zhu).** Time and meeting point remain to be confirmed. Phi Hung Nguyen leads. Each teammate explains the main question and the part they will check. The aggregate handout covers RQ1–RQ3, the stance propositions, population, topic rule, null model and ethics. Bring the attrition tables, available results from the 20-statement pilot per topic, one ambiguous coding example and the three-edge example. Ask the instructors the following questions.
 
 1. Do the stance propositions and any narrowing fit the registered project?
 2. Is the Failla v3 dataset acceptable with an empty licence field?
@@ -514,9 +514,9 @@ Teammates present the parts they actually contributed to, so the video shows eac
 | Licence or access change for Failla v3 | Low | High | Download and checksum now; email the authors; ask at CP1 |
 | API blocked or slow | Low | Low | Core does not depend on it |
 | One person carries about 130 hours alongside other courses | High | High | Reduced scope (section 12); long jobs run unattended; gates G3 and G4 cut the rest |
-| Independent coder unavailable | Medium | High | Confirm availability before coding. Harry must predeclare any alternative allocation from `analysis_plan.md`. Record unmet independent reliability explicitly if the team cannot obtain it. |
+| Independent coder unavailable | Medium | High | Confirm availability before coding. Phi Hung Nguyen must predeclare any alternative allocation from `analysis_plan.md`. Record unmet independent reliability explicitly if the team cannot obtain it. |
 | Teammates unprepared for checkpoints or video | Medium | High for them | Send the one-page brief two days before each checkpoint; script and rehearsals in week 6 |
-| Harry unavailable for a week | Low | Very high | Fixed interfaces and a repository a teammate can rebuild; G3 minimum result first |
+| Phi Hung Nguyen unavailable for a week | Low | Very high | Fixed interfaces and a repository a teammate can rebuild; G3 minimum result first |
 | Scope creep | High | High | Gates G3 and G4 |
 | Missed checkpoint | Low | Very high | CP dates with fallbacks; attendance recorded |
 
@@ -531,12 +531,12 @@ Teammates present the parts they actually contributed to, so the video shows eac
 | 29 Nov | Same-post eligibility ignores crossing; result described as observational | Avoid outcome-based selection; users still choose the reaction type |
 | 29 Nov | API random sample kept as baseline; seed sample added; 2.3 h called a key difference until validated | Two samples answer different questions; lag needs the source post's `createdAt` |
 | 29 Nov | 47.7% inherited-quote finding reported as data construction, not compared with An et al.'s 48.6% | Different denominators and phenomena |
-| 29 Nov | No team meeting on 30 Nov; Harry carries all work streams from today; teammates keep checkpoints, second coding, rebuild test and their video segments (v1.1) | Harry's decision |
+| 29 Nov | No team meeting on 30 Nov; Phi Hung Nguyen carries all work streams from today; teammates keep checkpoints, second coding, rebuild test and their video segments (v1.1) | Phi Hung Nguyen's decision |
 | 29 Nov | Scope for one person: held-out stance set 200 users (was 300); RQ2 sample 120 + 40 events (was up to 200 + reference); API seed sample optional; S1 optional; optional extension dropped; G1 moved to 9 Dec and G2 to 8 Dec | Workload of about 130 hours with other deadlines in week 1 |
 | 29 Nov | Downloaded and verified Failla v3, all eight files | Pinned inputs and checksums are recorded in the manifest linked in section 0 |
 | 1 Dec | Recorded the full Pass 2 review, pre-labelling denominators, protected-return workflow and open technical tasks in section 0 | The source data support feasibility checks now. Topic selection, empirical estimates and human validation still require separate evidence. |
-| 1 Dec | Documented the T15–T16 proposal to split the 8 Dec topic decision from final independent validation. Harry’s approval is pending. | The original G2 required held-out checks scheduled for 14–20 Dec. Section 3.6 now shows the interim development tests and retains both final minority-side requirements. |
-| 1 Dec | Updated CP1 to Monday 7 Dec. The time and meeting point still need confirmation. | Shengliang Zhu accepted Harry’s request for a formal check-in the following Monday in the 30 Nov email thread. |
+| 1 Dec | Documented the T15–T16 proposal to split the 8 Dec topic decision from final independent validation. Phi Hung Nguyen’s approval is pending. | The original G2 required held-out checks scheduled for 14–20 Dec. Section 3.6 now shows the interim development tests and retains both final minority-side requirements. |
+| 1 Dec | Updated CP1 to Monday 7 Dec. The time and meeting point still need confirmation. | Shengliang Zhu accepted Phi Hung Nguyen’s request for a formal check-in the following Monday in the 30 Nov email thread. |
 | — | Propositions and design rules frozen (`plan-v1`) | Sun 6 Dec |
 | — | Learned numeric classifier cutoffs approved | Tue 8 Dec |
 | — | Topic decision | Gate G2, Tue 8 Dec |

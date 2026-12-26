@@ -1,6 +1,6 @@
 # Rebuild rehearsal of 24 December 2026
 
-Harry ran [REBUILD.md](REBUILD.md) from a fresh clone of the public repository, with a separate data
+Phi Hung Nguyen ran [REBUILD.md](REBUILD.md) from a fresh clone of the public repository, with a separate data
 folder, to find problems before the clean rebuild of 3 January. This log follows section 4.
 
 ## Setup
