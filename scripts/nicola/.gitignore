@@ -1,0 +1,4 @@
+# Private or generated data: never commit
+private/
+*.csv
+*.pdf
