@@ -1,7 +1,5 @@
 # Results: the reaction networks and Russia–Ukraine
 
-<!-- TO ADD, Figure 1: degree distributions, counting distinct partners (from Nicola). The figures/network_degree_* files count reactions instead. -->
-
 ## The three reaction networks
 
 | | Accounts | Links | Reciprocity | Clustering | Assortativity |
@@ -20,6 +18,10 @@
 Replies go both ways far more often than the other reactions. For Israel–Palestine, 22% of reply links are returned, against 2% in the random networks. For reposts it is 4% and for quotes 1.5%. Replies look like conversations, while reposts and quotes mostly run in one direction.
 
 Attention is unequal in every layer (Figure 1). In the Israel–Palestine repost network, 1,230 accounts reposted the most popular account, and 41% of the accounts received no repost from the others.
+
+![Degree distributions of the six reaction networks](figures/degree_distributions.png)
+
+*Figure 1: Degree distributions on logarithmic scales. The degree counts distinct accounts.*
 
 Clustering lies above the range of the random networks in all six cases, but the degrees account for a large part of it. Assortativity is negative everywhere: accounts with few links tend to connect to hubs. The random networks show similar values, so this comes mostly from the degrees.
 
