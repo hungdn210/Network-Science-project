@@ -32,3 +32,9 @@ The table covers every entry in `references.bib`. Conference and journal years f
 | `granovetter1973` | [10.1086/225469](https://doi.org/10.1086/225469) | Title, author, year, journal, volume, issue and pages via Crossref. Accessed 2026-12-10. | VERIFIED |
 | `strona2014` | [10.1038/ncomms5114](https://doi.org/10.1038/ncomms5114) | Title, author order, year, journal, volume and article number via Crossref. Accessed 2026-12-10. | VERIFIED |
 | `carstens2018` | [10.1016/j.mex.2018.06.018](https://doi.org/10.1016/j.mex.2018.06.018) | Title, author order, year, journal, volume and pages via Crossref. Accessed 2026-12-10. | VERIFIED |
+| `newman2004` | [10.1103/PhysRevE.69.026113](https://doi.org/10.1103/PhysRevE.69.026113) | Title, author order, year, journal, volume, issue and pages via arXiv journal reference and the APS page. Accessed 2026-12-29. | VERIFIED |
+| `blondel2008` | [10.1088/1742-5468/2008/10/P10008](https://doi.org/10.1088/1742-5468/2008/10/P10008) | Title, author order, year, journal, volume, issue and pages via the University of Namur repository record. Accessed 2026-12-29. | VERIFIED |
+| `good2010` | [10.1103/PhysRevE.81.046106](https://doi.org/10.1103/PhysRevE.81.046106) | Title, author order, year, journal, volume, issue and pages via the APS page and the University of Colorado record. Accessed 2026-12-29. | VERIFIED |
+| `hubert1985` | [10.1007/BF01908075](https://doi.org/10.1007/BF01908075) | Title, author order, year, journal, volume, issue and pages via RePEc and Scilit. Accessed 2026-12-29. | VERIFIED |
+| `burt2004` | [10.1086/421787](https://doi.org/10.1086/421787) | Title, author order, year, journal, volume, issue and pages via the JSTOR title page and Scilit. Accessed 2026-12-29. | VERIFIED |
+| `albert2000` | [10.1038/35019019](https://doi.org/10.1038/35019019) | Title, author order, year, journal, volume, issue and pages via RePEc and the Penn State record. Accessed 2026-12-29. | VERIFIED |
