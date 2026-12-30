@@ -1,6 +1,29 @@
-# Claudio: Task 2, what is still needed
+# Claudio: what is still needed
 
-*Who Talks Across the Divide?* · updated 30 December 2026 · **please send by Sunday 3 January**
+*Who Talks Across the Divide?* · updated 30 December 2026
+
+## All your tasks at a glance
+
+These are the six tasks of 10 December, with what is done and what is left.
+
+| # | Task | Status | Due |
+|---|---|---|---|
+| 1 | Communities in the follow network | Done (12 December), thank you | — |
+| 2 | Boundary crossing and bridging accounts | **Open: steps 1 to 3** (step 4 is done) | **Sun 3 Jan** |
+| 3 | Your report sections | Done, on branch `claudioo2-report` | — |
+| 4 | One clean reference list for the whole report | **Open** | **Sun 3 Jan** |
+| 5 | Read Nicola's sections and comment | **Open** | **Sun 3 Jan** |
+| 6 | Slides and speaking: communities and bridges (11:30 to 18:30 of the video, about 7 minutes) | **Open** | slides Mon 4 Jan, rehearsals 5 and 7 Jan, recording 8 Jan |
+
+**Task 4.** Make sure that every citation in `report/final/*.md`, including Nicola's and your sections, has exactly one entry in `report/references.bib`, and that every entry is checked in `report/references_verification.md`. List the entries that no section cites, so that we can decide together whether to drop them.
+
+**Task 5.** Nicola's sections are on branch `nicola-sections` (`data_networks.md`, `results_networks.md`, `limitations_ethics.md`). Please read them and send your comments, especially where they touch communities and crossing.
+
+**Task 6.** Phi Hung Nguyen sends you a draft deck with a frame for each of your slides (marked DRAFT, numbers and figures from our results). Your slides and what you say on them are yours to write.
+
+The rest of this page is about Task 2.
+
+## Task 2: why it matters
 
 Thanks for your report sections, they read well. Your explanation of the removal test (step 4 below) is done. What is still missing are the computations of steps 1 to 3. Our existing results do not contain the centrality checks, so the report currently says "We did not complete these checks" (`report/final/methods_communities.md`, last paragraph). Only your part can fill this gap. It should take about 3 to 5 hours.
 
