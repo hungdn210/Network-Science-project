@@ -18,4 +18,6 @@ The Israel–Palestine communities change between runs of the algorithm (mean ad
 
 People did not write these public posts for research, and political views are sensitive. We publish totals only and infer no political position in our results. The repository contains no post texts, account identifiers or labels. For December we checked post texts in memory without storing them. The account identifiers and follow lists stay private and will be deleted after grading.
 
-The archive is on Zenodo [@faillaArchive]. Our code, settings and aggregate results are on GitHub (https://github.com/hungdn210/Network-Science-project), with a guide to rebuild them. The December data cannot be shared, but the collection code is public.
+The archive is on Zenodo [@faillaArchive]. Our code, settings and aggregate results are on GitHub (https://github.com/hungdn210/Network-Science-project), with a guide to rebuild them. The community results and the December results also need private files. Graders can ask us for access to them.
+
+<!-- TO CONFIRM with Phi Hung Nguyen before submission: how graders get access (docs/REBUILD.md, section 5). -->

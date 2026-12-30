@@ -23,11 +23,13 @@ Attention is unequal in every layer (Figure 1). In the Israel–Palestine repost
 
 *Figure 1: Degree distributions on logarithmic scales. The degree counts distinct accounts.*
 
-Clustering lies above the range of the random networks in all six cases, but the degrees account for a large part of it. Assortativity is negative everywhere: accounts with few links tend to connect to hubs. The random networks show similar values, so this comes mostly from the degrees.
+Clustering lies above the range of the random networks in all six cases, but the degrees account for a large part of it. Assortativity is negative everywhere: accounts with few links tend to connect to hubs. The random averages lie within 0.03 of every assortativity value, so this comes mostly from the degrees. Still, four of the six values fall outside the random range, most clearly for Israel–Palestine replies.
 
 ## Does Russia–Ukraine show the same patterns?
 
 The structure of the networks is similar. Replies are again the most mutual layer, although only 14% of them are returned. The closeness results are less clear (Table 3).
+
+When every reaction counts once, repliers score 4.5{{res:follow_exploratory_israel_palestine.rq1.equal_reactor_weights.estimate|1}} points above reposters for Israel–Palestine. For Russia–Ukraine the pooled gap is −0.13{{res:follow_exploratory_russia_ukraine.rq1.equal_reactor_weights.estimate|2}} (−2.93{{res:follow_exploratory_russia_ukraine.rq1.equal_reactor_weights.author_bootstrap_pp.interval95.0|2}} to 2.79{{res:follow_exploratory_russia_ukraine.rq1.equal_reactor_weights.author_bootstrap_pp.interval95.1|2}}), so we cannot show that the same-post comparison removes a pooled difference here too.
 
 | Russia–Ukraine, same post | Archive, all three reactions | December, all three reactions | December, all accounts |
 |---|---:|---:|---:|
@@ -43,5 +45,7 @@ In the archive, the gap between replies and reposts lies outside the range of th
 Quotes looked similar to Israel–Palestine at first: in the archive, quoters rank below reposters. Two checks speak against relying on this. Plain follow overlap shows no gap (0.00{{res:plain_overlap.topics.russia_ukraine.contrasts.quote_minus_repost.jaccard.estimate|2}}, −0.18{{res:plain_overlap.topics.russia_ukraine.contrasts.quote_minus_repost.jaccard.interval95.0|2}} to 0.21{{res:plain_overlap.topics.russia_ukraine.contrasts.quote_minus_repost.jaccard.interval95.1|2}}), and the December sample shows none in either group of accounts. We therefore make no claim about quotes for Russia–Ukraine.
 
 One result holds in both topics. In December, 46% of Russia–Ukraine reply pairs join two follow communities, against 69% by chance. For Israel–Palestine it is 40% against 77%. Reposts and quotes also cross less often than chance. The archive shows the same pattern (Section 5, communities).
+
+Part of this reflects direct follows, which pull two accounts towards the same community. In a separate partition of the archive, 55% of all Israel–Palestine reply pairs cross, against 77% by chance. Without a direct follow it is 72% against 76%, so most of the difference is gone. For Russia–Ukraine it changes from 44% against 77% to 66% against 80%.
 
 Russia–Ukraine is not a fully independent test, because 1,157{{res:topic_overlap.intersection.accounts|0}} of its 2,557{{res:network_description_russia_ukraine.common_cohort_accounts|0}} archive accounts also belong to the Israel–Palestine sample.
